@@ -1,0 +1,54 @@
+{
+  "name": "VBSPU BCA Digital Electronics Notes",
+  "short_name": "DE Notes",
+  "description": "Free VBSPU BCA Semester II Digital Electronics notes, diagrams, solved examples and MCQ practice.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7F0",
+  "theme_color": "#1E1B4B",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "assets/logo/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo/logo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All topics",
+      "short_name": "Topics",
+      "url": "./pages/all-topics.html"
+    },
+    {
+      "name": "MCQ practice",
+      "short_name": "MCQs",
+      "url": "./pages/mcq-practice.html"
+    },
+    {
+      "name": "Quick revision",
+      "short_name": "Revision",
+      "url": "./pages/quick-revision.html"
+    }
+  ]
+}

@@ -1,0 +1,1991 @@
+{
+  "unit": 5,
+  "title": "Sequential Logic, Registers and Counters",
+  "slug": "sequential-logic-registers-and-counters",
+  "lectures": 8,
+  "description": "Study circuits with memory: flip-flops, triggering, state machines, registers, shift registers, ripple counters, synchronous counters and timing.",
+  "intro": "Sequential circuits remember past events. A clock turns memory elements into predictable state machines, enabling computers to count, store, shift and sequence operations. This unit connects flip-flop theory to complete registers and counters.",
+  "topics": [
+    {
+      "id": "5.1",
+      "slug": "flip-flops",
+      "title": "Flip-Flops (SR, JK, D and T)",
+      "objectives": [
+        "Explain how a flip-flop stores one bit.",
+        "Compare SR, JK, D and T flip-flops using truth tables.",
+        "Write the characteristic equation of each flip-flop."
+      ],
+      "definition": "A flip-flop is a bistable sequential logic element that stores one bit of information and changes state only when its inputs and clock allow it.",
+      "explanation": [
+        "The SR (set-reset) flip-flop has Set and Reset inputs. S=1 sets Q to 1, R=1 resets Q to 0, and S=R=0 holds the previous state. The combination S=R=1 is normally forbidden because it forces both outputs to the same value and creates an invalid or unpredictable state.",
+        "The JK flip-flop removes the forbidden state by defining J=K=1 as a toggle. J alone sets, K alone resets, and J=K=0 holds. It is widely used in counters and control circuits.",
+        "The D (data or delay) flip-flop has one data input. On the active clock edge, Q copies D. It is the standard building block for registers and is easy to use in synchronous design.",
+        "The T (toggle) flip-flop changes state when T=1 and holds when T=0. It is used in frequency dividers and binary counters. A JK flip-flop with J=K=1 behaves as a T flip-flop."
+      ],
+      "concepts": [
+        "Bistable storage",
+        "Set, reset, hold and toggle",
+        "Forbidden SR state",
+        "Edge-triggered D flip-flop",
+        "Characteristic equations"
+      ],
+      "formulas": [
+        {
+          "label": "SR characteristic",
+          "html": "Q<sub>next</sub> = S + R\u2032Q, with SR = 0"
+        },
+        {
+          "label": "JK characteristic",
+          "html": "Q<sub>next</sub> = JQ\u2032 + K\u2032Q"
+        },
+        {
+          "label": "D characteristic",
+          "html": "Q<sub>next</sub> = D"
+        },
+        {
+          "label": "T characteristic",
+          "html": "Q<sub>next</sub> = T \u2295 Q"
+        }
+      ],
+      "diagram": {
+        "type": "flipflops",
+        "title": "SR, JK, D and T flip-flop symbols",
+        "alt": "Four flip-flop block symbols with input and output labels",
+        "caption": "The D input is copied on the clock edge; the T input toggles; SR and JK provide set/reset or toggle behaviour."
+      },
+      "truthTable": {
+        "caption": "Flip-flop next-state tables",
+        "head": [
+          "Type",
+          "Inputs",
+          "Qnext"
+        ],
+        "rows": [
+          [
+            "SR",
+            "S=0,R=0",
+            "Q (hold)"
+          ],
+          [
+            "SR",
+            "S=0,R=1",
+            "0"
+          ],
+          [
+            "SR",
+            "S=1,R=0",
+            "1"
+          ],
+          [
+            "SR",
+            "S=1,R=1",
+            "Invalid"
+          ],
+          [
+            "JK",
+            "J=0,K=0",
+            "Q (hold)"
+          ],
+          [
+            "JK",
+            "J=0,K=1",
+            "0"
+          ],
+          [
+            "JK",
+            "J=1,K=0",
+            "1"
+          ],
+          [
+            "JK",
+            "J=1,K=1",
+            "Q\u2032 (toggle)"
+          ],
+          [
+            "D",
+            "D=0",
+            "0"
+          ],
+          [
+            "D",
+            "D=1",
+            "1"
+          ],
+          [
+            "T",
+            "T=0",
+            "Q (hold)"
+          ],
+          [
+            "T",
+            "T=1",
+            "Q\u2032 (toggle)"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A JK flip-flop has Q=0, J=1 and K=0. What is Qnext after the clock edge?",
+          "steps": [
+            "J=1 and K=0 is the set condition.",
+            "The flip-flop sets Q to 1."
+          ],
+          "answer": "Qnext = 1."
+        },
+        {
+          "problem": "A T flip-flop has Q=1 and T=1. Find Qnext.",
+          "steps": [
+            "Use Qnext = T \u2295 Q.",
+            "Qnext = 1 \u2295 1 = 0."
+          ],
+          "answer": "The flip-flop toggles from 1 to 0."
+        }
+      ],
+      "applications": [
+        "Registers and memory elements",
+        "Counters and frequency dividers",
+        "State machines and control units",
+        "Debouncing and synchronisers"
+      ],
+      "advantages": [
+        "Stores one bit with feedback",
+        "Clock makes state changes predictable",
+        "D and JK types cover most design needs"
+      ],
+      "limitations": [
+        "SR has a forbidden state",
+        "Timing violations can cause metastability",
+        "Level-sensitive latches are not ideal for synchronous design"
+      ],
+      "examPoints": [
+        "Know the next-state table for all four flip-flops.",
+        "JK eliminates the SR forbidden state by toggling.",
+        "D flip-flop output follows D at the active clock edge.",
+        "SR, JK, D, T store one bit.",
+        "Edge-triggered update on clock transition."
+      ],
+      "summary": "Flip-flops store one bit. SR sets/resets, JK adds toggle, D copies data and T toggles. Their characteristic equations are the basis of sequential design.",
+      "practiceQuestions": [
+        "Compare SR, JK, D and T flip-flops.",
+        "Write Qnext for a JK flip-flop in terms of J, K and Q.",
+        "Why is S=R=1 forbidden in an SR flip-flop?",
+        "Draw excitation table for JK flip-flop."
+      ],
+      "mcqs": [
+        {
+          "q": "Which flip-flop copies its input to Q on the clock edge?",
+          "options": [
+            "SR",
+            "JK",
+            "D",
+            "T"
+          ],
+          "answer": "C",
+          "explanation": "The D flip-flop is a data/delay flip-flop: Qnext = D."
+        },
+        {
+          "q": "A JK flip-flop with J=K=1 will:",
+          "options": [
+            "Hold",
+            "Set",
+            "Reset",
+            "Toggle"
+          ],
+          "answer": "D",
+          "explanation": "J=K=1 is the toggle condition in a JK flip-flop."
+        },
+        {
+          "q": "Which flip-flop toggles when T=1?",
+          "options": [
+            "SR",
+            "JK",
+            "D",
+            "T"
+          ],
+          "answer": "D",
+          "explanation": "T flip-flop toggles when T=1."
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "slug": "triggering-of-flip-flops",
+      "title": "Triggering of Flip-Flops",
+      "objectives": [
+        "Distinguish level triggering from edge triggering.",
+        "Explain master-slave operation and the race-around problem.",
+        "Identify positive-edge and negative-edge clock symbols."
+      ],
+      "definition": "Triggering is the manner in which a clock signal causes a flip-flop to change state: by a level, a rising edge or a falling edge.",
+      "explanation": [
+        "A level-triggered latch changes state while the clock or enable input is at a particular level. A high-level latch is transparent while the clock is high, which can allow input changes to race through to the output.",
+        "An edge-triggered flip-flop changes state only at a rising edge (positive-edge) or falling edge (negative-edge). The clock symbol has a small triangle at the input, with a bubble for negative-edge triggering. Edge triggering makes synchronous design predictable because only one state change occurs per clock edge.",
+        "A master-slave flip-flop contains two latches. The master responds on one clock level and the slave on the opposite level. This prevents the output from changing more than once per clock pulse, but a narrow pulse or a slow clock can still cause problems.",
+        "Race-around occurs in a level-triggered JK flip-flop when the clock pulse is wider than the propagation delay: with J=K=1, the output can toggle repeatedly during one clock level. Edge triggering and master-slave arrangements avoid this."
+      ],
+      "concepts": [
+        "Level-sensitive latch",
+        "Positive-edge and negative-edge triggering",
+        "Master-slave flip-flop",
+        "Race-around condition",
+        "Clock pulse width"
+      ],
+      "formulas": [
+        {
+          "label": "Edge condition",
+          "html": "State changes only at the active clock transition"
+        },
+        {
+          "label": "Race-around",
+          "html": "Pulse width > propagation delay allows multiple toggles"
+        }
+      ],
+      "diagram": {
+        "type": "triggering",
+        "title": "Level, positive-edge and negative-edge clock symbols",
+        "alt": "Clock waveforms and flip-flop symbols showing level and edge triggering",
+        "caption": "A triangle marks edge triggering. A bubble at the clock input indicates a falling-edge trigger."
+      },
+      "truthTable": {
+        "caption": "Clock triggering comparison",
+        "head": [
+          "Trigger type",
+          "When state changes",
+          "Problem avoided"
+        ],
+        "rows": [
+          [
+            "High-level",
+            "While clock is high",
+            "None"
+          ],
+          [
+            "Low-level",
+            "While clock is low",
+            "None"
+          ],
+          [
+            "Positive-edge",
+            "0 \u2192 1 transition",
+            "Race-around"
+          ],
+          [
+            "Negative-edge",
+            "1 \u2192 0 transition",
+            "Race-around"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A positive-edge JK flip-flop has J=K=1 and receives a 100 ns clock pulse. How many toggles occur?",
+          "steps": [
+            "The flip-flop responds only at the rising edge.",
+            "A pulse has one rising edge.",
+            "Therefore exactly one toggle occurs."
+          ],
+          "answer": "One toggle per pulse, regardless of the pulse width."
+        }
+      ],
+      "applications": [
+        "Synchronous state machines",
+        "Clock division and counter design",
+        "Register loading",
+        "Metastability reduction"
+      ],
+      "advantages": [
+        "Predictable single state change per edge",
+        "Avoids race-around",
+        "Simplifies timing analysis"
+      ],
+      "limitations": [
+        "Requires clean clock edges",
+        "Clock skew can cause errors",
+        "Setup and hold times must be respected"
+      ],
+      "examPoints": [
+        "A triangle at the clock input means edge triggering.",
+        "Race-around occurs in level-triggered JK flip-flops.",
+        "Master-slave uses two latch stages.",
+        "Level-triggered vs edge-triggered.",
+        "Setup and hold times must be met."
+      ],
+      "summary": "Triggering determines when a flip-flop updates. Edge triggering is preferred for synchronous design because it permits only one update per clock transition.",
+      "practiceQuestions": [
+        "Differentiate level and edge triggering.",
+        "Explain race-around in a JK flip-flop.",
+        "What does a bubble at the clock input mean?",
+        "Distinguish level and edge triggering."
+      ],
+      "mcqs": [
+        {
+          "q": "A negative-edge-triggered flip-flop changes state on a:",
+          "options": [
+            "Rising edge",
+            "Falling edge",
+            "High level",
+            "Low level"
+          ],
+          "answer": "B",
+          "explanation": "Negative-edge triggering responds to the 1-to-0 transition."
+        },
+        {
+          "q": "Race-around is a problem of:",
+          "options": [
+            "Edge-triggered D flip-flops",
+            "Level-triggered JK flip-flops",
+            "Static RAM",
+            "Decoders"
+          ],
+          "answer": "B",
+          "explanation": "A wide clock pulse can make a level-triggered JK flip-flop toggle repeatedly."
+        },
+        {
+          "q": "Setup time is:",
+          "options": [
+            "Time before clock edge data must be stable",
+            "Time after clock edge",
+            "Clock period",
+            "Propagation delay"
+          ],
+          "answer": "A",
+          "explanation": "Setup time requires data stable before active edge."
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "slug": "analysis-of-clocked-sequential-circuits",
+      "title": "Analysis of Clocked Sequential Circuits",
+      "objectives": [
+        "Derive flip-flop input and next-state equations.",
+        "Construct a state table and state diagram from a circuit.",
+        "Trace the output sequence for a given input sequence."
+      ],
+      "definition": "Analysis of a clocked sequential circuit determines its state table, state diagram and output behaviour from the logic diagram and flip-flop type.",
+      "explanation": [
+        "Start by writing the Boolean equations for every flip-flop input and for the circuit output. Then write the next-state equation for each flip-flop using its characteristic equation. For a D flip-flop, DA directly gives QA(next); for JK, use Qnext = JQ\u2032 + K\u2032Q.",
+        "List the present states and inputs in a state table. For each row, compute the next state using the next-state equations and compute the output using the output equation. The number of rows is 2^(number of flip-flops + number of inputs).",
+        "Convert the state table to a state diagram. Each state is a circle, and each transition is an arrow labelled with input/output. A complete diagram shows the behaviour for every valid input combination from every state.",
+        "To trace a sequence, start from the initial state, read the input sequence one clock at a time, and follow the arrows. A timing diagram can then show clock, inputs, states and outputs aligned to the active clock edges."
+      ],
+      "concepts": [
+        "Flip-flop input equations",
+        "Next-state equations",
+        "State table",
+        "State diagram",
+        "Input/output sequence tracing"
+      ],
+      "formulas": [
+        {
+          "label": "D next state",
+          "html": "Q<sub>next</sub> = D"
+        },
+        {
+          "label": "JK next state",
+          "html": "Q<sub>next</sub> = JQ\u2032 + K\u2032Q"
+        },
+        {
+          "label": "T next state",
+          "html": "Q<sub>next</sub> = T \u2295 Q"
+        }
+      ],
+      "diagram": {
+        "type": "state-diagram",
+        "title": "State diagram and state table for a simple sequence detector",
+        "alt": "A state diagram with three states and a corresponding state table",
+        "caption": "Each state records the relevant past input. Arrows are labelled with input/output values."
+      },
+      "truthTable": {
+        "caption": "Example state table for a two-bit counter",
+        "head": [
+          "Present state Q1Q0",
+          "Next state Q1+Q0+"
+        ],
+        "rows": [
+          [
+            "00",
+            "01"
+          ],
+          [
+            "01",
+            "10"
+          ],
+          [
+            "10",
+            "11"
+          ],
+          [
+            "11",
+            "00"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Analyse a circuit with D1 = Q0 and D0 = Q1\u2032. List the next states from 00, 01, 10 and 11.",
+          "steps": [
+            "From 00: D1=0, D0=1 \u2192 01.",
+            "From 01: D1=1, D0=0 \u2192 10.",
+            "From 10: D1=0, D0=0 \u2192 00.",
+            "From 11: D1=1, D0=0 \u2192 10."
+          ],
+          "answer": "The transitions are 00\u219201, 01\u219210, 10\u219200 and 11\u219210."
+        }
+      ],
+      "applications": [
+        "Verifying sequential circuits",
+        "Reverse-engineering state machines",
+        "Documenting behaviour before redesign",
+        "Protocol analysis"
+      ],
+      "advantages": [
+        "Produces a complete behavioural description",
+        "Works for any flip-flop type",
+        "State diagram is easy to communicate"
+      ],
+      "limitations": [
+        "State tables grow exponentially",
+        "Many states may be unreachable",
+        "Timing violations are not visible in the logical model"
+      ],
+      "examPoints": [
+        "Write the flip-flop input equations first.",
+        "Use the characteristic equation to get next states.",
+        "The state table must include outputs as well as next states.",
+        "Derive state table from circuit.",
+        "Use flip-flop characteristic equations."
+      ],
+      "summary": "Sequential analysis derives flip-flop input equations, next-state equations, a state table and a state diagram. The state diagram then predicts behaviour for any input sequence.",
+      "practiceQuestions": [
+        "Analyse a D flip-flop circuit with D = A\u2295Q.",
+        "Construct a state table from a given state diagram.",
+        "Trace the output for input sequence 1011.",
+        "Analyse a clocked sequential circuit."
+      ],
+      "mcqs": [
+        {
+          "q": "A state table lists:",
+          "options": [
+            "Only outputs",
+            "Present state, inputs and next state",
+            "Only clock edges",
+            "Only Karnaugh maps"
+          ],
+          "answer": "B",
+          "explanation": "A state table maps present state and input to next state and output."
+        },
+        {
+          "q": "For a D flip-flop, the next state is:",
+          "options": [
+            "D",
+            "Q",
+            "D\u2032",
+            "JQ\u2032"
+          ],
+          "answer": "A",
+          "explanation": "A D flip-flop copies D to Q on the active clock edge."
+        },
+        {
+          "q": "State table has:",
+          "options": [
+            "Present state, input, next state, output",
+            "Only inputs",
+            "Only outputs",
+            "Only states"
+          ],
+          "answer": "A",
+          "explanation": "State table lists present state, input, next state, output."
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "slug": "state-reduction-and-assignment",
+      "title": "State Reduction and Assignment",
+      "objectives": [
+        "Identify equivalent states in a state table.",
+        "Reduce the number of states without changing input/output behaviour.",
+        "Assign binary codes to states to simplify next-state logic."
+      ],
+      "definition": "State reduction removes equivalent states from a state table, while state assignment chooses binary codes for the remaining states.",
+      "explanation": [
+        "Two states are equivalent if, for every possible input sequence, they produce the same output sequence and end in equivalent states. A reduction procedure marks pairs of states that are distinguishable by their outputs and propagates distinguishability until no more pairs can be marked.",
+        "Implication tables or partition refinement can be used. In partition refinement, states are initially grouped by output. Groups are split when their next states fall into different groups. The process repeats until stable.",
+        "After reduction, each remaining state needs a binary code. With n flip-flops, up to 2^n states can be encoded. The assignment affects the complexity of next-state logic, so designers try to give adjacent codes to states that have similar transitions.",
+        "A good assignment can reduce gate count and hazards. Heuristics include assigning adjacent codes to states with the same next state for a given input, or following the structure of the state diagram. Unused codes should be handled safely in a self-starting design."
+      ],
+      "concepts": [
+        "Equivalent states",
+        "Distinguishability",
+        "Implication table",
+        "Partition refinement",
+        "State assignment heuristics",
+        "Unused state safety"
+      ],
+      "formulas": [
+        {
+          "label": "State capacity",
+          "html": "states \u2264 2<sup>n</sup> for n flip-flops"
+        },
+        {
+          "label": "Equivalence condition",
+          "html": "Same output and equivalent next states for all inputs"
+        }
+      ],
+      "diagram": {
+        "type": "state-reduction",
+        "title": "State reduction using an implication table",
+        "alt": "An implication table marking distinguishable and equivalent state pairs",
+        "caption": "Pairs are marked when their outputs differ. Remaining unmarked pairs can be merged if their next states are equivalent."
+      },
+      "truthTable": {
+        "caption": "Equivalent-state example",
+        "head": [
+          "Present state",
+          "Input 0 next/output",
+          "Input 1 next/output"
+        ],
+        "rows": [
+          [
+            "A",
+            "B/0",
+            "C/1"
+          ],
+          [
+            "B",
+            "B/0",
+            "C/1"
+          ],
+          [
+            "C",
+            "D/0",
+            "A/1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "In the table above, are states A and B equivalent?",
+          "steps": [
+            "For input 0, A\u2192B/0 and B\u2192B/0: same output and same next state.",
+            "For input 1, A\u2192C/1 and B\u2192C/1: same output and same next state.",
+            "Therefore A and B are equivalent and can be merged."
+          ],
+          "answer": "Yes. Replace A and B with a single state, reducing the machine from 3 states to 2."
+        }
+      ],
+      "applications": [
+        "Minimising controller state machines",
+        "Reducing flip-flop count",
+        "Optimising FPGA control logic",
+        "Protocol implementation"
+      ],
+      "advantages": [
+        "Fewer states may mean fewer flip-flops",
+        "Can reduce combinational logic",
+        "Produces a cleaner state diagram"
+      ],
+      "limitations": [
+        "Reduction is computational work",
+        "Merging states can obscure meaning",
+        "Assignment affects timing and wiring"
+      ],
+      "examPoints": [
+        "Equivalent states must have identical outputs for all inputs.",
+        "Next states of equivalent states must also be equivalent.",
+        "State assignment is separate from state reduction.",
+        "Equivalent states can be merged.",
+        "State assignment affects logic complexity."
+      ],
+      "summary": "State reduction merges equivalent states, and state assignment encodes the remaining states. Both steps can reduce hardware but must preserve behaviour.",
+      "practiceQuestions": [
+        "Define equivalent states.",
+        "Reduce the three-state machine in the example.",
+        "Why does state assignment affect circuit cost?",
+        "Reduce a state table by implication."
+      ],
+      "mcqs": [
+        {
+          "q": "Equivalent states must produce:",
+          "options": [
+            "Different outputs",
+            "The same output sequence for every input",
+            "Only 1 outputs",
+            "No next state"
+          ],
+          "answer": "B",
+          "explanation": "Equivalence means indistinguishable input/output behaviour."
+        },
+        {
+          "q": "With two flip-flops, the maximum number of encoded states is:",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "8"
+          ],
+          "answer": "C",
+          "explanation": "Two flip-flops provide 2^2 = 4 distinct state codes."
+        },
+        {
+          "q": "State reduction goal is:",
+          "options": [
+            "More states",
+            " Fewer states",
+            "More outputs",
+            "Faster clock"
+          ],
+          "answer": "B",
+          "explanation": "Reduce number of states while preserving behaviour."
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "slug": "flip-flop-excitation-tables",
+      "title": "Flip-Flop Excitation Tables",
+      "objectives": [
+        "State the excitation input required to produce a desired transition.",
+        "Use excitation tables in sequential design.",
+        "Compare SR, JK, D and T excitation requirements."
+      ],
+      "definition": "A flip-flop excitation table lists the input values required to drive a flip-flop from its present state Q to a desired next state Qnext.",
+      "explanation": [
+        "Design often works backward: the desired next state is known, and the required flip-flop input must be found. For a D flip-flop, D = Qnext. For a T flip-flop, T = Q \u2295 Qnext, so T=0 for no change and T=1 for toggle.",
+        "For an SR flip-flop, a 0\u21920 transition requires S=0 with R=0 or 1 (often written 0,X), 0\u21921 requires S=1,R=0, 1\u21920 requires S=0,R=1, and 1\u21921 requires S=X,R=0. The X means the input is a don't care.",
+        "For a JK flip-flop, 0\u21920 requires J=0,K=X; 0\u21921 requires J=1,K=X; 1\u21920 requires J=X,K=1; and 1\u21921 requires J=X,K=0. The don't-care inputs give the designer freedom to minimise the input logic.",
+        "Excitation tables are used with the state table to build K-maps for each flip-flop input. Choose the flip-flop type that simplifies the input equations. D is simplest to understand, JK often gives the least logic, and T is natural for counters."
+      ],
+      "concepts": [
+        "Excitation versus characteristic table",
+        "Required input for each transition",
+        "Don't-care entries",
+        "Choice of flip-flop type",
+        "Input K-map derivation"
+      ],
+      "formulas": [
+        {
+          "label": "D excitation",
+          "html": "D = Q<sub>next</sub>"
+        },
+        {
+          "label": "T excitation",
+          "html": "T = Q \u2295 Q<sub>next</sub>"
+        },
+        {
+          "label": "JK excitation",
+          "html": "J = Q<sub>next</sub> when Q=0; K = Q<sub>next</sub>\u2032 when Q=1 (X otherwise)"
+        }
+      ],
+      "diagram": {
+        "type": "excitation",
+        "title": "Excitation tables for SR, JK, D and T flip-flops",
+        "alt": "A table listing required inputs for each possible state transition",
+        "caption": "X marks a don't-care input. Excitation tables let the designer work backward from desired next states."
+      },
+      "truthTable": {
+        "caption": "Excitation table",
+        "head": [
+          "Q \u2192 Qnext",
+          "SR",
+          "JK",
+          "D",
+          "T"
+        ],
+        "rows": [
+          [
+            "0 \u2192 0",
+            "0 X",
+            "0 X",
+            "0",
+            "0"
+          ],
+          [
+            "0 \u2192 1",
+            "1 0",
+            "1 X",
+            "1",
+            "1"
+          ],
+          [
+            "1 \u2192 0",
+            "0 1",
+            "X 1",
+            "0",
+            "1"
+          ],
+          [
+            "1 \u2192 1",
+            "X 0",
+            "X 0",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A JK flip-flop must change from Q=1 to Qnext=0. What inputs are required?",
+          "steps": [
+            "Look at the 1\u21920 row of the JK excitation table.",
+            "J is don't care and K must be 1."
+          ],
+          "answer": "J=X, K=1. Setting K=1 resets the flip-flop regardless of J."
+        }
+      ],
+      "applications": [
+        "Sequential circuit design",
+        "Counter and state-machine synthesis",
+        "Minimising flip-flop input logic",
+        "Explaining state transitions"
+      ],
+      "advantages": [
+        "Directly supports design from a state table",
+        "Don't cares simplify input logic",
+        "Works for all flip-flop types"
+      ],
+      "limitations": [
+        "X entries must be handled consistently",
+        "Excitation tables are easy to confuse with next-state tables",
+        "Choice of type affects cost"
+      ],
+      "examPoints": [
+        "D excitation is simply Qnext.",
+        "T excitation is 1 only when the state changes.",
+        "For JK, use don't cares to simplify J and K.",
+        "Excitation table gives required inputs for state transition.",
+        "Different for SR, JK, D, T."
+      ],
+      "summary": "Excitation tables invert the characteristic table: they give the input needed for a desired transition. They are the bridge from state table to flip-flop input equations.",
+      "practiceQuestions": [
+        "Write the T excitation table.",
+        "Find JK inputs for a 0\u21921 transition.",
+        "Why are don't cares useful in excitation design?",
+        "Write excitation table for D flip-flop."
+      ],
+      "mcqs": [
+        {
+          "q": "For a D flip-flop, the excitation input equals:",
+          "options": [
+            "Q",
+            "Qnext",
+            "Q\u2032",
+            "T"
+          ],
+          "answer": "B",
+          "explanation": "A D flip-flop copies D, so D must equal the desired next state."
+        },
+        {
+          "q": "For a T flip-flop, T=1 causes:",
+          "options": [
+            "Hold",
+            "Set",
+            "Reset",
+            "Toggle"
+          ],
+          "answer": "D",
+          "explanation": "T=1 toggles the output; T=0 holds the state."
+        },
+        {
+          "q": "D flip-flop excitation: next state Q+ equals:",
+          "options": [
+            "D",
+            "Q",
+            "T",
+            "J+K"
+          ],
+          "answer": "A",
+          "explanation": "For D FF, Q+ = D."
+        }
+      ]
+    },
+    {
+      "id": "5.6",
+      "slug": "design-procedure-sequential",
+      "title": "Design Procedure for Sequential Circuits",
+      "objectives": [
+        "Convert a word description into a state diagram and state table.",
+        "Select flip-flops and derive input equations using excitation tables.",
+        "Draw and verify the final sequential circuit."
+      ],
+      "definition": "Sequential design is the process of moving from a behavioural specification to a clocked circuit of flip-flops and combinational logic.",
+      "explanation": [
+        "First, understand the required sequence and identify the inputs, outputs and states. Draw a state diagram with one state for each distinct history the circuit must remember. Label transitions with input/output values.",
+        "Derive the state table from the diagram, then reduce equivalent states if possible and assign binary codes. Decide how many flip-flops are needed: n flip-flops can encode up to 2^n states.",
+        "Choose a flip-flop type and use its excitation table to determine the required input for each transition. Build a K-map for each flip-flop input and for each output, and simplify the equations.",
+        "Draw the circuit from the equations, then verify by deriving its state table and comparing it with the specification. Check unused states and ensure the circuit either returns to a valid state or produces a safe output."
+      ],
+      "concepts": [
+        "State diagram",
+        "State table",
+        "State assignment",
+        "Flip-flop selection",
+        "Excitation-table design",
+        "Verification"
+      ],
+      "formulas": [
+        {
+          "label": "Flip-flops needed",
+          "html": "n = ceil(log<sub>2</sub> S)"
+        },
+        {
+          "label": "D input",
+          "html": "D<sub>i</sub> = Q<sub>i(next)</sub>"
+        }
+      ],
+      "diagram": {
+        "type": "design-procedure-seq",
+        "title": "Sequential design flow",
+        "alt": "A flowchart from specification to state diagram, state table, excitation, K-map and circuit",
+        "caption": "The design loop is complete only after the implemented circuit has been verified against the original state diagram."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "Design a one-input sequence detector that outputs 1 after detecting 11.",
+          "steps": [
+            "Define states: S0 (no 1 yet), S1 (last input was 1).",
+            "From S0 on 1 go to S1, on 0 stay S0.",
+            "From S1 on 1 output 1 and stay S1, on 0 go to S0.",
+            "Use one D flip-flop, with D = input.",
+            "Output = Q\u00b7input."
+          ],
+          "answer": "The circuit uses one D flip-flop and an AND gate: D = X, Z = QX."
+        }
+      ],
+      "applications": [
+        "Traffic light controllers",
+        "Digital locks and sequence detectors",
+        "Protocol engines",
+        "Control units in processors"
+      ],
+      "advantages": [
+        "Produces a correct-by-construction circuit",
+        "State diagram is easy to review",
+        "Excitation tables handle any flip-flop type"
+      ],
+      "limitations": [
+        "State explosion for complex behaviour",
+        "Unused states must be considered",
+        "Timing and metastability need extra care"
+      ],
+      "examPoints": [
+        "Draw the state diagram before writing equations.",
+        "Use excitation tables, not characteristic tables, for design.",
+        "Verify unused states and reset behaviour.",
+        "State diagram -> state table -> excitation -> logic.",
+        "Verify with simulation."
+      ],
+      "summary": "Sequential design converts a state diagram into a state table, chooses flip-flops, derives excitation inputs, simplifies with K-maps and verifies the final circuit.",
+      "practiceQuestions": [
+        "Design a sequence detector for 101.",
+        "How many flip-flops are needed for 5 states?",
+        "Why must unused states be handled?",
+        "Design a sequential circuit from a state diagram."
+      ],
+      "mcqs": [
+        {
+          "q": "How many flip-flops are needed to encode 5 states?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "B",
+          "explanation": "Two flip-flops give only 4 codes; three give 8, so at least 3 are needed."
+        },
+        {
+          "q": "Sequential design uses excitation tables to find:",
+          "options": [
+            "Clock frequency",
+            "Required flip-flop inputs",
+            "Output voltage",
+            "Fan-out"
+          ],
+          "answer": "B",
+          "explanation": "Excitation tables map a desired transition to the necessary input values."
+        },
+        {
+          "q": "First step in sequential design is:",
+          "options": [
+            "Excitation table",
+            "State diagram",
+            "Logic diagram",
+            "Verification"
+          ],
+          "answer": "B",
+          "explanation": "Begin with state diagram."
+        }
+      ]
+    },
+    {
+      "id": "5.7",
+      "slug": "design-of-counters",
+      "title": "Design of Counters",
+      "objectives": [
+        "Design a mod-N counter from a state diagram.",
+        "Choose the number of flip-flops and handle unused states.",
+        "Implement a synchronous counter using excitation tables."
+      ],
+      "definition": "A counter is a sequential circuit that goes through a prescribed sequence of states, usually following a binary count.",
+      "explanation": [
+        "A mod-N counter has N distinct states and returns to its initial state after N clock pulses. The number of flip-flops n must satisfy 2^n \u2265 N. If 2^n is greater than N, the unused states must be handled deliberately.",
+        "The design starts with a state diagram or state table. For a binary up-counter, the next state is the present state plus one, with wraparound at N\u22121. For a non-standard sequence, list the states explicitly.",
+        "Use the excitation table of the chosen flip-flop to find the inputs needed for each transition. Minimise each input with a K-map, treating unused states as don't cares unless a self-starting counter is required.",
+        "Synchronous counters apply the same clock to all flip-flops. They are faster and glitch-free compared with ripple counters, but require more combinational logic. A reset input is usually added to force a known initial state."
+      ],
+      "concepts": [
+        "Modulo-N counting",
+        "State diagram for a counter",
+        "Flip-flop count",
+        "Unused states",
+        "Self-starting design",
+        "Synchronous versus ripple"
+      ],
+      "formulas": [
+        {
+          "label": "Flip-flops for modulus N",
+          "html": "n = ceil(log<sub>2</sub> N)"
+        },
+        {
+          "label": "Mod-N terminal count",
+          "html": "Count sequence: 0,1,2,\u2026,N\u22121,0,\u2026"
+        }
+      ],
+      "diagram": {
+        "type": "counter-design",
+        "title": "State diagram of a mod-6 synchronous counter",
+        "alt": "Six states connected in a counting loop from 000 to 101 and back to 000",
+        "caption": "A mod-6 counter uses three flip-flops. The two unused codes must be directed safely back into the loop."
+      },
+      "truthTable": {
+        "caption": "Mod-6 counter state sequence",
+        "head": [
+          "Clock",
+          "Q2 Q1 Q0",
+          "Decimal"
+        ],
+        "rows": [
+          [
+            "0",
+            "000",
+            "0"
+          ],
+          [
+            "1",
+            "001",
+            "1"
+          ],
+          [
+            "2",
+            "010",
+            "2"
+          ],
+          [
+            "3",
+            "011",
+            "3"
+          ],
+          [
+            "4",
+            "100",
+            "4"
+          ],
+          [
+            "5",
+            "101",
+            "5"
+          ],
+          [
+            "6",
+            "000",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "How many flip-flops are needed for a mod-6 counter, and what happens to states 110 and 111?",
+          "steps": [
+            "2^2=4 is too small; 2^3=8 is enough, so 3 flip-flops are needed.",
+            "States 000 through 101 are used; 110 and 111 are unused.",
+            "Define their next states to return to 000, or use a reset condition."
+          ],
+          "answer": "Three flip-flops are required. Unused states should be forced into the valid count sequence for reliable operation."
+        }
+      ],
+      "applications": [
+        "Digital clocks and timers",
+        "Frequency division",
+        "Event counting",
+        "Address generation"
+      ],
+      "advantages": [
+        "Predictable periodic sequence",
+        "Simple to build with flip-flops",
+        "Synchronous design avoids ripple glitches"
+      ],
+      "limitations": [
+        "Unused states can lock up if not handled",
+        "Wide counters need more logic",
+        "Clock distribution must be balanced"
+      ],
+      "examPoints": [
+        "Use n = ceil(log2 N) flip-flops.",
+        "Unused states are don't cares only if the counter is guaranteed to recover.",
+        "Synchronous counters clock all flip-flops together.",
+        "Modulo-N counter has N states.",
+        "Use excitation tables for design."
+      ],
+      "summary": "A counter is designed from a state sequence by choosing enough flip-flops, deriving excitation inputs and handling unused states. A mod-N counter returns to zero after N counts.",
+      "practiceQuestions": [
+        "Design a mod-5 counter state diagram.",
+        "How many flip-flops are needed for mod-10?",
+        "Why is a self-starting counter important?",
+        "Design a mod-6 counter."
+      ],
+      "mcqs": [
+        {
+          "q": "How many flip-flops are needed for a mod-10 counter?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "10"
+          ],
+          "answer": "B",
+          "explanation": "3 flip-flops give 8 states, which is insufficient; 4 give 16, so 4 are needed."
+        },
+        {
+          "q": "A mod-6 counter returns to its initial state after how many clock pulses?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "answer": "C",
+          "explanation": "Modulo-6 means there are six distinct states before repeating."
+        },
+        {
+          "q": "A mod-8 counter has how many states?",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "16"
+          ],
+          "answer": "B",
+          "explanation": "Mod-8 counter cycles through 8 states."
+        }
+      ]
+    },
+    {
+      "id": "5.8",
+      "slug": "design-with-state-equations",
+      "title": "Design with State Equations",
+      "objectives": [
+        "Write next-state equations from a state table.",
+        "Implement a sequential circuit directly from state equations.",
+        "Analyse the effect of unused states in an equation-based design."
+      ],
+      "definition": "Design with state equations expresses each flip-flop's next state as a Boolean function of the present state and inputs, then implements those functions with flip-flops and combinational logic.",
+      "explanation": [
+        "A state table can be converted directly into equations. For each state bit Q_i(next), write a Boolean expression in terms of the present state bits and the inputs. Simplify each expression with a K-map or algebra.",
+        "With D flip-flops, the next-state equation is also the D input equation, so implementation is direct. With JK or T flip-flops, use the excitation table to convert next-state requirements into input equations.",
+        "The equations define the complete state machine. Unused states appear as don't-care rows in the K-map. If a don't-care assignment accidentally creates a lock-up state, the machine may never recover after a power glitch.",
+        "This approach is common in modern digital design because hardware description languages naturally express next-state logic as equations. Simulation and formal checks verify that the equations match the intended state diagram."
+      ],
+      "concepts": [
+        "Next-state equations",
+        "D input equations",
+        "Equation-based implementation",
+        "Unused state assignment",
+        "Formal verification"
+      ],
+      "formulas": [
+        {
+          "label": "D implementation",
+          "html": "D<sub>i</sub> = Q<sub>i(next)</sub>"
+        },
+        {
+          "label": "Generic next state",
+          "html": "Q<sub>next</sub> = f(inputs, present state)"
+        }
+      ],
+      "diagram": {
+        "type": "state-equations",
+        "title": "From state table to next-state equations",
+        "alt": "A state table and K-maps deriving next-state equations for two flip-flops",
+        "caption": "Each next-state bit is a Boolean function. With D flip-flops, these functions connect directly to the D inputs."
+      },
+      "truthTable": {
+        "caption": "Two-bit counter equations",
+        "head": [
+          "Present Q1Q0",
+          "Next Q1+",
+          "Next Q0+"
+        ],
+        "rows": [
+          [
+            "00",
+            "0",
+            "1"
+          ],
+          [
+            "01",
+            "1",
+            "0"
+          ],
+          [
+            "10",
+            "1",
+            "1"
+          ],
+          [
+            "11",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Derive D inputs for a two-bit counter with sequence 00,01,10,11,00.",
+          "steps": [
+            "Q0 toggles every clock: Q0+ = Q0\u2032.",
+            "Q1 toggles when Q0=1: Q1+ = Q1 \u2295 Q0.",
+            "For D flip-flops, D0 = Q0\u2032 and D1 = Q1 \u2295 Q0."
+          ],
+          "answer": "D0 = Q0\u2032, D1 = Q1 \u2295 Q0."
+        }
+      ],
+      "applications": [
+        "FPGA and ASIC state machines",
+        "High-level synthesis",
+        "Counter and controller design",
+        "Formal equivalence checking"
+      ],
+      "advantages": [
+        "Direct mapping to hardware",
+        "Easy to automate",
+        "Works well with HDLs"
+      ],
+      "limitations": [
+        "Unused states may cause lock-up",
+        "Equations can become complex",
+        "Timing must still be verified separately"
+      ],
+      "examPoints": [
+        "With D flip-flops, next-state equations are the D inputs.",
+        "Unused states must be assigned deliberately.",
+        "State equations must cover every valid input combination.",
+        "State equations define next state.",
+        "Derive flip-flop inputs from equations."
+      ],
+      "summary": "State equations describe next states as Boolean functions. They are especially convenient with D flip-flops and are the basis of HDL-based sequential design.",
+      "practiceQuestions": [
+        "Derive D inputs for the two-bit counter in the example.",
+        "Why are unused states important in equation-based design?",
+        "How do JK excitation tables change the process?",
+        "Design using state equations."
+      ],
+      "mcqs": [
+        {
+          "q": "For a D flip-flop, the D input equals:",
+          "options": [
+            "Q",
+            "Qnext",
+            "Q\u2032",
+            "Clock"
+          ],
+          "answer": "B",
+          "explanation": "The next state of a D flip-flop is its D input, so D = Qnext."
+        },
+        {
+          "q": "Unused states in a state equation should be:",
+          "options": [
+            "Ignored forever",
+            "Assigned safe next states",
+            "Always coded as 0",
+            "Removed from the clock"
+          ],
+          "answer": "B",
+          "explanation": "A robust design must recover from unused states, usually by directing them back to a valid state."
+        },
+        {
+          "q": "State equation relates:",
+          "options": [
+            "Present state to input",
+            "Next state to present state and input",
+            "Output to clock",
+            "Clock to data"
+          ],
+          "answer": "B",
+          "explanation": "Next state = f(present state, input)."
+        }
+      ]
+    },
+    {
+      "id": "5.9",
+      "slug": "registers",
+      "title": "Registers",
+      "objectives": [
+        "Explain the function of a register.",
+        "Design a parallel-load register using D flip-flops.",
+        "Distinguish parallel load from serial load."
+      ],
+      "definition": "A register is a group of flip-flops that stores a multi-bit binary word and can load or output the word in parallel.",
+      "explanation": [
+        "An n-bit register uses n flip-flops sharing a common clock. Each flip-flop stores one bit. When the load signal is active, all bits are captured simultaneously on the clock edge; otherwise the register holds its value.",
+        "A simple parallel-load register connects each data input to a D flip-flop. For controlled loading, a 2-to-1 multiplexer or an enable input selects between the old value and the new data. The 74174 and 74374 are common octal D registers.",
+        "Registers are used for temporary data storage, operand storage in a CPU, pipeline stages, and interface buffering. A register file contains several registers with address-based read and write selection.",
+        "A shift register is a special register that moves bits from one flip-flop to the next. It can convert between serial and parallel data formats, generate delays, and perform multiplication or division by powers of two."
+      ],
+      "concepts": [
+        "n-bit storage",
+        "Common clock",
+        "Parallel load",
+        "Load enable",
+        "Register file",
+        "Shift register as a special case"
+      ],
+      "formulas": [
+        {
+          "label": "Storage capacity",
+          "html": "n flip-flops store n bits"
+        },
+        {
+          "label": "D register",
+          "html": "Q<sub>i(next)</sub> = D<sub>i</sub> when load = 1"
+        }
+      ],
+      "diagram": {
+        "type": "register",
+        "title": "Four-bit parallel-load register",
+        "alt": "Four D flip-flops with a common clock and load enable",
+        "caption": "All four bits are captured together on the active clock edge when the load enable is active."
+      },
+      "truthTable": {
+        "caption": "Load-enable behaviour",
+        "head": [
+          "Load",
+          "Clock",
+          "Qnext"
+        ],
+        "rows": [
+          [
+            "0",
+            "\u2191",
+            "Q (hold)"
+          ],
+          [
+            "1",
+            "\u2191",
+            "D"
+          ],
+          [
+            "X",
+            "No edge",
+            "Q (hold)"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A 4-bit register currently stores 1010. Load is 1 and D=0110 at the next clock edge. What is stored?",
+          "steps": [
+            "Load=1 enables parallel loading.",
+            "All D inputs are captured simultaneously.",
+            "The old value 1010 is replaced by 0110."
+          ],
+          "answer": "The register stores 0110 after the clock edge."
+        }
+      ],
+      "applications": [
+        "CPU registers and accumulators",
+        "Pipeline and interface buffers",
+        "Configuration storage",
+        "Data transfer between modules"
+      ],
+      "advantages": [
+        "Stores a whole word at once",
+        "Fast parallel access",
+        "Simple D flip-flop implementation"
+      ],
+      "limitations": [
+        "Needs one flip-flop per bit",
+        "Load control adds logic",
+        "Large registers consume area and power"
+      ],
+      "examPoints": [
+        "A register is a set of flip-flops with a common clock.",
+        "Parallel load writes all bits on one clock edge.",
+        "A shift register moves bits rather than loading them independently.",
+        "Register stores multiple bits.",
+        "Parallel load and clear controls."
+      ],
+      "summary": "Registers store multi-bit words using a common clock. Parallel-load registers capture all bits simultaneously and are fundamental storage elements in digital systems.",
+      "practiceQuestions": [
+        "Draw a 4-bit parallel-load register.",
+        "Explain the role of the load enable.",
+        "Distinguish a register from a shift register.",
+        "Explain register with parallel load."
+      ],
+      "mcqs": [
+        {
+          "q": "An 8-bit register stores how many bits?",
+          "options": [
+            "1",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": "C",
+          "explanation": "One flip-flop per bit means an 8-bit register stores 8 bits."
+        },
+        {
+          "q": "In a parallel-load register, all bits are loaded:",
+          "options": [
+            "One at a time",
+            "On the same clock edge",
+            "Only during reset",
+            "Without a clock"
+          ],
+          "answer": "B",
+          "explanation": "Parallel loading captures all data bits simultaneously."
+        },
+        {
+          "q": "A 4-bit register stores:",
+          "options": [
+            "1 bit",
+            "4 bits",
+            "8 bits",
+            "16 bits"
+          ],
+          "answer": "B",
+          "explanation": "4-bit register stores 4 bits."
+        }
+      ]
+    },
+    {
+      "id": "5.10",
+      "slug": "shift-registers",
+      "title": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "objectives": [
+        "Explain the four shift-register configurations.",
+        "Trace the contents of a shift register over several clocks.",
+        "Describe serial-to-parallel and parallel-to-serial conversion."
+      ],
+      "definition": "A shift register is a register in which binary data shifts one position per clock, allowing serial or parallel input and output.",
+      "explanation": [
+        "SISO (serial-in, serial-out) accepts one bit per clock and outputs one bit per clock after a delay equal to the register length. It is used for delay lines and serial data transfer.",
+        "SIPO (serial-in, parallel-out) accepts bits serially and makes the complete word available in parallel. It converts a serial stream into a parallel word, as in a serial receiver.",
+        "PISO (parallel-in, serial-out) loads a word in parallel and shifts it out one bit at a time. It is used in serial transmitters and parallel-to-serial conversion.",
+        "PIPO (parallel-in, parallel-out) loads and outputs all bits in parallel. It is essentially a parallel register with shift capability. Shift registers may also support left shift, right shift, hold and clear, as in the 74194."
+      ],
+      "concepts": [
+        "Serial versus parallel data",
+        "Shift direction",
+        "Serial-to-parallel conversion",
+        "Parallel-to-serial conversion",
+        "Shift register control modes"
+      ],
+      "formulas": [
+        {
+          "label": "Shift delay for n bits",
+          "html": "n clock periods for a full word"
+        },
+        {
+          "label": "Division by 2",
+          "html": "Right shift of an unsigned binary number"
+        }
+      ],
+      "diagram": {
+        "type": "shift-register",
+        "title": "Four-bit serial-in, parallel-out shift register",
+        "alt": "Four D flip-flops connected in a chain with serial input and parallel outputs",
+        "caption": "Each clock shifts the stored bits one position to the right and brings in a new serial bit."
+      },
+      "truthTable": {
+        "caption": "Serial input sequence shifting through a 4-bit register",
+        "head": [
+          "Clock",
+          "Serial in",
+          "Q3 Q2 Q1 Q0"
+        ],
+        "rows": [
+          [
+            "0",
+            "-",
+            "0000"
+          ],
+          [
+            "1",
+            "1",
+            "1000"
+          ],
+          [
+            "2",
+            "0",
+            "0100"
+          ],
+          [
+            "3",
+            "1",
+            "1010"
+          ],
+          [
+            "4",
+            "1",
+            "1101"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A 4-bit SIPO register starts at 0000 and receives serial bits 1,0,1,1 (MSB first). What is the parallel output after four clocks?",
+          "steps": [
+            "After 1: 1000.",
+            "After 0: 0100.",
+            "After 1: 1010.",
+            "After 1: 1101."
+          ],
+          "answer": "The parallel output is 1101."
+        }
+      ],
+      "applications": [
+        "Serial communication",
+        "Keyboard and display interfaces",
+        "Delay lines",
+        "Multiplication and division by powers of two"
+      ],
+      "advantages": [
+        "Converts between serial and parallel formats",
+        "Saves pins in communication",
+        "Simple chain structure"
+      ],
+      "limitations": [
+        "Serial transfer takes multiple clocks",
+        "Data can be lost if shift timing is wrong",
+        "Long chains add latency"
+      ],
+      "examPoints": [
+        "SIPO converts serial input to parallel output.",
+        "PISO converts parallel input to serial output.",
+        "A right shift divides an unsigned binary number by 2.",
+        "SISO, SIPO, PISO, PIPO types.",
+        "Each clock shifts bits by one."
+      ],
+      "summary": "Shift registers move data one bit per clock. SISO, SIPO, PISO and PIPO cover the four combinations of serial/parallel input and output.",
+      "practiceQuestions": [
+        "Trace four bits through a 4-bit SISO register.",
+        "Explain SIPO vs PISO with one application each.",
+        "How many clocks are needed to shift an 8-bit word out serially?",
+        "Compare SISO and SIPO shift registers."
+      ],
+      "mcqs": [
+        {
+          "q": "Which shift register converts serial data to parallel data?",
+          "options": [
+            "SISO",
+            "SIPO",
+            "PISO",
+            "PIPO"
+          ],
+          "answer": "B",
+          "explanation": "Serial-in, parallel-out accepts bits one at a time and presents the word in parallel."
+        },
+        {
+          "q": "A right shift of an unsigned binary number is equivalent to:",
+          "options": [
+            "Multiplying by 2",
+            "Dividing by 2",
+            "Adding 1",
+            "Inverting all bits"
+          ],
+          "answer": "B",
+          "explanation": "Each right shift moves every bit to a lower weight, effectively dividing by 2."
+        },
+        {
+          "q": "PIPO stands for:",
+          "options": [
+            "Parallel In Parallel Out",
+            "Serial In Serial Out",
+            "Parallel In Serial Out",
+            "Serial In Parallel Out"
+          ],
+          "answer": "A",
+          "explanation": "PIPO = Parallel In Parallel Out."
+        }
+      ]
+    },
+    {
+      "id": "5.11",
+      "slug": "ripple-counters",
+      "title": "Ripple Counters",
+      "objectives": [
+        "Explain how an asynchronous ripple counter works.",
+        "Determine the modulus from the number of flip-flops.",
+        "Identify glitches and propagation delay in ripple counters."
+      ],
+      "definition": "A ripple counter is an asynchronous counter in which the output of one flip-flop clocks the next, causing the count to ripple through the stages.",
+      "explanation": [
+        "A basic binary ripple counter uses T or JK flip-flops in toggle mode. The first flip-flop is clocked by the external clock, and each subsequent flip-flop is clocked by the previous output. Because each stage divides frequency by two, n stages divide by 2^n.",
+        "The sequence is binary counting. The LSB changes on every clock, the next bit changes when the LSB falls, and so on. The counter is simple and needs no global clock distribution to every stage.",
+        "The main disadvantage is propagation delay. The final output is not valid until the change has rippled through every stage. Intermediate states can also produce short glitches, which can cause errors in combinational decoding logic.",
+        "A mod-N ripple counter can be built by decoding the terminal count and resetting the flip-flops. The reset condition must be designed carefully so that the decoded state is momentary and does not get stuck. Synchronous counters avoid these glitches."
+      ],
+      "concepts": [
+        "Asynchronous clocking",
+        "Divide-by-2 stages",
+        "Ripple delay",
+        "Decoding glitches",
+        "Mod-N reset"
+      ],
+      "formulas": [
+        {
+          "label": "Modulus",
+          "html": "2<sup>n</sup> for n flip-flops"
+        },
+        {
+          "label": "Frequency division",
+          "html": "f<sub>out</sub> = f<sub>clock</sub> / 2<sup>n</sup>"
+        }
+      ],
+      "diagram": {
+        "type": "ripple-counter",
+        "title": "Four-bit ripple counter",
+        "alt": "Four toggle flip-flops connected in a chain, each clocked by the previous output",
+        "caption": "The first flip-flop is clocked by the external clock; each following stage is clocked by the preceding output."
+      },
+      "truthTable": {
+        "caption": "Three-bit ripple counter sequence",
+        "head": [
+          "Clock",
+          "Q2 Q1 Q0",
+          "Decimal"
+        ],
+        "rows": [
+          [
+            "0",
+            "000",
+            "0"
+          ],
+          [
+            "1",
+            "001",
+            "1"
+          ],
+          [
+            "2",
+            "010",
+            "2"
+          ],
+          [
+            "3",
+            "011",
+            "3"
+          ],
+          [
+            "4",
+            "100",
+            "4"
+          ],
+          [
+            "5",
+            "101",
+            "5"
+          ],
+          [
+            "6",
+            "110",
+            "6"
+          ],
+          [
+            "7",
+            "111",
+            "7"
+          ],
+          [
+            "8",
+            "000",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "A ripple counter has 4 flip-flops and a 1 kHz clock. What is the output frequency of the last stage?",
+          "steps": [
+            "Each flip-flop divides the frequency by 2.",
+            "Four stages divide by 2^4 = 16.",
+            "1000 Hz / 16 = 62.5 Hz."
+          ],
+          "answer": "The final stage outputs 62.5 Hz and the counter has modulus 16."
+        }
+      ],
+      "applications": [
+        "Frequency dividers",
+        "Simple event counters",
+        "Digital clocks",
+        "Low-cost timing circuits"
+      ],
+      "advantages": [
+        "Very simple hardware",
+        "No global clock distribution",
+        "Natural frequency division"
+      ],
+      "limitations": [
+        "Ripple delay limits speed",
+        "Decoded outputs can glitch",
+        "Not ideal for large widths"
+      ],
+      "examPoints": [
+        "An n-stage ripple counter has modulus 2^n.",
+        "Each stage divides frequency by two.",
+        "Ripple counters are asynchronous.",
+        "Asynchronous: clock ripples through stages.",
+        "Decoded outputs may glitch."
+      ],
+      "summary": "Ripple counters chain toggle flip-flops so that each stage divides frequency by two. They are simple but suffer from propagation delay and glitches.",
+      "practiceQuestions": [
+        "Draw a 3-bit ripple counter.",
+        "What is the modulus of a 5-flip-flop ripple counter?",
+        "Why can decoded ripple outputs glitch?",
+        "Explain ripple counter delay."
+      ],
+      "mcqs": [
+        {
+          "q": "A 4-bit ripple counter has modulus:",
+          "options": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "answer": "C",
+          "explanation": "Four stages give 2^4 = 16 states."
+        },
+        {
+          "q": "Ripple counters are:",
+          "options": [
+            "Synchronous",
+            "Asynchronous",
+            "Combinational",
+            "Analog"
+          ],
+          "answer": "B",
+          "explanation": "The flip-flops are clocked by each other, not by one common clock."
+        },
+        {
+          "q": "Ripple counter is:",
+          "options": [
+            "Synchronous",
+            "Asynchronous",
+            "Combinational",
+            "None"
+          ],
+          "answer": "B",
+          "explanation": "Ripple counter is asynchronous."
+        }
+      ]
+    },
+    {
+      "id": "5.12",
+      "slug": "synchronous-counters",
+      "title": "Synchronous Counters",
+      "objectives": [
+        "Explain how a synchronous counter differs from a ripple counter.",
+        "Design a synchronous binary counter using flip-flops.",
+        "Describe ring and Johnson counters."
+      ],
+      "definition": "A synchronous counter is a counter in which all flip-flops are clocked by the same clock signal, so state changes occur simultaneously.",
+      "explanation": [
+        "In a synchronous binary counter, the clock inputs of all flip-flops are connected together. The flip-flop inputs are derived from the present state so that, on each clock edge, every flip-flop moves to its correct next state at the same time.",
+        "For a binary up-counter using T flip-flops, the LSB toggles every clock. Each higher bit toggles only when all lower bits are 1. This can be implemented with AND gates that feed the T inputs.",
+        "Because all changes are clocked together, synchronous counters do not have ripple delay through the stages. There can still be propagation delay within the combinational logic, so setup and hold times must be respected.",
+        "A ring counter circulates a single 1 through a shift register, giving a modulus equal to the number of stages. A Johnson counter feeds back the inverted last output, giving 2n states. Both are simple synchronous sequence generators."
+      ],
+      "concepts": [
+        "Common clock",
+        "Synchronous next-state logic",
+        "Terminal count",
+        "Ring counter",
+        "Johnson counter",
+        "Setup and hold time"
+      ],
+      "formulas": [
+        {
+          "label": "Binary up-counter",
+          "html": "Q<sub>i(next)</sub> = Q<sub>i</sub> \u2295 (Q<sub>i\u22121</sub>\u00b7\u2026\u00b7Q<sub>0</sub>)"
+        },
+        {
+          "label": "Ring modulus",
+          "html": "n states for n stages"
+        },
+        {
+          "label": "Johnson modulus",
+          "html": "2n states for n stages"
+        }
+      ],
+      "diagram": {
+        "type": "sync-counter",
+        "title": "Four-bit synchronous binary counter",
+        "alt": "Four flip-flops sharing a common clock with AND gates feeding toggle inputs",
+        "caption": "All flip-flops receive the same clock. AND gates enable each stage to toggle only when all lower bits are 1."
+      },
+      "truthTable": {
+        "caption": "Synchronous 3-bit counter sequence",
+        "head": [
+          "Clock",
+          "Q2 Q1 Q0",
+          "Decimal"
+        ],
+        "rows": [
+          [
+            "0",
+            "000",
+            "0"
+          ],
+          [
+            "1",
+            "001",
+            "1"
+          ],
+          [
+            "2",
+            "010",
+            "2"
+          ],
+          [
+            "3",
+            "011",
+            "3"
+          ],
+          [
+            "4",
+            "100",
+            "4"
+          ],
+          [
+            "5",
+            "101",
+            "5"
+          ],
+          [
+            "6",
+            "110",
+            "6"
+          ],
+          [
+            "7",
+            "111",
+            "7"
+          ],
+          [
+            "8",
+            "000",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Design the toggle conditions for a 3-bit synchronous binary up-counter.",
+          "steps": [
+            "T0 = 1: LSB toggles every clock.",
+            "T1 = Q0: second bit toggles when Q0=1.",
+            "T2 = Q1Q0: third bit toggles when Q1=1 and Q0=1."
+          ],
+          "answer": "T0=1, T1=Q0, T2=Q1Q0."
+        }
+      ],
+      "applications": [
+        "High-speed digital counters",
+        "Clock generation and division",
+        "State sequencing",
+        "Ring and Johnson controllers"
+      ],
+      "advantages": [
+        "No ripple delay",
+        "Glitch-free decoded states",
+        "Suitable for high-speed designs"
+      ],
+      "limitations": [
+        "More combinational logic",
+        "Clock skew must be controlled",
+        "Wide counters need carry logic"
+      ],
+      "examPoints": [
+        "All flip-flops in a synchronous counter share one clock.",
+        "The LSB toggles every clock; higher bits toggle when lower bits are all 1.",
+        "A ring counter has n states, a Johnson counter has 2n.",
+        "All flip-flops share common clock.",
+        "No ripple delay; faster."
+      ],
+      "summary": "Synchronous counters clock every flip-flop together and compute the next state with combinational logic. They are faster and cleaner than ripple counters but need more logic.",
+      "practiceQuestions": [
+        "Design toggle inputs for a 4-bit synchronous counter.",
+        "Compare ripple and synchronous counters.",
+        "How many states does a 4-stage Johnson counter have?",
+        "Compare ripple vs synchronous counters."
+      ],
+      "mcqs": [
+        {
+          "q": "In a synchronous counter, all flip-flops are driven by:",
+          "options": [
+            "Different clocks",
+            "The same clock",
+            "The output of the previous flip-flop",
+            "No clock"
+          ],
+          "answer": "B",
+          "explanation": "Synchronous operation means a common clock reaches every flip-flop."
+        },
+        {
+          "q": "A 4-stage ring counter has how many states?",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": "B",
+          "explanation": "A ring counter circulates one bit through n stages, giving n states."
+        },
+        {
+          "q": "Synchronous counter advantage:",
+          "options": [
+            "Simpler",
+            "Faster, no ripple delay",
+            "Cheaper",
+            "Lower power"
+          ],
+          "answer": "B",
+          "explanation": "Synchronous counters have no ripple delay."
+        }
+      ]
+    },
+    {
+      "id": "5.13",
+      "slug": "timing-sequences",
+      "title": "Timing Sequences and Timing Diagrams",
+      "objectives": [
+        "Read and draw timing diagrams for clocked circuits.",
+        "Relate propagation delay, setup time and hold time to correct operation.",
+        "Explain clock skew and metastability."
+      ],
+      "definition": "A timing sequence is the ordered set of signal transitions in a digital circuit, usually shown as a timing diagram aligned to clock edges.",
+      "explanation": [
+        "A timing diagram shows clock, inputs, internal states and outputs on a common time axis. Arrows or dashed lines mark cause and effect. For edge-triggered circuits, outputs change after the active clock edge, not at the same instant.",
+        "Propagation delay t_pd is the time from an input transition to a valid output transition. Setup time t_su is the minimum time data must be stable before the active clock edge. Hold time t_h is the minimum time it must remain stable after the edge.",
+        "A violation of setup or hold time can drive a flip-flop into a metastable state, where its output is neither a valid 0 nor 1 for some time. Synchronisers and adequate timing margins reduce the chance of metastability.",
+        "Clock skew is the difference in arrival time of the clock at different flip-flops. Too much skew can cause a downstream flip-flop to capture old data. Careful clock distribution and timing analysis are essential in high-speed synchronous systems."
+      ],
+      "concepts": [
+        "Timing diagram",
+        "Propagation delay",
+        "Setup and hold time",
+        "Clock skew",
+        "Metastability",
+        "Synchronous timing margins"
+      ],
+      "formulas": [
+        {
+          "label": "Setup constraint",
+          "html": "t<sub>clk</sub> \u2265 t<sub>pd</sub> + t<sub>comb</sub> + t<sub>su</sub>"
+        },
+        {
+          "label": "Hold constraint",
+          "html": "t<sub>pd</sub> + t<sub>comb</sub> \u2265 t<sub>h</sub>"
+        }
+      ],
+      "diagram": {
+        "type": "timing",
+        "title": "Timing diagram with setup and hold windows",
+        "alt": "A clock waveform, data waveform and shaded setup and hold windows",
+        "caption": "Data must be stable during the setup and hold window around the active clock edge. The output changes after propagation delay."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "A flip-flop has t_su=2 ns, t_pd=5 ns and a combinational path of 8 ns. What is the minimum clock period?",
+          "steps": [
+            "Use the setup constraint: T \u2265 t_pd + t_comb + t_su.",
+            "T \u2265 5 + 8 + 2 = 15 ns.",
+            "The maximum clock frequency is 1/15 ns \u2248 66.7 MHz."
+          ],
+          "answer": "The minimum period is 15 ns, giving a maximum frequency of about 66.7 MHz."
+        }
+      ],
+      "applications": [
+        "Timing verification of digital systems",
+        "Clock frequency calculation",
+        "High-speed interface design",
+        "Debugging intermittent faults"
+      ],
+      "advantages": [
+        "Makes cause and effect visible",
+        "Supports timing budgets",
+        "Helps diagnose race and skew problems"
+      ],
+      "limitations": [
+        "Diagrams assume ideal edges unless delays are drawn",
+        "Worst-case analysis needs process and temperature data",
+        "Metastability is probabilistic"
+      ],
+      "examPoints": [
+        "Setup time is before the edge; hold time is after the edge.",
+        "Propagation delay is not zero.",
+        "Clock skew reduces the effective timing margin.",
+        "Setup and hold times define valid window.",
+        "Clock skew reduces timing margin."
+      ],
+      "summary": "Timing diagrams show when signals change relative to the clock. Setup time, hold time, propagation delay and skew determine the maximum reliable clock frequency.",
+      "practiceQuestions": [
+        "Draw a timing diagram for a D flip-flop.",
+        "Define setup time and hold time.",
+        "Calculate fmax for t_pd=4 ns, t_comb=6 ns and t_su=2 ns.",
+        "Explain setup and hold time."
+      ],
+      "mcqs": [
+        {
+          "q": "Data must be stable for a short time before the clock edge. This is:",
+          "options": [
+            "Hold time",
+            "Setup time",
+            "Propagation delay",
+            "Clock skew"
+          ],
+          "answer": "B",
+          "explanation": "Setup time is the required stable interval before the active clock edge."
+        },
+        {
+          "q": "Metastability can occur when:",
+          "options": [
+            "Setup or hold time is violated",
+            "The clock is stopped",
+            "The output is 0",
+            "A gate has fan-out 1"
+          ],
+          "answer": "A",
+          "explanation": "A timing violation can leave a flip-flop in an unstable intermediate state."
+        },
+        {
+          "q": "Hold time is:",
+          "options": [
+            "Time data must stay stable after clock edge",
+            "Time before clock edge",
+            "Clock period",
+            "Propagation delay"
+          ],
+          "answer": "A",
+          "explanation": "Hold time requires data stable after active edge."
+        }
+      ]
+    }
+  ]
+}

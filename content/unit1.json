@@ -1,0 +1,979 @@
+{
+  "unit": 1,
+  "title": "Binary Systems",
+  "slug": "binary-systems",
+  "lectures": 8,
+  "description": "Build the foundation of digital electronics: digital systems, number bases, conversions, complements and binary codes.",
+  "intro": "Digital Electronics begins with the language of machines: binary numbers. This unit explains why digital systems use only 0 and 1, how numbers move between bases, how complements simplify subtraction, and how binary codes represent decimal digits and characters.",
+  "topics": [
+    {
+      "id": "1.1",
+      "slug": "introduction-to-digital-computers",
+      "title": "Introduction to Digital Computers and Digital Systems",
+      "objectives": [
+        "Explain what a digital system is and identify its main building blocks.",
+        "Distinguish analog signals from digital signals with examples.",
+        "Describe how a digital computer processes, stores and transfers information."
+      ],
+      "definition": "A digital system is an arrangement of digital circuits that accepts discrete input values and processes them according to a defined set of rules to produce discrete outputs.",
+      "explanation": [
+        "A digital system works with signals that have only a limited number of allowed values. In binary digital electronics these values are logic 0 and logic 1, represented by two voltage ranges rather than one exact voltage.",
+        "Every digital computer follows the same basic cycle: input devices bring data in, the central processing unit (CPU) executes instructions, memory stores programs and data, and output devices present the result. The buses carry data, addresses and control signals between these units.",
+        "Digital processing is reliable because small voltage variations do not change a 0 into a 1 as long as the signal stays inside its defined range. Digital circuits are also easier to design, test, store and reproduce than analog circuits.",
+        "An analog signal changes continuously, like a microphone voltage or the mercury level in a thermometer. A digital signal changes in steps, like a switch, a clock pulse or a binary counter. Most real-world quantities are analog; an ADC converts them to digital form and a DAC converts digital results back."
+      ],
+      "concepts": [
+        "Discrete versus continuous signals",
+        "CPU, memory, input and output units",
+        "Address, data and control buses",
+        "ADC and DAC as interface circuits"
+      ],
+      "formulas": [
+        {
+          "label": "Number of distinct n-bit words",
+          "html": "N = 2<sup>n</sup>"
+        },
+        {
+          "label": "ADC resolution",
+          "html": "Step size = V<sub>ref</sub> / 2<sup>n</sup>"
+        }
+      ],
+      "diagram": {
+        "type": "computer-block",
+        "title": "Block diagram of a digital computer",
+        "alt": "A block diagram linking input unit, CPU, memory and output unit through system buses",
+        "caption": "The CPU fetches instructions and data from memory, processes them, and exchanges results with input and output devices over buses."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "A digital system stores 8-bit words. How many different values can one word represent?",
+          "steps": [
+            "The number of distinct combinations of n bits is 2 raised to the power n.",
+            "Here n = 8, so N = 2^8.",
+            "2^8 = 256."
+          ],
+          "answer": "One 8-bit word can represent 256 different values, numbered 0 to 255."
+        }
+      ],
+      "applications": [
+        "Computers, smartphones and embedded controllers",
+        "Digital watches, calculators and instruments",
+        "Digital communication and data storage"
+      ],
+      "advantages": [
+        "High noise immunity",
+        "Easy storage and error correction",
+        "Programmable and repeatable behaviour"
+      ],
+      "limitations": [
+        "Real-world signals must be converted with ADC/DAC",
+        "Quantisation error occurs in conversion",
+        "Digital circuits can consume switching power"
+      ],
+      "examPoints": [
+        "Draw the computer block diagram and label the three buses.",
+        "Write at least four differences between analog and digital signals.",
+        "Remember: digital means discrete levels, not necessarily binary; binary is the most common digital representation.",
+        "Distinguish digital vs analog with at least four points for 4-mark questions.",
+        "Always label the three buses (data, address, control) in the block diagram."
+      ],
+      "summary": "Digital systems process discrete 0/1 signals using input, memory, processing and output blocks. Their reliability and programmability explain why modern computers are digital.",
+      "practiceQuestions": [
+        "Define a digital system with two examples.",
+        "Explain the role of the CPU, memory and buses.",
+        "Compare analog and digital signals in a table with five points.",
+        "Explain the role of ADC and DAC in a digital system."
+      ],
+      "mcqs": [
+        {
+          "q": "Which unit carries out arithmetic and logic operations?",
+          "options": [
+            "Input unit",
+            "ALU",
+            "Output unit",
+            "Power supply"
+          ],
+          "answer": "B",
+          "explanation": "The Arithmetic Logic Unit inside the CPU performs arithmetic and logic operations."
+        },
+        {
+          "q": "A signal that changes continuously with time is called:",
+          "options": [
+            "Digital",
+            "Binary",
+            "Analog",
+            "Clocked"
+          ],
+          "answer": "C",
+          "explanation": "An analog signal has a continuous range of values instead of discrete levels."
+        },
+        {
+          "q": "Which bus carries the memory address?",
+          "options": [
+            "Data bus",
+            "Address bus",
+            "Control bus",
+            "Power bus"
+          ],
+          "answer": "B",
+          "explanation": "The address bus carries the location to be accessed in memory."
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "slug": "binary-numbers",
+      "title": "Binary Numbers",
+      "objectives": [
+        "Write decimal numbers using binary positional notation.",
+        "Identify the most significant bit and least significant bit.",
+        "Perform basic binary addition and subtraction."
+      ],
+      "definition": "A binary number is a number expressed in base 2 using only the digits 0 and 1, where each position has a weight that is a power of two.",
+      "explanation": [
+        "In the decimal system, the number 347 means 3\u00d7100 + 4\u00d710 + 7\u00d71. In binary the base is 2, so the digits multiply powers of two: 8, 4, 2, 1, and so on. For example, 1011\u2082 = 1\u00d78 + 0\u00d74 + 1\u00d72 + 1\u00d71 = 11\u2081\u2080.",
+        "The rightmost bit is the least significant bit (LSB), because it has the smallest weight. The leftmost bit is the most significant bit (MSB), because it has the largest weight. Leading zeros may be added without changing the value.",
+        "Binary addition follows four rules: 0+0=0, 0+1=1, 1+0=1 and 1+1=10\u2082, which writes 0 and carries 1. Subtraction uses borrowing: 0\u22121 requires borrowing 2 from the next higher column, because each column has weight 2.",
+        "With n bits, the unsigned range is 0 to 2^n\u22121. An 8-bit register therefore holds 0 to 255. Signed numbers are represented separately using sign-magnitude, 1's complement or 2's complement methods."
+      ],
+      "concepts": [
+        "Base-2 positional notation",
+        "Bit, nibble and byte",
+        "MSB and LSB",
+        "Binary addition with carry"
+      ],
+      "formulas": [
+        {
+          "label": "Positional value",
+          "html": "(b<sub>n</sub>\u2026b<sub>1</sub>b<sub>0</sub>)<sub>2</sub> = \u03a3 b<sub>i</sub> \u00d7 2<sup>i</sup>"
+        },
+        {
+          "label": "Unsigned n-bit range",
+          "html": "0 to 2<sup>n</sup> \u2212 1"
+        }
+      ],
+      "diagram": {
+        "type": "positional-values",
+        "title": "Positional weights of an 8-bit binary number",
+        "alt": "Eight bit positions labelled with powers of two and an example byte",
+        "caption": "Each bit position is weighted by a power of two. The rightmost bit has weight 1 and the leftmost bit has weight 128 in an 8-bit number."
+      },
+      "truthTable": {
+        "caption": "Binary addition and subtraction rules",
+        "head": [
+          "Operation",
+          "A",
+          "B",
+          "Result",
+          "Carry/Borrow"
+        ],
+        "rows": [
+          [
+            "Addition",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Addition",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "Addition",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "Addition",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "Subtraction",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "Subtraction",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Convert (101101)\u2082 to decimal.",
+          "steps": [
+            "Write weights from right to left: 32, 16, 8, 4, 2, 1.",
+            "Multiply each bit by its weight: 1\u00d732 + 0\u00d716 + 1\u00d78 + 1\u00d74 + 0\u00d72 + 1\u00d71.",
+            "Add the products: 32 + 8 + 4 + 1 = 45."
+          ],
+          "answer": "(101101)\u2082 = (45)\u2081\u2080"
+        },
+        {
+          "problem": "Add (1011)\u2082 and (1101)\u2082.",
+          "steps": [
+            "Align the numbers: 1011 + 1101.",
+            "Rightmost column: 1+1 = 10, write 0 and carry 1.",
+            "Next: 1+0+1 = 10, write 0 and carry 1.",
+            "Next: 0+1+1 = 10, write 0 and carry 1.",
+            "Leftmost: 1+1+1 = 11, write 1 and carry 1."
+          ],
+          "answer": "(1011)\u2082 + (1101)\u2082 = (11000)\u2082 = 24\u2081\u2080."
+        }
+      ],
+      "applications": [
+        "Representing data inside every digital computer",
+        "Addressing memory locations",
+        "Digital control and communication"
+      ],
+      "advantages": [
+        "Only two stable states are needed",
+        "Simple to implement with transistors",
+        "High noise margin"
+      ],
+      "limitations": [
+        "Long strings are needed for large decimal values",
+        "Reading binary directly is difficult for humans",
+        "Signed arithmetic needs a separate representation scheme"
+      ],
+      "examPoints": [
+        "Show positional expansion when converting binary to decimal.",
+        "Remember that 11111111\u2082 = 255\u2081\u2080 for an 8-bit unsigned number.",
+        "A carry out of the MSB indicates overflow in unsigned addition.",
+        "State the unsigned range 0 to 2^n-1 and signed range for 2's complement.",
+        "Show carry/borrow in every manual addition/subtraction."
+      ],
+      "summary": "Binary uses base 2 and positional weights 1, 2, 4, 8, \u2026 . Addition produces carries and subtraction may require borrowing, exactly as in decimal arithmetic.",
+      "practiceQuestions": [
+        "Convert (110101)\u2082 to decimal.",
+        "Convert (156)\u2081\u2080 to binary.",
+        "Add (1110)\u2082 and (1011)\u2082 and verify the result.",
+        "Perform (1101)2 - (1011)2 using borrowing."
+      ],
+      "mcqs": [
+        {
+          "q": "The binary number 1101 is equal to decimal:",
+          "options": [
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "answer": "C",
+          "explanation": "1\u00d78 + 1\u00d74 + 0\u00d72 + 1\u00d71 = 13."
+        },
+        {
+          "q": "The LSB of an 8-bit number has weight:",
+          "options": [
+            "2^7 = 128",
+            "2^1 = 2",
+            "2^0 = 1",
+            "8"
+          ],
+          "answer": "C",
+          "explanation": "The least significant bit is the rightmost bit and has positional weight 2^0 = 1."
+        },
+        {
+          "q": "Overflow in unsigned 8-bit addition is indicated by:",
+          "options": [
+            "Carry into MSB",
+            "Carry out of MSB",
+            "Zero flag",
+            "Sign bit"
+          ],
+          "answer": "B",
+          "explanation": "A carry out of the most significant bit signals unsigned overflow."
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "slug": "number-base-conversion",
+      "title": "Number Base Conversion",
+      "objectives": [
+        "Convert decimal numbers to any base using repeated division.",
+        "Convert numbers from any base to decimal using positional expansion.",
+        "Use grouping to convert between binary, octal and hexadecimal quickly."
+      ],
+      "definition": "Number base conversion is the process of changing a number from one radix (base) to another without changing its value.",
+      "explanation": [
+        "To convert an integer from decimal to a new base r, divide the number repeatedly by r and record the remainders. Read the remainders from the last one to the first. This is called the repeated division or division-remainder method.",
+        "The fractional part is converted separately by repeated multiplication by r and collecting the integer parts from top to bottom. Conversion stops when the fraction becomes zero or when the required precision is reached.",
+        "To convert from any base to decimal, expand the number using positional weights. For example, (2A.8)\u2081\u2086 = 2\u00d716 + 10\u00d71 + 8/16 = 42.5\u2081\u2080.",
+        "Binary, octal and hexadecimal are closely related because 8 = 2\u00b3 and 16 = 2\u2074. Group binary bits in threes for octal and in fours for hexadecimal. This grouping method is much faster than repeated division."
+      ],
+      "concepts": [
+        "Repeated division for integers",
+        "Repeated multiplication for fractions",
+        "Positional expansion to decimal",
+        "Bit grouping between bases 2, 8 and 16"
+      ],
+      "formulas": [
+        {
+          "label": "Positional expansion",
+          "html": "N = \u03a3 d<sub>i</sub>r<sup>i</sup>"
+        },
+        {
+          "label": "Grouping rule",
+          "html": "3 binary bits \u2192 1 octal digit; 4 binary bits \u2192 1 hexadecimal digit"
+        }
+      ],
+      "diagram": {
+        "type": "base-conversion",
+        "title": "Decimal-to-binary conversion by repeated division",
+        "alt": "A flowchart of division by two with remainders read upward",
+        "caption": "The remainders are collected from bottom to top. The final quotient zero ends the process."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "Convert (45)\u2081\u2080 to binary.",
+          "steps": [
+            "45 \u00f7 2 = 22, remainder 1",
+            "22 \u00f7 2 = 11, remainder 0",
+            "11 \u00f7 2 = 5, remainder 1",
+            "5 \u00f7 2 = 2, remainder 1",
+            "2 \u00f7 2 = 1, remainder 0",
+            "1 \u00f7 2 = 0, remainder 1",
+            "Read the remainders upward: 101101."
+          ],
+          "answer": "(45)\u2081\u2080 = (101101)\u2082"
+        },
+        {
+          "problem": "Convert (11010111)\u2082 to hexadecimal.",
+          "steps": [
+            "Group the bits in fours from the right: 1101 0111.",
+            "1101\u2082 = D\u2081\u2086.",
+            "0111\u2082 = 7\u2081\u2086."
+          ],
+          "answer": "(11010111)\u2082 = (D7)\u2081\u2086"
+        }
+      ],
+      "applications": [
+        "Computer programming and debugging",
+        "Address and memory display in hexadecimal",
+        "Digital instruments and data encoding"
+      ],
+      "advantages": [
+        "Same value is preserved across bases",
+        "Grouping allows very fast conversion",
+        "Each base is convenient for a different purpose"
+      ],
+      "limitations": [
+        "Fractions may not terminate in a new base",
+        "Manual repeated division is slow for very large numbers",
+        "Leading zeros are easy to lose"
+      ],
+      "examPoints": [
+        "Read integer remainders from bottom to top.",
+        "Read fractional integer parts from top to bottom.",
+        "Group binary bits starting at the radix point, not always at the left edge.",
+        "Integer remainders read bottom-to-top; fraction parts top-to-bottom.",
+        "Pad with leading zeros before grouping bits."
+      ],
+      "summary": "Use repeated division for integer decimal-to-base conversion, positional expansion for base-to-decimal conversion, and 3-bit or 4-bit grouping for binary-octal-hexadecimal conversion.",
+      "practiceQuestions": [
+        "Convert (100111)\u2082 to decimal and octal.",
+        "Convert (2F)\u2081\u2086 to binary and decimal.",
+        "Convert (25.625)\u2081\u2080 to binary.",
+        "Convert (1010.011)2 to decimal."
+      ],
+      "mcqs": [
+        {
+          "q": "(45)\u2081\u2080 in binary is:",
+          "options": [
+            "101101",
+            "110101",
+            "100101",
+            "111001"
+          ],
+          "answer": "A",
+          "explanation": "Repeated division by 2 gives remainders 1,0,1,1,0,1, which read upward as 101101."
+        },
+        {
+          "q": "How many binary bits make one hexadecimal digit?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "8"
+          ],
+          "answer": "C",
+          "explanation": "Because 16 = 2^4, exactly four binary bits represent one hexadecimal digit."
+        },
+        {
+          "q": "To convert decimal 0.625 to binary, repeatedly:",
+          "options": [
+            "Divide by 2",
+            "Multiply by 2",
+            "Divide by 8",
+            "Multiply by 8"
+          ],
+          "answer": "B",
+          "explanation": "Fractional parts are converted by repeated multiplication by the base."
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "slug": "octal-and-hexadecimal-numbers",
+      "title": "Octal and Hexadecimal Numbers",
+      "objectives": [
+        "Represent numbers in base 8 and base 16.",
+        "Convert among octal, hexadecimal, binary and decimal.",
+        "Explain why hexadecimal is widely used in computing."
+      ],
+      "definition": "Octal is a base-8 number system using digits 0\u20137, while hexadecimal is a base-16 system using 0\u20139 and A\u2013F.",
+      "explanation": [
+        "Octal uses digits 0 through 7. Each position has a power of 8: 1, 8, 64, 512, and so on. For example, (157)\u2088 = 1\u00d764 + 5\u00d78 + 7 = 111\u2081\u2080. Octal was common on older computers because three bits map neatly to one octal digit.",
+        "Hexadecimal uses sixteen symbols. The digits 0\u20139 keep their usual values and A, B, C, D, E, F represent 10, 11, 12, 13, 14 and 15. A hexadecimal digit is called a hex digit or nibble.",
+        "Hexadecimal is the standard shorthand for binary in modern computing. One byte is exactly two hex digits. For example, 1010 1111\u2082 = AF\u2081\u2086. Memory addresses, colour codes and machine code listings commonly use hex.",
+        "Conversions are easiest through binary. Replace each octal digit by three bits, or each hex digit by four bits. To go from binary to octal or hex, group from the binary point outward and pad the outer groups with zeros if needed."
+      ],
+      "concepts": [
+        "Base 8 and base 16 positional notation",
+        "Hex digits A\u2013F",
+        "Nibble and byte",
+        "Octal/hex as shorthand for binary"
+      ],
+      "formulas": [
+        {
+          "label": "Octal value",
+          "html": "N = \u03a3 d<sub>i</sub> 8<sup>i</sup>"
+        },
+        {
+          "label": "Hexadecimal value",
+          "html": "N = \u03a3 d<sub>i</sub> 16<sup>i</sup>"
+        }
+      ],
+      "diagram": {
+        "type": "base-table",
+        "title": "Decimal, binary, octal and hexadecimal equivalents",
+        "alt": "A table showing numbers zero to fifteen in four number systems",
+        "caption": "The table highlights the one-to-one relationship between four binary bits, one hex digit and a small decimal range."
+      },
+      "truthTable": {
+        "caption": "Hexadecimal digits and their values",
+        "head": [
+          "Hex",
+          "Decimal",
+          "Binary (4 bits)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0000"
+          ],
+          [
+            "1",
+            "1",
+            "0001"
+          ],
+          [
+            "2",
+            "2",
+            "0010"
+          ],
+          [
+            "3",
+            "3",
+            "0011"
+          ],
+          [
+            "4",
+            "4",
+            "0100"
+          ],
+          [
+            "5",
+            "5",
+            "0101"
+          ],
+          [
+            "6",
+            "6",
+            "0110"
+          ],
+          [
+            "7",
+            "7",
+            "0111"
+          ],
+          [
+            "8",
+            "8",
+            "1000"
+          ],
+          [
+            "9",
+            "9",
+            "1001"
+          ],
+          [
+            "A",
+            "10",
+            "1010"
+          ],
+          [
+            "B",
+            "11",
+            "1011"
+          ],
+          [
+            "C",
+            "12",
+            "1100"
+          ],
+          [
+            "D",
+            "13",
+            "1101"
+          ],
+          [
+            "E",
+            "14",
+            "1110"
+          ],
+          [
+            "F",
+            "15",
+            "1111"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Convert (2C)\u2081\u2086 to decimal and octal.",
+          "steps": [
+            "Decimal: 2\u00d716 + 12\u00d71 = 32 + 12 = 44.",
+            "Binary: 2 \u2192 0010, C \u2192 1100, so 00101100.",
+            "Group in threes for octal: 101 100 = 5 4."
+          ],
+          "answer": "(2C)\u2081\u2086 = (44)\u2081\u2080 = (54)\u2088"
+        },
+        {
+          "problem": "Convert (735)\u2088 to hexadecimal.",
+          "steps": [
+            "Expand each octal digit to three bits: 111 011 101.",
+            "Regroup into fours from the right: 0001 1101 1101.",
+            "Write hex digits: 1 D D."
+          ],
+          "answer": "(735)\u2088 = (1DD)\u2081\u2086"
+        }
+      ],
+      "applications": [
+        "Memory addresses and machine code",
+        "Web colour codes such as #1E1B4B",
+        "File permissions and device registers"
+      ],
+      "advantages": [
+        "Compact representation of binary",
+        "Easy conversion by grouping",
+        "Matches byte and word boundaries"
+      ],
+      "limitations": [
+        "Not directly understood by people without practice",
+        "Letters A\u2013F can confuse beginners",
+        "Octal is now less common than hexadecimal"
+      ],
+      "examPoints": [
+        "A hex digit always corresponds to four binary bits.",
+        "Pad with leading zeros before grouping; never change the original value.",
+        "Hexadecimal subtraction may require borrowing 16, not 10.",
+        "One hex digit = 4 bits; one octal digit = 3 bits.",
+        "Hex is preferred for byte-aligned data."
+      ],
+      "summary": "Octal and hexadecimal are compact bases built from bits. Hex is the everyday shorthand for bytes, while octal groups three bits at a time.",
+      "practiceQuestions": [
+        "Convert (110110)\u2082 to octal and hexadecimal.",
+        "Convert (4B)\u2081\u2086 to binary and decimal.",
+        "Explain why hexadecimal is preferred over binary in program listings.",
+        "Convert (111010110)2 to octal and hex."
+      ],
+      "mcqs": [
+        {
+          "q": "The hexadecimal digit F represents decimal:",
+          "options": [
+            "14",
+            "15",
+            "16",
+            "17"
+          ],
+          "answer": "B",
+          "explanation": "Hex digits are 0\u20139 then A=10, B=11, C=12, D=13, E=14, F=15."
+        },
+        {
+          "q": "The octal number (17)\u2088 equals:",
+          "options": [
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          "answer": "A",
+          "explanation": "1\u00d78 + 7\u00d71 = 15."
+        },
+        {
+          "q": "A byte is represented by how many hex digits?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "B",
+          "explanation": "One byte = 8 bits = 2 hex digits."
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "slug": "complements",
+      "title": "Complements (1's, 2's, 9's and 10's)",
+      "objectives": [
+        "Find the 1's and 2's complements of binary numbers.",
+        "Find the 9's and 10's complements of decimal numbers.",
+        "Use complements to perform subtraction and signed arithmetic."
+      ],
+      "definition": "The complement of a number is a related number obtained by subtracting its digits from a fixed base value; complements allow subtraction to be performed as addition.",
+      "explanation": [
+        "The 1's complement of a binary number is formed by changing every 0 to 1 and every 1 to 0. For example, the 1's complement of 1011 is 0100. It is also the value (2^n\u22121) minus the number for an n-bit representation.",
+        "The 2's complement is obtained by adding 1 to the 1's complement. Equivalently, copy bits from the right up to and including the first 1, then invert all remaining bits to the left. The 2's complement of 1011 is 0101.",
+        "In decimal, the 9's complement of an n-digit number is formed by subtracting each digit from 9. The 10's complement is the 9's complement plus 1. For four digits, the 9's complement of 1234 is 8765 and the 10's complement is 8766.",
+        "To subtract B from A using r's complement, add A and the r's complement of B. Discard the final carry if it appears. For 2's complement binary subtraction, the carry out is ignored for unsigned subtraction and must be interpreted when signed numbers are involved."
+      ],
+      "concepts": [
+        "1's complement by bit inversion",
+        "2's complement by inversion plus one",
+        "9's and 10's complements in decimal",
+        "Subtraction as complement addition"
+      ],
+      "formulas": [
+        {
+          "label": "1's complement",
+          "html": "(2<sup>n</sup> \u2212 1) \u2212 N"
+        },
+        {
+          "label": "2's complement",
+          "html": "2<sup>n</sup> \u2212 N"
+        },
+        {
+          "label": "9's complement",
+          "html": "(10<sup>n</sup> \u2212 1) \u2212 N"
+        },
+        {
+          "label": "10's complement",
+          "html": "10<sup>n</sup> \u2212 N"
+        }
+      ],
+      "diagram": {
+        "type": "complements",
+        "title": "Forming a 2's complement",
+        "alt": "A binary number is inverted and one is added to obtain its two's complement",
+        "caption": "The 1's complement flips every bit; adding one produces the 2's complement used by digital hardware."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "Find the 2's complement of 6-bit binary number 101100.",
+          "steps": [
+            "1's complement: 010011.",
+            "Add 1: 010011 + 1 = 010100.",
+            "Check: 44 + 20 = 64 = 2^6."
+          ],
+          "answer": "The 2's complement of (101100)\u2082 is (010100)\u2082."
+        },
+        {
+          "problem": "Using 2's complement, compute 9 \u2212 5 in 4 bits.",
+          "steps": [
+            "9 = 1001 and 5 = 0101 in 4 bits.",
+            "2's complement of 5 = 1010 + 1 = 1011.",
+            "Add 1001 + 1011 = 10100.",
+            "Discard the carry out of the 4-bit field."
+          ],
+          "answer": "The result is 0100\u2082 = 4\u2081\u2080."
+        }
+      ],
+      "applications": [
+        "Subtraction inside ALUs",
+        "Signed integer representation",
+        "Error detection and coding"
+      ],
+      "advantages": [
+        "Addition hardware can also perform subtraction",
+        "2's complement has a unique zero",
+        "Borrow propagation is avoided"
+      ],
+      "limitations": [
+        "Range is asymmetric for 2's complement",
+        "Overflow can occur when adding signed numbers",
+        "1's complement has two representations of zero"
+      ],
+      "examPoints": [
+        "2's complement = 1's complement + 1.",
+        "For an n-bit number, 2^n \u2212 N gives the 2's complement.",
+        "In signed 2's complement, the MSB is 1 for negative numbers.",
+        "2's complement = 1's complement + 1.",
+        "Signed 2's complement range is -2^(n-1) to 2^(n-1)-1."
+      ],
+      "summary": "Complements transform subtraction into addition. The 2's complement is especially important because it is the standard signed binary representation in computers.",
+      "practiceQuestions": [
+        "Find the 2's complement of 110101.",
+        "Compute 12 \u2212 7 using 5-bit 2's complement.",
+        "Find the 9's and 10's complements of 4832.",
+        "Compute 7 - 10 using 5-bit 2's complement."
+      ],
+      "mcqs": [
+        {
+          "q": "The 2's complement of 1010 is:",
+          "options": [
+            "0101",
+            "0110",
+            "1010",
+            "1101"
+          ],
+          "answer": "B",
+          "explanation": "1's complement is 0101; adding 1 gives 0110."
+        },
+        {
+          "q": "The 1's complement of a binary number is obtained by:",
+          "options": [
+            "Adding 1",
+            "Inverting every bit",
+            "Shifting left",
+            "Adding 2"
+          ],
+          "answer": "B",
+          "explanation": "1's complement changes each 0 to 1 and each 1 to 0."
+        },
+        {
+          "q": "2's complement has how many representations of zero?",
+          "options": [
+            "Two",
+            "One",
+            "None",
+            "Infinite"
+          ],
+          "answer": "B",
+          "explanation": "Unlike 1's complement, 2's complement has a single zero."
+        }
+      ]
+    },
+    {
+      "id": "1.6",
+      "slug": "binary-codes",
+      "title": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "objectives": [
+        "Differentiate weighted and non-weighted binary codes.",
+        "Encode decimal digits in BCD, Excess-3 and Gray code.",
+        "Explain the purpose of ASCII in digital systems."
+      ],
+      "definition": "A binary code is a set of binary patterns assigned to decimal digits, characters or other symbols according to a defined rule.",
+      "explanation": [
+        "Binary-coded decimal (BCD), also called 8421 code, represents each decimal digit separately with four bits. Decimal 59 is 0101 1001 in BCD, not 111011. BCD is convenient for displays but wastes six of the sixteen possible 4-bit patterns.",
+        "Excess-3 code is a non-weighted code obtained by adding 3 to each decimal digit and then writing the 4-bit binary value. It is self-complementing: the 9's complement of a digit is obtained by complementing all four bits.",
+        "Gray code is a reflected binary code in which consecutive code words differ in exactly one bit. This property reduces errors in mechanical encoders and is used in Karnaugh-map ordering. Binary-to-Gray conversion uses G = B \u2295 (B >> 1).",
+        "ASCII is a 7-bit alphanumeric code that assigns values to letters, digits, punctuation and control characters. For example, 'A' is 65\u2081\u2080 = 1000001\u2082 and '0' is 48\u2081\u2080. Unicode extends this idea to the world's writing systems."
+      ],
+      "concepts": [
+        "Weighted versus non-weighted codes",
+        "BCD 8421 encoding",
+        "Excess-3 self-complementing property",
+        "Gray code unit-distance property",
+        "ASCII alphanumeric representation"
+      ],
+      "formulas": [
+        {
+          "label": "Binary to Gray",
+          "html": "G<sub>i</sub> = B<sub>i</sub> \u2295 B<sub>i+1</sub>"
+        },
+        {
+          "label": "Gray to Binary",
+          "html": "B<sub>i</sub> = B<sub>i+1</sub> \u2295 G<sub>i</sub>"
+        },
+        {
+          "label": "Excess-3",
+          "html": "E3(d) = binary(d + 3)"
+        }
+      ],
+      "diagram": {
+        "type": "codes",
+        "title": "BCD, Excess-3 and Gray representations of decimal digits",
+        "alt": "A table showing decimal digits 0 to 9 encoded in three binary codes",
+        "caption": "Each code has a different purpose: BCD for decimal displays, Excess-3 for self-complementing arithmetic, and Gray for reliable position sensing."
+      },
+      "truthTable": {
+        "caption": "Common 4-bit binary codes for decimal digits",
+        "head": [
+          "Decimal",
+          "BCD (8421)",
+          "Excess-3",
+          "Gray"
+        ],
+        "rows": [
+          [
+            "0",
+            "0000",
+            "0011",
+            "0000"
+          ],
+          [
+            "1",
+            "0001",
+            "0100",
+            "0001"
+          ],
+          [
+            "2",
+            "0010",
+            "0101",
+            "0011"
+          ],
+          [
+            "3",
+            "0011",
+            "0110",
+            "0010"
+          ],
+          [
+            "4",
+            "0100",
+            "0111",
+            "0110"
+          ],
+          [
+            "5",
+            "0101",
+            "1000",
+            "0111"
+          ],
+          [
+            "6",
+            "0110",
+            "1001",
+            "0101"
+          ],
+          [
+            "7",
+            "0111",
+            "1010",
+            "0100"
+          ],
+          [
+            "8",
+            "1000",
+            "1011",
+            "1100"
+          ],
+          [
+            "9",
+            "1001",
+            "1100",
+            "1101"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Encode decimal 47 in BCD, Excess-3 and Gray code.",
+          "steps": [
+            "BCD: 4 \u2192 0100 and 7 \u2192 0111, so 0100 0111.",
+            "Excess-3: 4+3=7 \u2192 0111 and 7+3=10 \u2192 1010, so 0111 1010.",
+            "Gray: 4 \u2192 0110 and 7 \u2192 0100, so 0110 0100."
+          ],
+          "answer": "47 = 0100 0111 (BCD) = 0111 1010 (Excess-3) = 0110 0100 (Gray)."
+        },
+        {
+          "problem": "Convert binary 1011 to Gray code.",
+          "steps": [
+            "Keep the MSB: G3 = B3 = 1.",
+            "G2 = B3 \u2295 B2 = 1 \u2295 0 = 1.",
+            "G1 = B2 \u2295 B1 = 0 \u2295 1 = 1.",
+            "G0 = B1 \u2295 B0 = 1 \u2295 1 = 0."
+          ],
+          "answer": "1011\u2082 \u2192 Gray 1110."
+        }
+      ],
+      "applications": [
+        "Seven-segment digital displays",
+        "Rotary position encoders",
+        "Character encoding in computers",
+        "Error-resistant communication"
+      ],
+      "advantages": [
+        "Codes can match human decimal input",
+        "Gray code limits transition errors",
+        "ASCII standardises text exchange"
+      ],
+      "limitations": [
+        "BCD requires correction after arithmetic",
+        "Excess-3 is not weighted",
+        "ASCII does not cover all world scripts"
+      ],
+      "examPoints": [
+        "BCD is not the same as binary; each decimal digit gets four bits.",
+        "Gray code is unit-distance: only one bit changes between adjacent codes.",
+        "Excess-3 is self-complementing.",
+        "BCD is not the same as binary; each digit gets 4 bits.",
+        "Gray code is unit-distance."
+      ],
+      "summary": "BCD, Excess-3, Gray and ASCII each encode information differently. Choose the code based on whether the task needs decimal display, arithmetic, position sensing or text.",
+      "practiceQuestions": [
+        "Encode 829 in BCD and Excess-3.",
+        "Convert 11010 to Gray code.",
+        "State two applications of Gray code and one disadvantage of BCD.",
+        "Convert Gray 1101 to binary."
+      ],
+      "mcqs": [
+        {
+          "q": "The BCD representation of decimal 9 is:",
+          "options": [
+            "1001",
+            "1010",
+            "1100",
+            "1111"
+          ],
+          "answer": "A",
+          "explanation": "In 8421 BCD, decimal 9 is represented directly as 1001."
+        },
+        {
+          "q": "Which code changes only one bit between consecutive values?",
+          "options": [
+            "BCD",
+            "Excess-3",
+            "ASCII",
+            "Gray"
+          ],
+          "answer": "D",
+          "explanation": "Gray code is a unit-distance code, so adjacent code words differ in exactly one bit."
+        },
+        {
+          "q": "Excess-3 code is:",
+          "options": [
+            "Weighted",
+            "Self-complementing",
+            "Unit-distance",
+            "Alphanumeric"
+          ],
+          "answer": "B",
+          "explanation": "Excess-3 is a self-complementing code."
+        }
+      ]
+    }
+  ]
+}

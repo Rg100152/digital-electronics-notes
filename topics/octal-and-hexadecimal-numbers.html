@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-page="topic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octal and Hexadecimal Numbers — Unit 1 | VBSPU BCA Digital Electronics</title>
+<meta name="description" content="Octal and hexadecimal are compact bases built from bits. Hex is the everyday shorthand for bytes, while octal groups three bits at a time.">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../assets/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/notebook.css">
+<link rel="stylesheet" href="../assets/css/diagrams.css">
+<link rel="stylesheet" href="../assets/css/extras.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1E1B4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBSPU BCA Digital Electronics Notes">
+<meta property="og:title" content="Octal and Hexadecimal Numbers — Unit 1 | VBSPU BCA Digital Electronics">
+<meta property="og:description" content="Octal and hexadecimal are compact bases built from bits. Hex is the everyday shorthand for bytes, while octal groups three bits at a time.">
+<meta property="og:image" content="../assets/logo/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="VBSPU BCA Digital Electronics Notes home">
+      <img class="brand-full brand-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+      <img class="brand-full brand-dark" src="../assets/logo/logo-dark.svg" alt="">
+      <img class="brand-icon" src="../assets/logo/logo-icon.svg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-menu" role="menu">
+    <a href="../pages/unit-1.html">
+      <span class="num">1</span>
+      <span>Unit 1 — Binary Systems<span class="menu-desc">6 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-2.html">
+      <span class="num">2</span>
+      <span>Unit 2 — Boolean Algebra and Logic Gates<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-3.html">
+      <span class="num">3</span>
+      <span>Unit 3 — Simplification of Boolean Functions<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-4.html">
+      <span class="num">4</span>
+      <span>Unit 4 — Combinational Logic<span class="menu-desc">12 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-5.html">
+      <span class="num">5</span>
+      <span>Unit 5 — Sequential Logic, Registers and Counters<span class="menu-desc">13 topics · 8 lectures</span></span>
+    </a></div>
+      </div>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ</a>
+      <a href="../pages/quick-revision.html">Revision</a>
+      <a href="../pages/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      </button>
+      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-section">
+    <h2>Navigate</h2>
+    <div class="drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Important Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ Practice</a>
+      <a href="../pages/quick-revision.html">Quick Revision</a>
+      <a href="../pages/bookmarks.html">Saved Topics</a>
+      <a href="../pages/about.html">About</a>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h2>Units</h2>
+    <div class="drawer-links"><a href="../pages/unit-1.html"><span class="num">1</span> Unit 1 — Binary Systems</a><a href="../pages/unit-2.html"><span class="num">2</span> Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html"><span class="num">3</span> Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html"><span class="num">4</span> Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html"><span class="num">5</span> Unit 5 — Sequential Logic, Registers and Counters</a></div>
+  </div>
+</div>
+
+<div class="modal search-modal" id="search-modal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="Search units, topics, notes, formulas…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">Type to search across all content.</div>
+    </div>
+    <div class="search-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<main id="main">
+<div class="wrap--reading" style="padding-top:var(--space-6)">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden>›</span>
+      <a href="../pages/unit-1.html">Unit 1</a><span aria-hidden>›</span>
+      <span>1.4 Octal and Hexadecimal Numbers</span>
+    </nav>
+  </div><div class="reading-shell">
+    
+<aside class="topic-rail" aria-label="Site navigation">
+  <div class="mobile-unit-nav">
+    <details>
+      <summary>All units</summary>
+      <div class="rail-links"><a href="../pages/unit-1.html" aria-current="true">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></div>
+    </details>
+  </div>
+  <div class="rail-card">
+    <h2>Units</h2>
+    <nav class="rail-links"><a href="../pages/unit-1.html" aria-current="true">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></nav>
+  </div>
+  <div class="rail-card" data-unit-progress data-slugs="introduction-to-digital-computers,binary-numbers,number-base-conversion,octal-and-hexadecimal-numbers,complements,binary-codes">
+    <h2>This unit</h2>
+    <nav class="rail-links">
+      <a href="../topics/introduction-to-digital-computers.html" >1.1 Introduction to Digital Computers and Digital Systems</a><a href="../topics/binary-numbers.html" >1.2 Binary Numbers</a><a href="../topics/number-base-conversion.html" >1.3 Number Base Conversion</a><a href="../topics/octal-and-hexadecimal-numbers.html" >1.4 Octal and Hexadecimal Numbers</a><a href="../topics/complements.html" >1.5 Complements (1&#39;s, 2&#39;s, 9&#39;s and 10&#39;s)</a><a href="../topics/binary-codes.html" >1.6 Binary Codes (BCD, Excess-3, Gray, ASCII)</a>
+    </nav>
+    <div class="rail-progress">
+      <div class="rail-progress__label"><span>Progress</span><span data-progress-pct>0%</span></div>
+      <div class="read-progress__bar" role="progressbar" aria-label="Unit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    </div>
+  </div>
+  <div class="rail-card" data-overall-progress data-total="45">
+    <h2>Overall</h2>
+    <div class="rail-progress__label"><span>All topics</span><span data-progress-pct>0%</span></div>
+    <div class="read-progress__bar"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    <p style="margin-top:8px;font-size:.72rem;color:var(--color-ink-muted)" data-progress-label>0 of 45 complete</p>
+  </div>
+</aside>
+    <article class="topic-main topic-article notebook-page" data-article data-topic-slug="octal-and-hexadecimal-numbers">
+      <header class="topic-header">
+        <div class="topic-header__meta">
+          <span class="unit-tab">Unit 1</span>
+          <span class="badge">1.4</span>
+          <span class="badge badge--outline">8 lectures</span>
+        </div>
+        <h1>Octal and Hexadecimal Numbers</h1>
+        <p class="topic-header__lead">Represent numbers in base 8 and base 16.</p>
+        <div class="topic-actions">
+          <button class="btn btn--small btn--secondary" type="button" data-bookmark-topic="octal-and-hexadecimal-numbers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-bookmark-label>Save</span>
+          </button>
+          <button class="btn btn--small btn--secondary" type="button" data-complete-topic="octal-and-hexadecimal-numbers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-complete-label>Mark complete</span>
+          </button>
+          <button class="btn btn--small btn--ghost" type="button" data-print>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+        <div class="read-progress">
+          <div class="read-progress__bar"><div data-read-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+          <div class="read-progress__label"><span>Reading progress</span><span data-read-pct>0%</span></div>
+        </div>
+      </header>
+
+      <section class="topic-section" id="objectives">
+        <h2><span class="sec-num">01</span> Learning objectives</h2>
+        <div class="objectives"><ul><li>Represent numbers in base 8 and base 16.</li><li>Convert among octal, hexadecimal, binary and decimal.</li><li>Explain why hexadecimal is widely used in computing.</li></ul></div>
+      </section>
+
+      <section class="topic-section" id="definition">
+        <h2><span class="sec-num">02</span> Definition</h2>
+        <div class="definition-box"><strong>Definition — </strong>Octal is a base-8 number system using digits 0–7, while hexadecimal is a base-16 system using 0–9 and A–F.</div>
+      </section>
+
+      <section class="topic-section" id="explanation">
+        <h2><span class="sec-num">03</span> Detailed explanation</h2>
+        <ol class="explanation-list"><li>Octal uses digits 0 through 7. Each position has a power of 8: 1, 8, 64, 512, and so on. For example, (157)₈ = 1×64 + 5×8 + 7 = 111₁₀. Octal was common on older computers because three bits map neatly to one octal digit.</li><li>Hexadecimal uses sixteen symbols. The digits 0–9 keep their usual values and A, B, C, D, E, F represent 10, 11, 12, 13, 14 and 15. A hexadecimal digit is called a hex digit or nibble.</li><li>Hexadecimal is the standard shorthand for binary in modern computing. One byte is exactly two hex digits. For example, 1010 1111₂ = AF₁₆. Memory addresses, colour codes and machine code listings commonly use hex.</li><li>Conversions are easiest through binary. Replace each octal digit by three bits, or each hex digit by four bits. To go from binary to octal or hex, group from the binary point outward and pad the outer groups with zeros if needed.</li></ol>
+      </section>
+      <section class="topic-section" id="concepts">
+        <h2><span class="sec-num">04</span> Important concepts</h2>
+        <div class="concept-chips"><span>Base 8 and base 16 positional notation</span><span>Hex digits A–F</span><span>Nibble and byte</span><span>Octal/hex as shorthand for binary</span></div>
+      </section>
+      <section class="topic-section" id="formulas">
+        <h2><span class="sec-num">05</span> Formulas &amp; expressions</h2>
+        <dl class="formula-list">
+          <div class="formula-line">
+            <dt>Octal value</dt>
+            <dd>N = Σ d<sub>i</sub> 8<sup>i</sup></dd>
+          </div>
+          <div class="formula-line">
+            <dt>Hexadecimal value</dt>
+            <dd>N = Σ d<sub>i</sub> 16<sup>i</sup></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="topic-section" id="diagram">
+        <h2><span class="sec-num">06</span> Diagram</h2>
+        <figure class="diagram-card">
+          <div class="diagram-card__header">
+            <span class="diagram-card__label">Figure</span>
+            <h4 class="diagram-card__title">Decimal, binary, octal and hexadecimal equivalents</h4>
+          </div>
+          <div class="diagram-card__canvas" role="img" aria-label="A table showing numbers zero to fifteen in four number systems">
+            <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Table of decimal, binary, octal and hexadecimal values from zero to fifteen">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+  <style>
+    .d-ink{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .d-thin{fill:none;stroke:var(--diagram-muted);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .d-accent{fill:none;stroke:var(--diagram-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .d-fill{fill:var(--diagram-fill);stroke:var(--diagram-ink);stroke-width:2}
+    .d-soft{fill:var(--diagram-paper);stroke:var(--diagram-muted);stroke-width:1.5}
+    .d-warmfill{fill:var(--diagram-warm);stroke:var(--diagram-accent);stroke-width:1.5}
+    .d-text{fill:var(--diagram-ink);font-family:var(--font-mono),monospace;font-size:14px;font-weight:500}
+    .d-small{fill:var(--diagram-muted);font-family:var(--font-sans),sans-serif;font-size:12px}
+    .d-title{fill:var(--diagram-ink);font-family:var(--font-serif),serif;font-size:17px;font-weight:700}
+    .d-wire{fill:none;stroke:var(--diagram-muted);stroke-width:2;stroke-linecap:round;marker-end:url(#ar4)}
+    .d-line{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round}
+    .d-dash{fill:none;stroke:var(--diagram-muted);stroke-width:1.4;stroke-dasharray:5 5}
+  </style>
+  <text x="24" y="32" class="d-title" >Decimal, binary, octal and hexadecimal equivalents</text>
+  <text x="48" y="60" class="d-small" >DEC</text><text x="48" y="102" class="d-small" >BIN</text><text x="48" y="146" class="d-small" >OCT</text><text x="48" y="190" class="d-small" >HEX</text>
+  <rect x="48" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="58" y="92" class="d-small" text-anchor="middle">0</text><text x="58" y="128" class="d-small" text-anchor="middle" font-size="10">0000</text><text x="58" y="172" class="d-small" text-anchor="middle">0</text><text x="58" y="216" class="d-small" text-anchor="middle">0</text><rect x="82" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="92" y="92" class="d-small" text-anchor="middle">1</text><text x="92" y="128" class="d-small" text-anchor="middle" font-size="10">0001</text><text x="92" y="172" class="d-small" text-anchor="middle">1</text><text x="92" y="216" class="d-small" text-anchor="middle">1</text><rect x="116" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="126" y="92" class="d-small" text-anchor="middle">2</text><text x="126" y="128" class="d-small" text-anchor="middle" font-size="10">0010</text><text x="126" y="172" class="d-small" text-anchor="middle">2</text><text x="126" y="216" class="d-small" text-anchor="middle">2</text><rect x="150" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="160" y="92" class="d-small" text-anchor="middle">3</text><text x="160" y="128" class="d-small" text-anchor="middle" font-size="10">0011</text><text x="160" y="172" class="d-small" text-anchor="middle">3</text><text x="160" y="216" class="d-small" text-anchor="middle">3</text><rect x="184" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="194" y="92" class="d-small" text-anchor="middle">4</text><text x="194" y="128" class="d-small" text-anchor="middle" font-size="10">0100</text><text x="194" y="172" class="d-small" text-anchor="middle">4</text><text x="194" y="216" class="d-small" text-anchor="middle">4</text><rect x="218" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="228" y="92" class="d-small" text-anchor="middle">5</text><text x="228" y="128" class="d-small" text-anchor="middle" font-size="10">0101</text><text x="228" y="172" class="d-small" text-anchor="middle">5</text><text x="228" y="216" class="d-small" text-anchor="middle">5</text><rect x="252" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="262" y="92" class="d-small" text-anchor="middle">6</text><text x="262" y="128" class="d-small" text-anchor="middle" font-size="10">0110</text><text x="262" y="172" class="d-small" text-anchor="middle">6</text><text x="262" y="216" class="d-small" text-anchor="middle">6</text><rect x="286" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="296" y="92" class="d-small" text-anchor="middle">7</text><text x="296" y="128" class="d-small" text-anchor="middle" font-size="10">0111</text><text x="296" y="172" class="d-small" text-anchor="middle">7</text><text x="296" y="216" class="d-small" text-anchor="middle">7</text><rect x="320" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="330" y="92" class="d-small" text-anchor="middle">8</text><text x="330" y="128" class="d-small" text-anchor="middle" font-size="10">1000</text><text x="330" y="172" class="d-small" text-anchor="middle">10</text><text x="330" y="216" class="d-small" text-anchor="middle">8</text><rect x="354" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="364" y="92" class="d-small" text-anchor="middle">9</text><text x="364" y="128" class="d-small" text-anchor="middle" font-size="10">1001</text><text x="364" y="172" class="d-small" text-anchor="middle">11</text><text x="364" y="216" class="d-small" text-anchor="middle">9</text><rect x="388" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="398" y="92" class="d-small" text-anchor="middle">10</text><text x="398" y="128" class="d-small" text-anchor="middle" font-size="10">1010</text><text x="398" y="172" class="d-small" text-anchor="middle">12</text><text x="398" y="216" class="d-small" text-anchor="middle">A</text><rect x="422" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="432" y="92" class="d-small" text-anchor="middle">11</text><text x="432" y="128" class="d-small" text-anchor="middle" font-size="10">1011</text><text x="432" y="172" class="d-small" text-anchor="middle">13</text><text x="432" y="216" class="d-small" text-anchor="middle">B</text><rect x="456" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="466" y="92" class="d-small" text-anchor="middle">12</text><text x="466" y="128" class="d-small" text-anchor="middle" font-size="10">1100</text><text x="466" y="172" class="d-small" text-anchor="middle">14</text><text x="466" y="216" class="d-small" text-anchor="middle">C</text><rect x="490" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="500" y="92" class="d-small" text-anchor="middle">13</text><text x="500" y="128" class="d-small" text-anchor="middle" font-size="10">1101</text><text x="500" y="172" class="d-small" text-anchor="middle">15</text><text x="500" y="216" class="d-small" text-anchor="middle">D</text><rect x="524" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="534" y="92" class="d-small" text-anchor="middle">14</text><text x="534" y="128" class="d-small" text-anchor="middle" font-size="10">1110</text><text x="534" y="172" class="d-small" text-anchor="middle">16</text><text x="534" y="216" class="d-small" text-anchor="middle">E</text><rect x="558" y="72" width="32" height="208" rx="0" class="d-soft"/><text x="568" y="92" class="d-small" text-anchor="middle">15</text><text x="568" y="128" class="d-small" text-anchor="middle" font-size="10">1111</text><text x="568" y="172" class="d-small" text-anchor="middle">17</text><text x="568" y="216" class="d-small" text-anchor="middle">F</text><text x="48" y="308" class="d-small" >One hexadecimal digit = four binary bits = one nibble.</text>
+</svg>
+          </div>
+          <figcaption class="diagram-card__caption"><strong>Explanation:</strong> The table highlights the one-to-one relationship between four binary bits, one hex digit and a small decimal range.</figcaption>
+        </figure>
+      </section>
+      <section class="topic-section" id="truth-table">
+        <h2><span class="sec-num">07</span> Truth table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Hexadecimal digits and their values</caption>
+            <thead><tr><th>Hex</th><th>Decimal</th><th>Binary (4 bits)</th></tr></thead>
+            <tbody><tr><td>0</td><td>0</td><td>0000</td></tr><tr><td>1</td><td>1</td><td>0001</td></tr><tr><td>2</td><td>2</td><td>0010</td></tr><tr><td>3</td><td>3</td><td>0011</td></tr><tr><td>4</td><td>4</td><td>0100</td></tr><tr><td>5</td><td>5</td><td>0101</td></tr><tr><td>6</td><td>6</td><td>0110</td></tr><tr><td>7</td><td>7</td><td>0111</td></tr><tr><td>8</td><td>8</td><td>1000</td></tr><tr><td>9</td><td>9</td><td>1001</td></tr><tr><td>A</td><td>10</td><td>1010</td></tr><tr><td>B</td><td>11</td><td>1011</td></tr><tr><td>C</td><td>12</td><td>1100</td></tr><tr><td>D</td><td>13</td><td>1101</td></tr><tr><td>E</td><td>14</td><td>1110</td></tr><tr><td>F</td><td>15</td><td>1111</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="topic-section" id="solved-examples">
+        <h2><span class="sec-num">08</span> Step-by-step solved examples</h2>
+        
+        <div class="example-box">
+          <div class="example-box__head">Example 1</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Convert (2C)₁₆ to decimal and octal.</p>
+            <ol class="example-steps"><li>Decimal: 2×16 + 12×1 = 32 + 12 = 44.</li><li>Binary: 2 → 0010, C → 1100, so 00101100.</li><li>Group in threes for octal: 101 100 = 5 4.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> (2C)₁₆ = (44)₁₀ = (54)₈</div>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box__head">Example 2</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Convert (735)₈ to hexadecimal.</p>
+            <ol class="example-steps"><li>Expand each octal digit to three bits: 111 011 101.</li><li>Regroup into fours from the right: 0001 1101 1101.</li><li>Write hex digits: 1 D D.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> (735)₈ = (1DD)₁₆</div>
+          </div>
+        </div>
+      </section>
+      <section class="topic-section" id="applications">
+        <h2><span class="sec-num">09</span> Applications</h2>
+        <ul class="application-list"><li>Memory addresses and machine code</li><li>Web colour codes such as #1E1B4B</li><li>File permissions and device registers</li></ul>
+      </section>
+      <section class="topic-section" id="advantages-limitations">
+        <h2><span class="sec-num">10</span> Advantages &amp; limitations</h2>
+        <div class="pros-cons">
+          <div class="pros"><h3>Advantages</h3><ul><li>Compact representation of binary</li><li>Easy conversion by grouping</li><li>Matches byte and word boundaries</li></ul></div>
+          <div class="cons"><h3>Limitations</h3><ul><li>Not directly understood by people without practice</li><li>Letters A–F can confuse beginners</li><li>Octal is now less common than hexadecimal</li></ul></div>
+        </div>
+      </section>
+      <section class="topic-section" id="exam-points">
+        <h2><span class="sec-num">11</span> Important examination points</h2>
+        <div class="exam-points">
+          <ul><li>A hex digit always corresponds to four binary bits.</li><li>Pad with leading zeros before grouping; never change the original value.</li><li>Hexadecimal subtraction may require borrowing 16, not 10.</li><li>One hex digit = 4 bits; one octal digit = 3 bits.</li><li>Hex is preferred for byte-aligned data.</li></ul>
+        </div>
+      </section>
+      <section class="topic-section" id="summary">
+        <h2><span class="sec-num">12</span> Short revision summary</h2>
+        <div class="revision-summary"><p>Octal and hexadecimal are compact bases built from bits. Hex is the everyday shorthand for bytes, while octal groups three bits at a time.</p></div>
+      </section>
+      <section class="topic-section" id="practice">
+        <h2><span class="sec-num">13</span> Practice questions</h2>
+        <ol class="practice-list"><li>Convert (110110)₂ to octal and hexadecimal.</li><li>Convert (4B)₁₆ to binary and decimal.</li><li>Explain why hexadecimal is preferred over binary in program listings.</li><li>Convert (111010110)2 to octal and hex.</li></ol>
+      </section>
+      <section class="topic-section" id="mcqs">
+        <h2><span class="sec-num">14</span> MCQs with explanations</h2>
+        <div class="mcq-list">
+          <div class="mcq">
+              <p class="mcq__q">1. The hexadecimal digit F represents decimal:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>14</span></div><div class="mcq__option"><span class="letter">B</span><span>15</span></div><div class="mcq__option"><span class="letter">C</span><span>16</span></div><div class="mcq__option"><span class="letter">D</span><span>17</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — Hex digits are 0–9 then A=10, B=11, C=12, D=13, E=14, F=15.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">2. The octal number (17)₈ equals:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>15</span></div><div class="mcq__option"><span class="letter">B</span><span>16</span></div><div class="mcq__option"><span class="letter">C</span><span>17</span></div><div class="mcq__option"><span class="letter">D</span><span>18</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: A</strong> — 1×8 + 7×1 = 15.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">3. A byte is represented by how many hex digits?</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>1</span></div><div class="mcq__option"><span class="letter">B</span><span>2</span></div><div class="mcq__option"><span class="letter">C</span><span>3</span></div><div class="mcq__option"><span class="letter">D</span><span>4</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — One byte = 8 bits = 2 hex digits.</div>
+              </details>
+            </div>
+        </div>
+      </section><nav class="topic-nav" aria-label="Topic navigation"><a href="../topics/number-base-conversion.html" rel="prev"><span>Previous</span>1.3 Number Base Conversion</a><a href="../topics/complements.html" rel="next"><span>Next</span>1.5 Complements (1&#39;s, 2&#39;s, 9&#39;s and 10&#39;s)</a></nav><span class="page-number">Unit 1 · Topic 1.4 · Octal and Hexadecimal Numbers</span></article>
+    
+<aside class="topic-toc" aria-label="Table of contents">
+  <div class="toc-card">
+    <h2>On this page</h2>
+    <nav class="toc-links"><a href="#objectives">Learning objectives</a><a href="#definition">Definition</a><a href="#explanation">Detailed explanation</a><a href="#concepts">Important concepts</a><a href="#formulas">Formulas</a><a href="#diagram">Diagram</a><a href="#truth-table">Truth table</a><a href="#solved-examples">Solved examples</a><a href="#applications">Applications</a><a href="#advantages-limitations">Advantages &amp; limitations</a><a href="#exam-points">Exam points</a><a href="#summary">Revision summary</a><a href="#practice">Practice questions</a><a href="#mcqs">MCQs</a></nav>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+        <img class="logo-dark" src="../assets/logo/logo-dark.svg" alt="">
+        <p>A free, student-friendly Digital Electronics notebook for VBSPU BCA second-semester students. No login, no paywall, no ads — forever.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="../index.html">Home</a>
+        <a href="../pages/all-topics.html">All Topics</a>
+        <a href="../pages/important-questions.html">Important Questions</a>
+        <a href="../pages/mcq-practice.html">MCQ Practice</a>
+        <a href="../pages/quick-revision.html">Quick Revision</a>
+        <a href="../pages/bookmarks.html">Saved Topics</a>
+      </div>
+      <div class="footer-col">
+        <h2>Units</h2>
+        <a href="../pages/unit-1.html">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html">Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html">Unit 5 — Sequential Logic, Registers and Counters</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="../pages/about.html">About &amp; Disclaimer</a>
+        <a href="https://github.com/Rg100152/digital-electronics-notes" rel="noopener">GitHub Repository</a>
+        <a href="../pages/about.html#license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Independent student-created educational resource. Not officially affiliated with or endorsed by VBSPU. Content licensed CC BY-NC-SA 4.0; code MIT.</p>
+      <p>© 2026 VBSPU BCA Digital Electronics Notes — forever free.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="toc-fab" type="button" data-toc-open aria-label="Open table of contents">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  Contents
+</button>
+<dialog class="modal" id="toc-dialog" aria-label="Table of contents">
+  <div class="search-panel">
+    <div class="search-bar"><strong>On this page</strong><button class="search-close" type="button" data-toc-close>Close</button></div>
+    <div class="search-results"><nav class="toc-links" id="toc-dialog-links"></nav></div>
+  </div>
+</dialog>
+<div id="toast-region" class="visually-hidden" aria-live="polite"></div>
+<script>window.SITE_TOPICS = [{"slug":"introduction-to-digital-computers","id":"1.1","title":"Introduction to Digital Computers and Digital Systems","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-numbers","id":"1.2","title":"Binary Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"number-base-conversion","id":"1.3","title":"Number Base Conversion","unit":1,"unitTitle":"Binary Systems"},{"slug":"octal-and-hexadecimal-numbers","id":"1.4","title":"Octal and Hexadecimal Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"complements","id":"1.5","title":"Complements (1's, 2's, 9's and 10's)","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-codes","id":"1.6","title":"Binary Codes (BCD, Excess-3, Gray, ASCII)","unit":1,"unitTitle":"Binary Systems"},{"slug":"basic-definitions","id":"2.1","title":"Basic Definitions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"axiomatic-definition","id":"2.2","title":"Axiomatic Definition of Boolean Algebra","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"basic-theorems-and-properties","id":"2.3","title":"Basic Theorems and Properties","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"boolean-functions","id":"2.4","title":"Boolean Functions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"canonical-and-standard-forms","id":"2.5","title":"Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"other-logic-operations","id":"2.6","title":"Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"digital-logic-gates","id":"2.7","title":"Digital Logic Gates","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"map-method","id":"3.1","title":"Map Method (K-Map for 2 to 6 Variables)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"pos-and-sop-simplification","id":"3.2","title":"POS and SOP Simplification","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"nand-and-nor-implementation","id":"3.3","title":"NAND and NOR Implementation","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"other-two-level-implementations","id":"3.4","title":"Other Two-Level Implementations","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"dont-care-conditions","id":"3.5","title":"Don't-Care Conditions","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"tabulation-method","id":"3.6","title":"Tabulation Method (Quine-McCluskey)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"prime-implicants","id":"3.7","title":"Prime Implicants: Determination and Selection","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"design-procedure","id":"4.1","title":"Design Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"adders","id":"4.2","title":"Adders (Half Adder and Full Adder)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"subtractors","id":"4.3","title":"Subtractors (Half Subtractor and Full Subtractor)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"code-conversion","id":"4.4","title":"Code Conversion","unit":4,"unitTitle":"Combinational Logic"},{"slug":"analysis-procedure","id":"4.5","title":"Analysis Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multilevel-nand-nor","id":"4.6","title":"Multilevel NAND and NOR Circuits","unit":4,"unitTitle":"Combinational Logic"},{"slug":"xor-and-equivalence-functions","id":"4.7","title":"XOR and Equivalence Functions","unit":4,"unitTitle":"Combinational Logic"},{"slug":"binary-parallel-adder","id":"4.8","title":"Binary Parallel Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decimal-adder","id":"4.9","title":"Decimal Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"magnitude-comparator","id":"4.10","title":"Magnitude Comparator","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decoders","id":"4.11","title":"Decoders","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multiplexers","id":"4.12","title":"Multiplexers","unit":4,"unitTitle":"Combinational Logic"},{"slug":"flip-flops","id":"5.1","title":"Flip-Flops (SR, JK, D and T)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"triggering-of-flip-flops","id":"5.2","title":"Triggering of Flip-Flops","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"analysis-of-clocked-sequential-circuits","id":"5.3","title":"Analysis of Clocked Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"state-reduction-and-assignment","id":"5.4","title":"State Reduction and Assignment","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"flip-flop-excitation-tables","id":"5.5","title":"Flip-Flop Excitation Tables","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-procedure-sequential","id":"5.6","title":"Design Procedure for Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-of-counters","id":"5.7","title":"Design of Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-with-state-equations","id":"5.8","title":"Design with State Equations","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"registers","id":"5.9","title":"Registers","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"shift-registers","id":"5.10","title":"Shift Registers (SISO, SIPO, PISO, PIPO)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"ripple-counters","id":"5.11","title":"Ripple Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"synchronous-counters","id":"5.12","title":"Synchronous Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"timing-sequences","id":"5.13","title":"Timing Sequences and Timing Diagrams","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"}];</script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/quiz.js"></script>
+
+</body>
+</html>

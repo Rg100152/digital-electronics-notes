@@ -1,0 +1,178 @@
+/* ============================================================
+   Design tokens — VBSPU BCA Digital Electronics Notes
+   All colour, type and spacing decisions live here.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('../fonts/lora-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('../fonts/lora-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('../fonts/caveat-500.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --header-h: 68px;
+  --wrap: 1240px;
+  --reading: 780px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --speed: .2s;
+
+  --shadow-1: 0 1px 2px rgb(31 41 55 / .06), 0 8px 24px rgb(31 41 55 / .05);
+  --shadow-2: 0 12px 34px rgb(31 41 55 / .13), 0 2px 8px rgb(31 41 55 / .07);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / .55);
+
+  --focus: 0 0 0 3px var(--color-bg-paper), 0 0 0 6px var(--color-accent-secondary);
+}
+
+/* ---------------- Light theme ---------------- */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-paper: #FBF7F0;
+  --color-bg-surface: #F5EFE4;
+  --color-bg-elevated: #FFFFFF;
+  --color-ink-primary: #1F2937;
+  --color-ink-secondary: #4B5563;
+  --color-ink-muted: #5F6673;
+  --color-accent-primary: #1E1B4B;
+  --color-accent-secondary: #6B21A8;
+  --color-highlight-bg: #FEF3C7;
+  --color-margin-line: #EF4444;
+  --color-rule-line: #E5E7EB;
+  --color-success: #15803D;
+  --color-error: #B91C1C;
+  --color-border: #E5E7EB;
+  --color-chip: #EDE9FE;
+  --color-chip-ink: #4C1D95;
+  --color-code-bg: #F1ECE2;
+
+  --diagram-ink: #273247;
+  --diagram-accent: #6B21A8;
+  --diagram-muted: #7B8493;
+  --diagram-fill: #FFFFFF;
+  --diagram-warm: #FDE68A;
+  --diagram-paper: #FBF7F0;
+
+  --paper-line: rgb(31 41 55 / .055);
+  --paper-line-strong: rgb(31 41 55 / .09);
+  --spiral: #D6CCBB;
+  --header-bg: rgb(251 247 240 / .86);
+  --hero-glow: radial-gradient(circle at 80% 10%, rgb(251 191 36 / .22), transparent 28%), radial-gradient(circle at 10% 30%, rgb(107 33 168 / .10), transparent 32%);
+  --selection: #FDE68A;
+}
+
+/* ---------------- Dark theme ---------------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg-paper: #14161B;
+  --color-bg-surface: #1E2128;
+  --color-bg-elevated: #2A2E36;
+  --color-ink-primary: #F3F4F6;
+  --color-ink-secondary: #B6BCC6;
+  --color-ink-muted: #9CA3AF;
+  --color-accent-primary: #FBBF24;
+  --color-accent-secondary: #C084FC;
+  --color-highlight-bg: #374151;
+  --color-margin-line: #7F1D1D;
+  --color-rule-line: #2A2E36;
+  --color-success: #4ADE80;
+  --color-error: #F87171;
+  --color-border: #2A2E36;
+  --color-chip: #2E2440;
+  --color-chip-ink: #E9D5FF;
+  --color-code-bg: #1A1D24;
+
+  --diagram-ink: #E5E7EB;
+  --diagram-accent: #C084FC;
+  --diagram-muted: #9CA3AF;
+  --diagram-fill: #242832;
+  --diagram-warm: #4B3A16;
+  --diagram-paper: #1A1D24;
+
+  --paper-line: rgb(255 255 255 / .035);
+  --paper-line-strong: rgb(255 255 255 / .06);
+  --spiral: #3A3F49;
+  --header-bg: rgb(20 22 27 / .88);
+  --hero-glow: radial-gradient(circle at 80% 10%, rgb(251 191 36 / .13), transparent 30%), radial-gradient(circle at 10% 30%, rgb(192 132 252 / .10), transparent 34%);
+  --selection: #6B21A8;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .22), 0 8px 24px rgb(0 0 0 / .18);
+  --shadow-2: 0 12px 34px rgb(0 0 0 / .35), 0 2px 8px rgb(0 0 0 / .22);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / .06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: .001s;
+  }
+}

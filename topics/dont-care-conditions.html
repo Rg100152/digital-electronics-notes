@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-page="topic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don&#39;t-Care Conditions — Unit 3 | VBSPU BCA Digital Electronics</title>
+<meta name="description" content="Don&#39;t-care conditions are optional truth-table entries. Treating an X as 1 or 0 can enlarge a group and reduce the circuit, provided all defined outputs remain correct.">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../assets/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/notebook.css">
+<link rel="stylesheet" href="../assets/css/diagrams.css">
+<link rel="stylesheet" href="../assets/css/extras.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1E1B4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBSPU BCA Digital Electronics Notes">
+<meta property="og:title" content="Don&#39;t-Care Conditions — Unit 3 | VBSPU BCA Digital Electronics">
+<meta property="og:description" content="Don&#39;t-care conditions are optional truth-table entries. Treating an X as 1 or 0 can enlarge a group and reduce the circuit, provided all defined outputs remain correct.">
+<meta property="og:image" content="../assets/logo/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="VBSPU BCA Digital Electronics Notes home">
+      <img class="brand-full brand-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+      <img class="brand-full brand-dark" src="../assets/logo/logo-dark.svg" alt="">
+      <img class="brand-icon" src="../assets/logo/logo-icon.svg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-menu" role="menu">
+    <a href="../pages/unit-1.html">
+      <span class="num">1</span>
+      <span>Unit 1 — Binary Systems<span class="menu-desc">6 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-2.html">
+      <span class="num">2</span>
+      <span>Unit 2 — Boolean Algebra and Logic Gates<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-3.html">
+      <span class="num">3</span>
+      <span>Unit 3 — Simplification of Boolean Functions<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-4.html">
+      <span class="num">4</span>
+      <span>Unit 4 — Combinational Logic<span class="menu-desc">12 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-5.html">
+      <span class="num">5</span>
+      <span>Unit 5 — Sequential Logic, Registers and Counters<span class="menu-desc">13 topics · 8 lectures</span></span>
+    </a></div>
+      </div>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ</a>
+      <a href="../pages/quick-revision.html">Revision</a>
+      <a href="../pages/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      </button>
+      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-section">
+    <h2>Navigate</h2>
+    <div class="drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Important Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ Practice</a>
+      <a href="../pages/quick-revision.html">Quick Revision</a>
+      <a href="../pages/bookmarks.html">Saved Topics</a>
+      <a href="../pages/about.html">About</a>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h2>Units</h2>
+    <div class="drawer-links"><a href="../pages/unit-1.html"><span class="num">1</span> Unit 1 — Binary Systems</a><a href="../pages/unit-2.html"><span class="num">2</span> Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html"><span class="num">3</span> Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html"><span class="num">4</span> Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html"><span class="num">5</span> Unit 5 — Sequential Logic, Registers and Counters</a></div>
+  </div>
+</div>
+
+<div class="modal search-modal" id="search-modal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="Search units, topics, notes, formulas…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">Type to search across all content.</div>
+    </div>
+    <div class="search-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<main id="main">
+<div class="wrap--reading" style="padding-top:var(--space-6)">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden>›</span>
+      <a href="../pages/unit-3.html">Unit 3</a><span aria-hidden>›</span>
+      <span>3.5 Don&#39;t-Care Conditions</span>
+    </nav>
+  </div><div class="reading-shell">
+    
+<aside class="topic-rail" aria-label="Site navigation">
+  <div class="mobile-unit-nav">
+    <details>
+      <summary>All units</summary>
+      <div class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" aria-current="true">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></div>
+    </details>
+  </div>
+  <div class="rail-card">
+    <h2>Units</h2>
+    <nav class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" aria-current="true">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></nav>
+  </div>
+  <div class="rail-card" data-unit-progress data-slugs="map-method,pos-and-sop-simplification,nand-and-nor-implementation,other-two-level-implementations,dont-care-conditions,tabulation-method,prime-implicants">
+    <h2>This unit</h2>
+    <nav class="rail-links">
+      <a href="../topics/map-method.html" >3.1 Map Method (K-Map for 2 to 6 Variables)</a><a href="../topics/pos-and-sop-simplification.html" >3.2 POS and SOP Simplification</a><a href="../topics/nand-and-nor-implementation.html" >3.3 NAND and NOR Implementation</a><a href="../topics/other-two-level-implementations.html" >3.4 Other Two-Level Implementations</a><a href="../topics/dont-care-conditions.html" >3.5 Don&#39;t-Care Conditions</a><a href="../topics/tabulation-method.html" >3.6 Tabulation Method (Quine-McCluskey)</a><a href="../topics/prime-implicants.html" >3.7 Prime Implicants: Determination and Selection</a>
+    </nav>
+    <div class="rail-progress">
+      <div class="rail-progress__label"><span>Progress</span><span data-progress-pct>0%</span></div>
+      <div class="read-progress__bar" role="progressbar" aria-label="Unit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    </div>
+  </div>
+  <div class="rail-card" data-overall-progress data-total="45">
+    <h2>Overall</h2>
+    <div class="rail-progress__label"><span>All topics</span><span data-progress-pct>0%</span></div>
+    <div class="read-progress__bar"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    <p style="margin-top:8px;font-size:.72rem;color:var(--color-ink-muted)" data-progress-label>0 of 45 complete</p>
+  </div>
+</aside>
+    <article class="topic-main topic-article notebook-page" data-article data-topic-slug="dont-care-conditions">
+      <header class="topic-header">
+        <div class="topic-header__meta">
+          <span class="unit-tab">Unit 3</span>
+          <span class="badge">3.5</span>
+          <span class="badge badge--outline">8 lectures</span>
+        </div>
+        <h1>Don&#39;t-Care Conditions</h1>
+        <p class="topic-header__lead">Identify don&#39;t-care input combinations in a truth table.</p>
+        <div class="topic-actions">
+          <button class="btn btn--small btn--secondary" type="button" data-bookmark-topic="dont-care-conditions">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-bookmark-label>Save</span>
+          </button>
+          <button class="btn btn--small btn--secondary" type="button" data-complete-topic="dont-care-conditions">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-complete-label>Mark complete</span>
+          </button>
+          <button class="btn btn--small btn--ghost" type="button" data-print>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+        <div class="read-progress">
+          <div class="read-progress__bar"><div data-read-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+          <div class="read-progress__label"><span>Reading progress</span><span data-read-pct>0%</span></div>
+        </div>
+      </header>
+
+      <section class="topic-section" id="objectives">
+        <h2><span class="sec-num">01</span> Learning objectives</h2>
+        <div class="objectives"><ul><li>Identify don&#39;t-care input combinations in a truth table.</li><li>Use X cells to form larger K-map groups.</li><li>Write a simplified expression that remains valid for all defined inputs.</li></ul></div>
+      </section>
+
+      <section class="topic-section" id="definition">
+        <h2><span class="sec-num">02</span> Definition</h2>
+        <div class="definition-box"><strong>Definition — </strong>A don&#39;t-care condition is an input combination for which the output is not specified, because that combination cannot occur or its output does not matter.</div>
+      </section>
+
+      <section class="topic-section" id="explanation">
+        <h2><span class="sec-num">03</span> Detailed explanation</h2>
+        <ol class="explanation-list"><li>Don&#39;t-care conditions are marked X in a truth table or K-map. Since the output is irrelevant for those inputs, the designer may treat each X as 0 or 1, whichever gives a simpler expression.</li><li>The key rule is that an X may be included in a group only if it helps enlarge the group. It does not have to be covered, and it must never be used to change a defined 1 or 0. After simplification, the chosen value of X is determined by the surrounding groups.</li><li>Don&#39;t-care conditions commonly arise when not all input codes are used. For example, a BCD input never takes the six codes 1010 through 1111. These six codes can be treated as don&#39;t cares in a BCD-to-seven-segment decoder.</li><li>Using don&#39;t cares can substantially reduce gate count, but it can also make a circuit less safe if an invalid input later occurs. In safety-critical systems, the designer may deliberately define the unused states to force a safe output.</li></ol>
+      </section>
+      <section class="topic-section" id="concepts">
+        <h2><span class="sec-num">04</span> Important concepts</h2>
+        <div class="concept-chips"><span>X entries in truth tables</span><span>Optional use in K-map groups</span><span>Unused input codes</span><span>Safety implications</span><span>Defined versus undefined behaviour</span></div>
+      </section>
+      <section class="topic-section" id="formulas">
+        <h2><span class="sec-num">05</span> Formulas &amp; expressions</h2>
+        <dl class="formula-list">
+          <div class="formula-line">
+            <dt>Function with don&#39;t cares</dt>
+            <dd>F(A,B,C) = Σm(1,3) + d(5,7)</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="topic-section" id="diagram">
+        <h2><span class="sec-num">06</span> Diagram</h2>
+        <figure class="diagram-card">
+          <div class="diagram-card__header">
+            <span class="diagram-card__label">Figure</span>
+            <h4 class="diagram-card__title">Using don&#39;t-care cells to enlarge a group</h4>
+          </div>
+          <div class="diagram-card__canvas" role="img" aria-label="A K-map where an X cell joins a group of ones to create a larger group">
+            <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karnaugh map where X cells enlarge a group of ones to produce the term C">
+  <defs>
+    <marker id="ar18" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+  <style>
+    .d-ink{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .d-thin{fill:none;stroke:var(--diagram-muted);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .d-accent{fill:none;stroke:var(--diagram-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .d-fill{fill:var(--diagram-fill);stroke:var(--diagram-ink);stroke-width:2}
+    .d-soft{fill:var(--diagram-paper);stroke:var(--diagram-muted);stroke-width:1.5}
+    .d-warmfill{fill:var(--diagram-warm);stroke:var(--diagram-accent);stroke-width:1.5}
+    .d-text{fill:var(--diagram-ink);font-family:var(--font-mono),monospace;font-size:14px;font-weight:500}
+    .d-small{fill:var(--diagram-muted);font-family:var(--font-sans),sans-serif;font-size:12px}
+    .d-title{fill:var(--diagram-ink);font-family:var(--font-serif),serif;font-size:17px;font-weight:700}
+    .d-wire{fill:none;stroke:var(--diagram-muted);stroke-width:2;stroke-linecap:round;marker-end:url(#ar18)}
+    .d-line{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round}
+    .d-dash{fill:none;stroke:var(--diagram-muted);stroke-width:1.4;stroke-dasharray:5 5}
+  </style>
+  
+  <text x="24" y="32" class="d-title" >Using a don′t-care cell to enlarge a group</text>
+  <rect x="120" y="64" width="320" height="208" rx="8" class="d-soft"/>
+  <text x="152" y="88" class="d-small" >BC=00</text><text x="232" y="88" class="d-small" >01</text><text x="312" y="88" class="d-small" >11</text><text x="392" y="88" class="d-small" >10</text>
+  <text x="84" y="132" class="d-small" >A=0</text><text x="84" y="228" class="d-small" >A=1</text>
+  <rect x="136" y="106" width="64" height="58" rx="4" class="d-fill"/><text x="146" y="128" class="d-small" >m0</text><text x="166" y="154" class="d-text" >0</text><rect x="214" y="106" width="64" height="58" rx="4" class="d-warmfill"/><text x="224" y="128" class="d-small" >m1</text><text x="244" y="154" class="d-text" >1</text><rect x="292" y="106" width="64" height="58" rx="4" class="d-warmfill"/><text x="302" y="128" class="d-small" >m3</text><text x="322" y="154" class="d-text" >1</text><rect x="370" y="106" width="64" height="58" rx="4" class="d-fill"/><text x="380" y="128" class="d-small" >m2</text><text x="400" y="154" class="d-text" >0</text><rect x="136" y="184" width="64" height="58" rx="4" class="d-fill"/><text x="146" y="206" class="d-small" >m4</text><text x="166" y="232" class="d-text" >0</text><rect x="214" y="184" width="64" height="58" rx="4" class="d-warmfill"/><text x="224" y="206" class="d-small" >m5</text><text x="244" y="232" class="d-text" >X</text><rect x="292" y="184" width="64" height="58" rx="4" class="d-warmfill"/><text x="302" y="206" class="d-small" >m7</text><text x="322" y="232" class="d-text" >X</text><rect x="370" y="184" width="64" height="58" rx="4" class="d-fill"/><text x="380" y="206" class="d-small" >m6</text><text x="400" y="232" class="d-text" >0</text>
+  <rect x="212" y="102" width="244" height="132" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="5" opacity=".8"/>
+  <text x="100" y="306" class="d-text" >Group m1,m3,m5,m7 → C</text>
+  <text x="100" y="330" class="d-small" >The X cells are used as 1s; they need not be covered.</text>
+
+</svg>
+          </div>
+          <figcaption class="diagram-card__caption"><strong>Explanation:</strong> The X is treated as 1 only because it lets the group grow from two cells to four, reducing the literal count.</figcaption>
+        </figure>
+      </section>
+      <section class="topic-section" id="truth-table">
+        <h2><span class="sec-num">07</span> Truth table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>BCD input codes with don&#39;t-care outputs</caption>
+            <thead><tr><th>Decimal</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Output</th></tr></thead>
+            <tbody><tr><td>0-9</td><td>0–1</td><td>0–1</td><td>0–1</td><td>0–1</td><td>Defined</td></tr><tr><td>10</td><td>1</td><td>0</td><td>1</td><td>0</td><td>X</td></tr><tr><td>11</td><td>1</td><td>0</td><td>1</td><td>1</td><td>X</td></tr><tr><td>12</td><td>1</td><td>1</td><td>0</td><td>0</td><td>X</td></tr><tr><td>13</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td></tr><tr><td>14</td><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td></tr><tr><td>15</td><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="topic-section" id="solved-examples">
+        <h2><span class="sec-num">08</span> Step-by-step solved examples</h2>
+        
+        <div class="example-box">
+          <div class="example-box__head">Example 1</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Simplify F(A,B,C) = Σm(1,3) + d(5,7).</p>
+            <ol class="example-steps"><li>Place 1s at 1 and 3, and X at 5 and 7.</li><li>Group 1,3,5,7 as the entire C=1 half of the map.</li><li>The group gives C, because A and B change.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> F = C. The don&#39;t-care cells 5 and 7 were used as 1s.</div>
+          </div>
+        </div>
+      </section>
+      <section class="topic-section" id="applications">
+        <h2><span class="sec-num">09</span> Applications</h2>
+        <ul class="application-list"><li>BCD and seven-segment decoders</li><li>Unused state handling in state machines</li><li>Reducing logic in address decoders</li></ul>
+      </section>
+      <section class="topic-section" id="advantages-limitations">
+        <h2><span class="sec-num">10</span> Advantages &amp; limitations</h2>
+        <div class="pros-cons">
+          <div class="pros"><h3>Advantages</h3><ul><li>Can greatly reduce gate count</li><li>Matches real systems where some inputs never occur</li><li>Gives the designer useful freedom</li></ul></div>
+          <div class="cons"><h3>Limitations</h3><ul><li>Invalid input may produce an unexpected output</li><li>Not safe for all fault conditions</li><li>Documentation must clearly state the assumptions</li></ul></div>
+        </div>
+      </section>
+      <section class="topic-section" id="exam-points">
+        <h2><span class="sec-num">11</span> Important examination points</h2>
+        <div class="exam-points">
+          <ul><li>X may be 0 or 1, but only to simplify groups.</li><li>An X does not have to be included in any group.</li><li>Never change a defined output to a don&#39;t care.</li><li>Don&#39;t-cares can be treated as 0 or 1 to enlarge groups.</li><li>They need not be covered.</li></ul>
+        </div>
+      </section>
+      <section class="topic-section" id="summary">
+        <h2><span class="sec-num">12</span> Short revision summary</h2>
+        <div class="revision-summary"><p>Don&#39;t-care conditions are optional truth-table entries. Treating an X as 1 or 0 can enlarge a group and reduce the circuit, provided all defined outputs remain correct.</p></div>
+      </section>
+      <section class="topic-section" id="practice">
+        <h2><span class="sec-num">13</span> Practice questions</h2>
+        <ol class="practice-list"><li>Simplify Σm(0,2) + d(1,3) for two variables.</li><li>Why are BCD codes 10–15 often don&#39;t cares?</li><li>Give one risk of using don&#39;t cares.</li><li>Simplify with don&#39;t-cares X for minterms 10-15.</li></ol>
+      </section>
+      <section class="topic-section" id="mcqs">
+        <h2><span class="sec-num">14</span> MCQs with explanations</h2>
+        <div class="mcq-list">
+          <div class="mcq">
+              <p class="mcq__q">1. In a K-map, a don&#39;t-care cell is written as:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>0</span></div><div class="mcq__option"><span class="letter">B</span><span>1</span></div><div class="mcq__option"><span class="letter">C</span><span>X</span></div><div class="mcq__option"><span class="letter">D</span><span>Z</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: C</strong> — X marks an input combination whose output is not specified.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">2. A don&#39;t-care term may be used in a group:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>Only if it increases group size</span></div><div class="mcq__option"><span class="letter">B</span><span>Only if output is 0</span></div><div class="mcq__option"><span class="letter">C</span><span>Always</span></div><div class="mcq__option"><span class="letter">D</span><span>Never</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: A</strong> — Don&#39;t cares are optional and are used when they help create a larger group.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">3. A don&#39;t-care is denoted by:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>0</span></div><div class="mcq__option"><span class="letter">B</span><span>1</span></div><div class="mcq__option"><span class="letter">C</span><span>X</span></div><div class="mcq__option"><span class="letter">D</span><span>Z</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: C</strong> — Don&#39;t-care is written as X.</div>
+              </details>
+            </div>
+        </div>
+      </section><nav class="topic-nav" aria-label="Topic navigation"><a href="../topics/other-two-level-implementations.html" rel="prev"><span>Previous</span>3.4 Other Two-Level Implementations</a><a href="../topics/tabulation-method.html" rel="next"><span>Next</span>3.6 Tabulation Method (Quine-McCluskey)</a></nav><span class="page-number">Unit 3 · Topic 3.5 · Don&#39;t-Care Conditions</span></article>
+    
+<aside class="topic-toc" aria-label="Table of contents">
+  <div class="toc-card">
+    <h2>On this page</h2>
+    <nav class="toc-links"><a href="#objectives">Learning objectives</a><a href="#definition">Definition</a><a href="#explanation">Detailed explanation</a><a href="#concepts">Important concepts</a><a href="#formulas">Formulas</a><a href="#diagram">Diagram</a><a href="#truth-table">Truth table</a><a href="#solved-examples">Solved examples</a><a href="#applications">Applications</a><a href="#advantages-limitations">Advantages &amp; limitations</a><a href="#exam-points">Exam points</a><a href="#summary">Revision summary</a><a href="#practice">Practice questions</a><a href="#mcqs">MCQs</a></nav>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+        <img class="logo-dark" src="../assets/logo/logo-dark.svg" alt="">
+        <p>A free, student-friendly Digital Electronics notebook for VBSPU BCA second-semester students. No login, no paywall, no ads — forever.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="../index.html">Home</a>
+        <a href="../pages/all-topics.html">All Topics</a>
+        <a href="../pages/important-questions.html">Important Questions</a>
+        <a href="../pages/mcq-practice.html">MCQ Practice</a>
+        <a href="../pages/quick-revision.html">Quick Revision</a>
+        <a href="../pages/bookmarks.html">Saved Topics</a>
+      </div>
+      <div class="footer-col">
+        <h2>Units</h2>
+        <a href="../pages/unit-1.html">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html">Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html">Unit 5 — Sequential Logic, Registers and Counters</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="../pages/about.html">About &amp; Disclaimer</a>
+        <a href="https://github.com/Rg100152/digital-electronics-notes" rel="noopener">GitHub Repository</a>
+        <a href="../pages/about.html#license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Independent student-created educational resource. Not officially affiliated with or endorsed by VBSPU. Content licensed CC BY-NC-SA 4.0; code MIT.</p>
+      <p>© 2026 VBSPU BCA Digital Electronics Notes — forever free.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="toc-fab" type="button" data-toc-open aria-label="Open table of contents">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  Contents
+</button>
+<dialog class="modal" id="toc-dialog" aria-label="Table of contents">
+  <div class="search-panel">
+    <div class="search-bar"><strong>On this page</strong><button class="search-close" type="button" data-toc-close>Close</button></div>
+    <div class="search-results"><nav class="toc-links" id="toc-dialog-links"></nav></div>
+  </div>
+</dialog>
+<div id="toast-region" class="visually-hidden" aria-live="polite"></div>
+<script>window.SITE_TOPICS = [{"slug":"introduction-to-digital-computers","id":"1.1","title":"Introduction to Digital Computers and Digital Systems","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-numbers","id":"1.2","title":"Binary Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"number-base-conversion","id":"1.3","title":"Number Base Conversion","unit":1,"unitTitle":"Binary Systems"},{"slug":"octal-and-hexadecimal-numbers","id":"1.4","title":"Octal and Hexadecimal Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"complements","id":"1.5","title":"Complements (1's, 2's, 9's and 10's)","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-codes","id":"1.6","title":"Binary Codes (BCD, Excess-3, Gray, ASCII)","unit":1,"unitTitle":"Binary Systems"},{"slug":"basic-definitions","id":"2.1","title":"Basic Definitions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"axiomatic-definition","id":"2.2","title":"Axiomatic Definition of Boolean Algebra","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"basic-theorems-and-properties","id":"2.3","title":"Basic Theorems and Properties","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"boolean-functions","id":"2.4","title":"Boolean Functions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"canonical-and-standard-forms","id":"2.5","title":"Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"other-logic-operations","id":"2.6","title":"Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"digital-logic-gates","id":"2.7","title":"Digital Logic Gates","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"map-method","id":"3.1","title":"Map Method (K-Map for 2 to 6 Variables)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"pos-and-sop-simplification","id":"3.2","title":"POS and SOP Simplification","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"nand-and-nor-implementation","id":"3.3","title":"NAND and NOR Implementation","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"other-two-level-implementations","id":"3.4","title":"Other Two-Level Implementations","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"dont-care-conditions","id":"3.5","title":"Don't-Care Conditions","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"tabulation-method","id":"3.6","title":"Tabulation Method (Quine-McCluskey)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"prime-implicants","id":"3.7","title":"Prime Implicants: Determination and Selection","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"design-procedure","id":"4.1","title":"Design Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"adders","id":"4.2","title":"Adders (Half Adder and Full Adder)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"subtractors","id":"4.3","title":"Subtractors (Half Subtractor and Full Subtractor)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"code-conversion","id":"4.4","title":"Code Conversion","unit":4,"unitTitle":"Combinational Logic"},{"slug":"analysis-procedure","id":"4.5","title":"Analysis Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multilevel-nand-nor","id":"4.6","title":"Multilevel NAND and NOR Circuits","unit":4,"unitTitle":"Combinational Logic"},{"slug":"xor-and-equivalence-functions","id":"4.7","title":"XOR and Equivalence Functions","unit":4,"unitTitle":"Combinational Logic"},{"slug":"binary-parallel-adder","id":"4.8","title":"Binary Parallel Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decimal-adder","id":"4.9","title":"Decimal Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"magnitude-comparator","id":"4.10","title":"Magnitude Comparator","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decoders","id":"4.11","title":"Decoders","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multiplexers","id":"4.12","title":"Multiplexers","unit":4,"unitTitle":"Combinational Logic"},{"slug":"flip-flops","id":"5.1","title":"Flip-Flops (SR, JK, D and T)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"triggering-of-flip-flops","id":"5.2","title":"Triggering of Flip-Flops","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"analysis-of-clocked-sequential-circuits","id":"5.3","title":"Analysis of Clocked Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"state-reduction-and-assignment","id":"5.4","title":"State Reduction and Assignment","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"flip-flop-excitation-tables","id":"5.5","title":"Flip-Flop Excitation Tables","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-procedure-sequential","id":"5.6","title":"Design Procedure for Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-of-counters","id":"5.7","title":"Design of Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-with-state-equations","id":"5.8","title":"Design with State Equations","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"registers","id":"5.9","title":"Registers","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"shift-registers","id":"5.10","title":"Shift Registers (SISO, SIPO, PISO, PIPO)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"ripple-counters","id":"5.11","title":"Ripple Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"synchronous-counters","id":"5.12","title":"Synchronous Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"timing-sequences","id":"5.13","title":"Timing Sequences and Timing Diagrams","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"}];</script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/quiz.js"></script>
+
+</body>
+</html>

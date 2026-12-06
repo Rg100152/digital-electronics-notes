@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-page="topic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer) — Unit 2 | VBSPU BCA Digital Electronics</title>
+<meta name="description" content="NAND and NOR are universal inverting gates. XOR detects inequality and is central to adders and parity; XNOR detects equality; a buffer restores or strengthens a signal.">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../assets/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/notebook.css">
+<link rel="stylesheet" href="../assets/css/diagrams.css">
+<link rel="stylesheet" href="../assets/css/extras.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1E1B4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBSPU BCA Digital Electronics Notes">
+<meta property="og:title" content="Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer) — Unit 2 | VBSPU BCA Digital Electronics">
+<meta property="og:description" content="NAND and NOR are universal inverting gates. XOR detects inequality and is central to adders and parity; XNOR detects equality; a buffer restores or strengthens a signal.">
+<meta property="og:image" content="../assets/logo/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="VBSPU BCA Digital Electronics Notes home">
+      <img class="brand-full brand-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+      <img class="brand-full brand-dark" src="../assets/logo/logo-dark.svg" alt="">
+      <img class="brand-icon" src="../assets/logo/logo-icon.svg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-menu" role="menu">
+    <a href="../pages/unit-1.html">
+      <span class="num">1</span>
+      <span>Unit 1 — Binary Systems<span class="menu-desc">6 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-2.html">
+      <span class="num">2</span>
+      <span>Unit 2 — Boolean Algebra and Logic Gates<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-3.html">
+      <span class="num">3</span>
+      <span>Unit 3 — Simplification of Boolean Functions<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-4.html">
+      <span class="num">4</span>
+      <span>Unit 4 — Combinational Logic<span class="menu-desc">12 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-5.html">
+      <span class="num">5</span>
+      <span>Unit 5 — Sequential Logic, Registers and Counters<span class="menu-desc">13 topics · 8 lectures</span></span>
+    </a></div>
+      </div>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ</a>
+      <a href="../pages/quick-revision.html">Revision</a>
+      <a href="../pages/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      </button>
+      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-section">
+    <h2>Navigate</h2>
+    <div class="drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Important Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ Practice</a>
+      <a href="../pages/quick-revision.html">Quick Revision</a>
+      <a href="../pages/bookmarks.html">Saved Topics</a>
+      <a href="../pages/about.html">About</a>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h2>Units</h2>
+    <div class="drawer-links"><a href="../pages/unit-1.html"><span class="num">1</span> Unit 1 — Binary Systems</a><a href="../pages/unit-2.html"><span class="num">2</span> Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html"><span class="num">3</span> Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html"><span class="num">4</span> Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html"><span class="num">5</span> Unit 5 — Sequential Logic, Registers and Counters</a></div>
+  </div>
+</div>
+
+<div class="modal search-modal" id="search-modal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="Search units, topics, notes, formulas…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">Type to search across all content.</div>
+    </div>
+    <div class="search-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<main id="main">
+<div class="wrap--reading" style="padding-top:var(--space-6)">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden>›</span>
+      <a href="../pages/unit-2.html">Unit 2</a><span aria-hidden>›</span>
+      <span>2.6 Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)</span>
+    </nav>
+  </div><div class="reading-shell">
+    
+<aside class="topic-rail" aria-label="Site navigation">
+  <div class="mobile-unit-nav">
+    <details>
+      <summary>All units</summary>
+      <div class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" aria-current="true">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></div>
+    </details>
+  </div>
+  <div class="rail-card">
+    <h2>Units</h2>
+    <nav class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" aria-current="true">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" >Unit 5 — Sequential Logic, Registers and Counters</a></nav>
+  </div>
+  <div class="rail-card" data-unit-progress data-slugs="basic-definitions,axiomatic-definition,basic-theorems-and-properties,boolean-functions,canonical-and-standard-forms,other-logic-operations,digital-logic-gates">
+    <h2>This unit</h2>
+    <nav class="rail-links">
+      <a href="../topics/basic-definitions.html" >2.1 Basic Definitions</a><a href="../topics/axiomatic-definition.html" >2.2 Axiomatic Definition of Boolean Algebra</a><a href="../topics/basic-theorems-and-properties.html" >2.3 Basic Theorems and Properties</a><a href="../topics/boolean-functions.html" >2.4 Boolean Functions</a><a href="../topics/canonical-and-standard-forms.html" >2.5 Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)</a><a href="../topics/other-logic-operations.html" >2.6 Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)</a><a href="../topics/digital-logic-gates.html" >2.7 Digital Logic Gates</a>
+    </nav>
+    <div class="rail-progress">
+      <div class="rail-progress__label"><span>Progress</span><span data-progress-pct>0%</span></div>
+      <div class="read-progress__bar" role="progressbar" aria-label="Unit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    </div>
+  </div>
+  <div class="rail-card" data-overall-progress data-total="45">
+    <h2>Overall</h2>
+    <div class="rail-progress__label"><span>All topics</span><span data-progress-pct>0%</span></div>
+    <div class="read-progress__bar"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    <p style="margin-top:8px;font-size:.72rem;color:var(--color-ink-muted)" data-progress-label>0 of 45 complete</p>
+  </div>
+</aside>
+    <article class="topic-main topic-article notebook-page" data-article data-topic-slug="other-logic-operations">
+      <header class="topic-header">
+        <div class="topic-header__meta">
+          <span class="unit-tab">Unit 2</span>
+          <span class="badge">2.6</span>
+          <span class="badge badge--outline">8 lectures</span>
+        </div>
+        <h1>Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)</h1>
+        <p class="topic-header__lead">Describe the behaviour of NAND, NOR, XOR, XNOR and buffer operations.</p>
+        <div class="topic-actions">
+          <button class="btn btn--small btn--secondary" type="button" data-bookmark-topic="other-logic-operations">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-bookmark-label>Save</span>
+          </button>
+          <button class="btn btn--small btn--secondary" type="button" data-complete-topic="other-logic-operations">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-complete-label>Mark complete</span>
+          </button>
+          <button class="btn btn--small btn--ghost" type="button" data-print>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+        <div class="read-progress">
+          <div class="read-progress__bar"><div data-read-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+          <div class="read-progress__label"><span>Reading progress</span><span data-read-pct>0%</span></div>
+        </div>
+      </header>
+
+      <section class="topic-section" id="objectives">
+        <h2><span class="sec-num">01</span> Learning objectives</h2>
+        <div class="objectives"><ul><li>Describe the behaviour of NAND, NOR, XOR, XNOR and buffer operations.</li><li>Explain why NAND and NOR are called universal gates.</li><li>Apply XOR and XNOR to parity and comparison problems.</li></ul></div>
+      </section>
+
+      <section class="topic-section" id="definition">
+        <h2><span class="sec-num">02</span> Definition</h2>
+        <div class="definition-box"><strong>Definition — </strong>NAND, NOR, XOR, XNOR and buffer are logic operations derived from or related to the three basic operations AND, OR and NOT.</div>
+      </section>
+
+      <section class="topic-section" id="explanation">
+        <h2><span class="sec-num">03</span> Detailed explanation</h2>
+        <ol class="explanation-list"><li>NAND is the complement of AND, so its output is 0 only when all inputs are 1. NOR is the complement of OR, so its output is 1 only when all inputs are 0. Both are easy to fabricate in CMOS and are called universal gates because any Boolean function can be built using only NAND gates or only NOR gates.</li><li>XOR (exclusive-OR) is 1 when the inputs are different. XNOR (exclusive-NOR or equivalence) is 1 when the inputs are the same. For two inputs, XOR = A′B + AB′ and XNOR = AB + A′B′.</li><li>A buffer does not change the logic value. It is used to increase drive strength, isolate stages, or introduce a controlled delay. It is sometimes drawn as two inverters in series.</li><li>XOR is the basis of binary addition and parity generation. XNOR is used in equality comparators and parity checking. NAND and NOR are preferred in chip design because they can be manufactured with fewer transistor types than AND/OR circuits.</li></ol>
+      </section>
+      <section class="topic-section" id="concepts">
+        <h2><span class="sec-num">04</span> Important concepts</h2>
+        <div class="concept-chips"><span>NAND as inverted AND</span><span>NOR as inverted OR</span><span>Universal gates</span><span>XOR as inequality detector</span><span>XNOR as equality detector</span><span>Buffer for fan-out and delay</span></div>
+      </section>
+      <section class="topic-section" id="formulas">
+        <h2><span class="sec-num">05</span> Formulas &amp; expressions</h2>
+        <dl class="formula-list">
+          <div class="formula-line">
+            <dt>Two-input NAND</dt>
+            <dd>Y = (AB)′</dd>
+          </div>
+          <div class="formula-line">
+            <dt>Two-input NOR</dt>
+            <dd>Y = (A+B)′</dd>
+          </div>
+          <div class="formula-line">
+            <dt>XOR</dt>
+            <dd>Y = A ⊕ B = A′B + AB′</dd>
+          </div>
+          <div class="formula-line">
+            <dt>XNOR</dt>
+            <dd>Y = A ⊙ B = AB + A′B′</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="topic-section" id="diagram">
+        <h2><span class="sec-num">06</span> Diagram</h2>
+        <figure class="diagram-card">
+          <div class="diagram-card__header">
+            <span class="diagram-card__label">Figure</span>
+            <h4 class="diagram-card__title">NAND, NOR, XOR, XNOR and buffer symbols</h4>
+          </div>
+          <div class="diagram-card__canvas" role="img" aria-label="Logic symbols for NAND, NOR, XOR, XNOR and buffer gates">
+            <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symbols for NAND, NOR, XOR, XNOR and buffer gates">
+  <defs>
+    <marker id="ar12" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+  <style>
+    .d-ink{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .d-thin{fill:none;stroke:var(--diagram-muted);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .d-accent{fill:none;stroke:var(--diagram-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .d-fill{fill:var(--diagram-fill);stroke:var(--diagram-ink);stroke-width:2}
+    .d-soft{fill:var(--diagram-paper);stroke:var(--diagram-muted);stroke-width:1.5}
+    .d-warmfill{fill:var(--diagram-warm);stroke:var(--diagram-accent);stroke-width:1.5}
+    .d-text{fill:var(--diagram-ink);font-family:var(--font-mono),monospace;font-size:14px;font-weight:500}
+    .d-small{fill:var(--diagram-muted);font-family:var(--font-sans),sans-serif;font-size:12px}
+    .d-title{fill:var(--diagram-ink);font-family:var(--font-serif),serif;font-size:17px;font-weight:700}
+    .d-wire{fill:none;stroke:var(--diagram-muted);stroke-width:2;stroke-linecap:round;marker-end:url(#ar12)}
+    .d-line{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round}
+    .d-dash{fill:none;stroke:var(--diagram-muted);stroke-width:1.4;stroke-dasharray:5 5}
+  </style>
+  
+  <text x="24" y="32" class="d-title" >NAND, NOR, XOR, XNOR and buffer</text>
+  <path d="M70 72 H97.72 A27 27 0 0 1 97.72 126 H70 Z" class="d-fill"/>
+  <text x="83.2" y="145" class="d-small" >NAND</text><circle cx="148" cy="99" r="5" class="d-fill"/><text x="82" y="160" class="d-small" >NAND</text>
+  <path d="M255 72 Q284.04 99 255 126 Q302.52 126 321 99 Q302.52 72 255 72 Z" class="d-fill"/>
+  <text x="270.18" y="145" class="d-small" >NOR</text><circle cx="327" cy="99" r="5" class="d-fill"/><text x="268" y="160" class="d-small" >NOR</text>
+  <path d="M440 72 Q469.04 99 440 126 Q487.52 126 506 99 Q487.52 72 440 72 Z" class="d-fill"/>
+  <path d="M432 72 Q461.04 99 432 126" class="d-ink"/>
+  <text x="455.18" y="145" class="d-small" >XOR</text><text x="452" y="160" class="d-small" >XOR</text>
+  <path d="M75 225 H125" class="d-line"/><path d="M75 225 Q130 252 75 279 Q145 279 188 252 Q145 225 75 225 Z" class="d-fill"/><path d="M67 225 Q122 252 67 279" class="d-ink"/><circle cx="194" cy="252" r="5" class="d-fill"/><text x="92" y="308" class="d-small" >XNOR</text>
+  <path d="M272 252 L313 225 L313 279 Z" class="d-fill"/><circle cx="319" cy="252" r="5" class="d-fill"/><text x="269" y="308" class="d-small" >BUFFER</text>
+  <rect x="400" y="188" width="200" height="118" rx="9" class="d-warmfill"/>
+  <text x="420" y="218" class="d-small" >NAND and NOR are universal.</text>
+  <text x="420" y="244" class="d-small" >XOR detects difference.</text>
+  <text x="420" y="270" class="d-small" >XNOR detects equality.</text>
+
+</svg>
+          </div>
+          <figcaption class="diagram-card__caption"><strong>Explanation:</strong> The small circle at an output indicates inversion. XOR and XNOR are marked by the curved input line.</figcaption>
+        </figure>
+      </section>
+      <section class="topic-section" id="truth-table">
+        <h2><span class="sec-num">07</span> Truth table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Truth table for NAND, NOR, XOR and XNOR</caption>
+            <thead><tr><th>A</th><th>B</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr></thead>
+            <tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="topic-section" id="solved-examples">
+        <h2><span class="sec-num">08</span> Step-by-step solved examples</h2>
+        
+        <div class="example-box">
+          <div class="example-box__head">Example 1</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Implement NOT using a two-input NAND gate.</p>
+            <ol class="example-steps"><li>Connect both inputs of the NAND gate to A.</li><li>Y = (A·A)′.</li><li>A·A = A, so Y = A′.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> A two-input NAND with both inputs tied to A behaves as an inverter.</div>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box__head">Example 2</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Use XOR gates to find the parity of 1011.</p>
+            <ol class="example-steps"><li>XOR the first two bits: 1 ⊕ 0 = 1.</li><li>XOR with the third bit: 1 ⊕ 1 = 0.</li><li>XOR with the fourth bit: 0 ⊕ 1 = 1.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> The XOR parity is 1, so 1011 has an odd number of ones.</div>
+          </div>
+        </div>
+      </section>
+      <section class="topic-section" id="applications">
+        <h2><span class="sec-num">09</span> Applications</h2>
+        <ul class="application-list"><li>Universal-gate circuit design</li><li>Parity generation and checking</li><li>Equality comparison</li><li>Signal buffering and fan-out</li></ul>
+      </section>
+      <section class="topic-section" id="advantages-limitations">
+        <h2><span class="sec-num">10</span> Advantages &amp; limitations</h2>
+        <div class="pros-cons">
+          <div class="pros"><h3>Advantages</h3><ul><li>NAND/NOR reduce the required gate types</li><li>XOR detects differences cheaply</li><li>XNOR gives a direct equality signal</li></ul></div>
+          <div class="cons"><h3>Limitations</h3><ul><li>NAND/NOR expressions can look less intuitive</li><li>XOR chains can increase delay</li><li>Buffer adds delay and power</li></ul></div>
+        </div>
+      </section>
+      <section class="topic-section" id="exam-points">
+        <h2><span class="sec-num">11</span> Important examination points</h2>
+        <div class="exam-points">
+          <ul><li>NAND and NOR are universal; AND and OR alone are not.</li><li>XOR = 1 for different inputs, XNOR = 1 for equal inputs.</li><li>Tie both NAND inputs together to make an inverter.</li><li>NAND and NOR are universal gates.</li><li>XOR detects inequality; XNOR equality.</li></ul>
+        </div>
+      </section>
+      <section class="topic-section" id="summary">
+        <h2><span class="sec-num">12</span> Short revision summary</h2>
+        <div class="revision-summary"><p>NAND and NOR are universal inverting gates. XOR detects inequality and is central to adders and parity; XNOR detects equality; a buffer restores or strengthens a signal.</p></div>
+      </section>
+      <section class="topic-section" id="practice">
+        <h2><span class="sec-num">13</span> Practice questions</h2>
+        <ol class="practice-list"><li>Show how a NAND gate can act as an inverter.</li><li>Write the XOR expression and its truth table.</li><li>Why are NAND and NOR called universal gates?</li><li>Implement AND using only NAND gates.</li></ol>
+      </section>
+      <section class="topic-section" id="mcqs">
+        <h2><span class="sec-num">14</span> MCQs with explanations</h2>
+        <div class="mcq-list">
+          <div class="mcq">
+              <p class="mcq__q">1. Which gate gives output 1 when inputs are different?</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>AND</span></div><div class="mcq__option"><span class="letter">B</span><span>OR</span></div><div class="mcq__option"><span class="letter">C</span><span>XOR</span></div><div class="mcq__option"><span class="letter">D</span><span>XNOR</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: C</strong> — XOR is the exclusive-OR operation and is true for unequal inputs.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">2. Which pair are universal gates?</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>AND, OR</span></div><div class="mcq__option"><span class="letter">B</span><span>NAND, NOR</span></div><div class="mcq__option"><span class="letter">C</span><span>XOR, XNOR</span></div><div class="mcq__option"><span class="letter">D</span><span>Buffer, NOT</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — Any Boolean function can be implemented using only NAND gates or only NOR gates.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">3. A universal gate is:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>AND</span></div><div class="mcq__option"><span class="letter">B</span><span>OR</span></div><div class="mcq__option"><span class="letter">C</span><span>NAND</span></div><div class="mcq__option"><span class="letter">D</span><span>XOR</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: C</strong> — NAND (and NOR) can implement any Boolean function.</div>
+              </details>
+            </div>
+        </div>
+      </section><nav class="topic-nav" aria-label="Topic navigation"><a href="../topics/canonical-and-standard-forms.html" rel="prev"><span>Previous</span>2.5 Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)</a><a href="../topics/digital-logic-gates.html" rel="next"><span>Next</span>2.7 Digital Logic Gates</a></nav><span class="page-number">Unit 2 · Topic 2.6 · Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)</span></article>
+    
+<aside class="topic-toc" aria-label="Table of contents">
+  <div class="toc-card">
+    <h2>On this page</h2>
+    <nav class="toc-links"><a href="#objectives">Learning objectives</a><a href="#definition">Definition</a><a href="#explanation">Detailed explanation</a><a href="#concepts">Important concepts</a><a href="#formulas">Formulas</a><a href="#diagram">Diagram</a><a href="#truth-table">Truth table</a><a href="#solved-examples">Solved examples</a><a href="#applications">Applications</a><a href="#advantages-limitations">Advantages &amp; limitations</a><a href="#exam-points">Exam points</a><a href="#summary">Revision summary</a><a href="#practice">Practice questions</a><a href="#mcqs">MCQs</a></nav>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+        <img class="logo-dark" src="../assets/logo/logo-dark.svg" alt="">
+        <p>A free, student-friendly Digital Electronics notebook for VBSPU BCA second-semester students. No login, no paywall, no ads — forever.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="../index.html">Home</a>
+        <a href="../pages/all-topics.html">All Topics</a>
+        <a href="../pages/important-questions.html">Important Questions</a>
+        <a href="../pages/mcq-practice.html">MCQ Practice</a>
+        <a href="../pages/quick-revision.html">Quick Revision</a>
+        <a href="../pages/bookmarks.html">Saved Topics</a>
+      </div>
+      <div class="footer-col">
+        <h2>Units</h2>
+        <a href="../pages/unit-1.html">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html">Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html">Unit 5 — Sequential Logic, Registers and Counters</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="../pages/about.html">About &amp; Disclaimer</a>
+        <a href="https://github.com/Rg100152/digital-electronics-notes" rel="noopener">GitHub Repository</a>
+        <a href="../pages/about.html#license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Independent student-created educational resource. Not officially affiliated with or endorsed by VBSPU. Content licensed CC BY-NC-SA 4.0; code MIT.</p>
+      <p>© 2026 VBSPU BCA Digital Electronics Notes — forever free.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="toc-fab" type="button" data-toc-open aria-label="Open table of contents">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  Contents
+</button>
+<dialog class="modal" id="toc-dialog" aria-label="Table of contents">
+  <div class="search-panel">
+    <div class="search-bar"><strong>On this page</strong><button class="search-close" type="button" data-toc-close>Close</button></div>
+    <div class="search-results"><nav class="toc-links" id="toc-dialog-links"></nav></div>
+  </div>
+</dialog>
+<div id="toast-region" class="visually-hidden" aria-live="polite"></div>
+<script>window.SITE_TOPICS = [{"slug":"introduction-to-digital-computers","id":"1.1","title":"Introduction to Digital Computers and Digital Systems","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-numbers","id":"1.2","title":"Binary Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"number-base-conversion","id":"1.3","title":"Number Base Conversion","unit":1,"unitTitle":"Binary Systems"},{"slug":"octal-and-hexadecimal-numbers","id":"1.4","title":"Octal and Hexadecimal Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"complements","id":"1.5","title":"Complements (1's, 2's, 9's and 10's)","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-codes","id":"1.6","title":"Binary Codes (BCD, Excess-3, Gray, ASCII)","unit":1,"unitTitle":"Binary Systems"},{"slug":"basic-definitions","id":"2.1","title":"Basic Definitions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"axiomatic-definition","id":"2.2","title":"Axiomatic Definition of Boolean Algebra","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"basic-theorems-and-properties","id":"2.3","title":"Basic Theorems and Properties","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"boolean-functions","id":"2.4","title":"Boolean Functions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"canonical-and-standard-forms","id":"2.5","title":"Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"other-logic-operations","id":"2.6","title":"Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"digital-logic-gates","id":"2.7","title":"Digital Logic Gates","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"map-method","id":"3.1","title":"Map Method (K-Map for 2 to 6 Variables)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"pos-and-sop-simplification","id":"3.2","title":"POS and SOP Simplification","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"nand-and-nor-implementation","id":"3.3","title":"NAND and NOR Implementation","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"other-two-level-implementations","id":"3.4","title":"Other Two-Level Implementations","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"dont-care-conditions","id":"3.5","title":"Don't-Care Conditions","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"tabulation-method","id":"3.6","title":"Tabulation Method (Quine-McCluskey)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"prime-implicants","id":"3.7","title":"Prime Implicants: Determination and Selection","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"design-procedure","id":"4.1","title":"Design Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"adders","id":"4.2","title":"Adders (Half Adder and Full Adder)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"subtractors","id":"4.3","title":"Subtractors (Half Subtractor and Full Subtractor)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"code-conversion","id":"4.4","title":"Code Conversion","unit":4,"unitTitle":"Combinational Logic"},{"slug":"analysis-procedure","id":"4.5","title":"Analysis Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multilevel-nand-nor","id":"4.6","title":"Multilevel NAND and NOR Circuits","unit":4,"unitTitle":"Combinational Logic"},{"slug":"xor-and-equivalence-functions","id":"4.7","title":"XOR and Equivalence Functions","unit":4,"unitTitle":"Combinational Logic"},{"slug":"binary-parallel-adder","id":"4.8","title":"Binary Parallel Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decimal-adder","id":"4.9","title":"Decimal Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"magnitude-comparator","id":"4.10","title":"Magnitude Comparator","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decoders","id":"4.11","title":"Decoders","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multiplexers","id":"4.12","title":"Multiplexers","unit":4,"unitTitle":"Combinational Logic"},{"slug":"flip-flops","id":"5.1","title":"Flip-Flops (SR, JK, D and T)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"triggering-of-flip-flops","id":"5.2","title":"Triggering of Flip-Flops","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"analysis-of-clocked-sequential-circuits","id":"5.3","title":"Analysis of Clocked Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"state-reduction-and-assignment","id":"5.4","title":"State Reduction and Assignment","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"flip-flop-excitation-tables","id":"5.5","title":"Flip-Flop Excitation Tables","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-procedure-sequential","id":"5.6","title":"Design Procedure for Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-of-counters","id":"5.7","title":"Design of Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-with-state-equations","id":"5.8","title":"Design with State Equations","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"registers","id":"5.9","title":"Registers","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"shift-registers","id":"5.10","title":"Shift Registers (SISO, SIPO, PISO, PIPO)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"ripple-counters","id":"5.11","title":"Ripple Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"synchronous-counters","id":"5.12","title":"Synchronous Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"timing-sequences","id":"5.13","title":"Timing Sequences and Timing Diagrams","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"}];</script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/quiz.js"></script>
+
+</body>
+</html>

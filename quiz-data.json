@@ -1,0 +1,2703 @@
+{
+  "generated": "2026-12-06",
+  "count": 135,
+  "units": [
+    {
+      "unit": 1,
+      "title": "Binary Systems",
+      "slug": "binary-systems",
+      "count": 18,
+      "topics": [
+        {
+          "id": "1.1",
+          "title": "Introduction to Digital Computers and Digital Systems",
+          "slug": "introduction-to-digital-computers"
+        },
+        {
+          "id": "1.2",
+          "title": "Binary Numbers",
+          "slug": "binary-numbers"
+        },
+        {
+          "id": "1.3",
+          "title": "Number Base Conversion",
+          "slug": "number-base-conversion"
+        },
+        {
+          "id": "1.4",
+          "title": "Octal and Hexadecimal Numbers",
+          "slug": "octal-and-hexadecimal-numbers"
+        },
+        {
+          "id": "1.5",
+          "title": "Complements (1's, 2's, 9's and 10's)",
+          "slug": "complements"
+        },
+        {
+          "id": "1.6",
+          "title": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+          "slug": "binary-codes"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Boolean Algebra and Logic Gates",
+      "slug": "boolean-algebra-and-logic-gates",
+      "count": 21,
+      "topics": [
+        {
+          "id": "2.1",
+          "title": "Basic Definitions",
+          "slug": "basic-definitions"
+        },
+        {
+          "id": "2.2",
+          "title": "Axiomatic Definition of Boolean Algebra",
+          "slug": "axiomatic-definition"
+        },
+        {
+          "id": "2.3",
+          "title": "Basic Theorems and Properties",
+          "slug": "basic-theorems-and-properties"
+        },
+        {
+          "id": "2.4",
+          "title": "Boolean Functions",
+          "slug": "boolean-functions"
+        },
+        {
+          "id": "2.5",
+          "title": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+          "slug": "canonical-and-standard-forms"
+        },
+        {
+          "id": "2.6",
+          "title": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+          "slug": "other-logic-operations"
+        },
+        {
+          "id": "2.7",
+          "title": "Digital Logic Gates",
+          "slug": "digital-logic-gates"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Simplification of Boolean Functions",
+      "slug": "simplification-of-boolean-functions",
+      "count": 21,
+      "topics": [
+        {
+          "id": "3.1",
+          "title": "Map Method (K-Map for 2 to 6 Variables)",
+          "slug": "map-method"
+        },
+        {
+          "id": "3.2",
+          "title": "POS and SOP Simplification",
+          "slug": "pos-and-sop-simplification"
+        },
+        {
+          "id": "3.3",
+          "title": "NAND and NOR Implementation",
+          "slug": "nand-and-nor-implementation"
+        },
+        {
+          "id": "3.4",
+          "title": "Other Two-Level Implementations",
+          "slug": "other-two-level-implementations"
+        },
+        {
+          "id": "3.5",
+          "title": "Don't-Care Conditions",
+          "slug": "dont-care-conditions"
+        },
+        {
+          "id": "3.6",
+          "title": "Tabulation Method (Quine-McCluskey)",
+          "slug": "tabulation-method"
+        },
+        {
+          "id": "3.7",
+          "title": "Prime Implicants: Determination and Selection",
+          "slug": "prime-implicants"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Combinational Logic",
+      "slug": "combinational-logic",
+      "count": 36,
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Design Procedure",
+          "slug": "design-procedure"
+        },
+        {
+          "id": "4.2",
+          "title": "Adders (Half Adder and Full Adder)",
+          "slug": "adders"
+        },
+        {
+          "id": "4.3",
+          "title": "Subtractors (Half Subtractor and Full Subtractor)",
+          "slug": "subtractors"
+        },
+        {
+          "id": "4.4",
+          "title": "Code Conversion",
+          "slug": "code-conversion"
+        },
+        {
+          "id": "4.5",
+          "title": "Analysis Procedure",
+          "slug": "analysis-procedure"
+        },
+        {
+          "id": "4.6",
+          "title": "Multilevel NAND and NOR Circuits",
+          "slug": "multilevel-nand-nor"
+        },
+        {
+          "id": "4.7",
+          "title": "XOR and Equivalence Functions",
+          "slug": "xor-and-equivalence-functions"
+        },
+        {
+          "id": "4.8",
+          "title": "Binary Parallel Adder",
+          "slug": "binary-parallel-adder"
+        },
+        {
+          "id": "4.9",
+          "title": "Decimal Adder",
+          "slug": "decimal-adder"
+        },
+        {
+          "id": "4.10",
+          "title": "Magnitude Comparator",
+          "slug": "magnitude-comparator"
+        },
+        {
+          "id": "4.11",
+          "title": "Decoders",
+          "slug": "decoders"
+        },
+        {
+          "id": "4.12",
+          "title": "Multiplexers",
+          "slug": "multiplexers"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Sequential Logic, Registers and Counters",
+      "slug": "sequential-logic-registers-and-counters",
+      "count": 39,
+      "topics": [
+        {
+          "id": "5.1",
+          "title": "Flip-Flops (SR, JK, D and T)",
+          "slug": "flip-flops"
+        },
+        {
+          "id": "5.2",
+          "title": "Triggering of Flip-Flops",
+          "slug": "triggering-of-flip-flops"
+        },
+        {
+          "id": "5.3",
+          "title": "Analysis of Clocked Sequential Circuits",
+          "slug": "analysis-of-clocked-sequential-circuits"
+        },
+        {
+          "id": "5.4",
+          "title": "State Reduction and Assignment",
+          "slug": "state-reduction-and-assignment"
+        },
+        {
+          "id": "5.5",
+          "title": "Flip-Flop Excitation Tables",
+          "slug": "flip-flop-excitation-tables"
+        },
+        {
+          "id": "5.6",
+          "title": "Design Procedure for Sequential Circuits",
+          "slug": "design-procedure-sequential"
+        },
+        {
+          "id": "5.7",
+          "title": "Design of Counters",
+          "slug": "design-of-counters"
+        },
+        {
+          "id": "5.8",
+          "title": "Design with State Equations",
+          "slug": "design-with-state-equations"
+        },
+        {
+          "id": "5.9",
+          "title": "Registers",
+          "slug": "registers"
+        },
+        {
+          "id": "5.10",
+          "title": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+          "slug": "shift-registers"
+        },
+        {
+          "id": "5.11",
+          "title": "Ripple Counters",
+          "slug": "ripple-counters"
+        },
+        {
+          "id": "5.12",
+          "title": "Synchronous Counters",
+          "slug": "synchronous-counters"
+        },
+        {
+          "id": "5.13",
+          "title": "Timing Sequences and Timing Diagrams",
+          "slug": "timing-sequences"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "1.1-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.1",
+      "topicTitle": "Introduction to Digital Computers and Digital Systems",
+      "topic": "Introduction to Digital Computers and Digital Systems",
+      "slug": "introduction-to-digital-computers",
+      "q": "Which unit carries out arithmetic and logic operations?",
+      "options": [
+        "Input unit",
+        "ALU",
+        "Output unit",
+        "Power supply"
+      ],
+      "answer": "B",
+      "explanation": "The Arithmetic Logic Unit inside the CPU performs arithmetic and logic operations."
+    },
+    {
+      "id": "1.1-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.1",
+      "topicTitle": "Introduction to Digital Computers and Digital Systems",
+      "topic": "Introduction to Digital Computers and Digital Systems",
+      "slug": "introduction-to-digital-computers",
+      "q": "A signal that changes continuously with time is called:",
+      "options": [
+        "Digital",
+        "Binary",
+        "Analog",
+        "Clocked"
+      ],
+      "answer": "C",
+      "explanation": "An analog signal has a continuous range of values instead of discrete levels."
+    },
+    {
+      "id": "1.1-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.1",
+      "topicTitle": "Introduction to Digital Computers and Digital Systems",
+      "topic": "Introduction to Digital Computers and Digital Systems",
+      "slug": "introduction-to-digital-computers",
+      "q": "Which bus carries the memory address?",
+      "options": [
+        "Data bus",
+        "Address bus",
+        "Control bus",
+        "Power bus"
+      ],
+      "answer": "B",
+      "explanation": "The address bus carries the location to be accessed in memory."
+    },
+    {
+      "id": "1.2-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.2",
+      "topicTitle": "Binary Numbers",
+      "topic": "Binary Numbers",
+      "slug": "binary-numbers",
+      "q": "The binary number 1101 is equal to decimal:",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "answer": "C",
+      "explanation": "1×8 + 1×4 + 0×2 + 1×1 = 13."
+    },
+    {
+      "id": "1.2-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.2",
+      "topicTitle": "Binary Numbers",
+      "topic": "Binary Numbers",
+      "slug": "binary-numbers",
+      "q": "The LSB of an 8-bit number has weight:",
+      "options": [
+        "2^7 = 128",
+        "2^1 = 2",
+        "2^0 = 1",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "The least significant bit is the rightmost bit and has positional weight 2^0 = 1."
+    },
+    {
+      "id": "1.2-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.2",
+      "topicTitle": "Binary Numbers",
+      "topic": "Binary Numbers",
+      "slug": "binary-numbers",
+      "q": "Overflow in unsigned 8-bit addition is indicated by:",
+      "options": [
+        "Carry into MSB",
+        "Carry out of MSB",
+        "Zero flag",
+        "Sign bit"
+      ],
+      "answer": "B",
+      "explanation": "A carry out of the most significant bit signals unsigned overflow."
+    },
+    {
+      "id": "1.3-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.3",
+      "topicTitle": "Number Base Conversion",
+      "topic": "Number Base Conversion",
+      "slug": "number-base-conversion",
+      "q": "(45)₁₀ in binary is:",
+      "options": [
+        "101101",
+        "110101",
+        "100101",
+        "111001"
+      ],
+      "answer": "A",
+      "explanation": "Repeated division by 2 gives remainders 1,0,1,1,0,1, which read upward as 101101."
+    },
+    {
+      "id": "1.3-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.3",
+      "topicTitle": "Number Base Conversion",
+      "topic": "Number Base Conversion",
+      "slug": "number-base-conversion",
+      "q": "How many binary bits make one hexadecimal digit?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "Because 16 = 2^4, exactly four binary bits represent one hexadecimal digit."
+    },
+    {
+      "id": "1.3-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.3",
+      "topicTitle": "Number Base Conversion",
+      "topic": "Number Base Conversion",
+      "slug": "number-base-conversion",
+      "q": "To convert decimal 0.625 to binary, repeatedly:",
+      "options": [
+        "Divide by 2",
+        "Multiply by 2",
+        "Divide by 8",
+        "Multiply by 8"
+      ],
+      "answer": "B",
+      "explanation": "Fractional parts are converted by repeated multiplication by the base."
+    },
+    {
+      "id": "1.4-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.4",
+      "topicTitle": "Octal and Hexadecimal Numbers",
+      "topic": "Octal and Hexadecimal Numbers",
+      "slug": "octal-and-hexadecimal-numbers",
+      "q": "The hexadecimal digit F represents decimal:",
+      "options": [
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "answer": "B",
+      "explanation": "Hex digits are 0–9 then A=10, B=11, C=12, D=13, E=14, F=15."
+    },
+    {
+      "id": "1.4-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.4",
+      "topicTitle": "Octal and Hexadecimal Numbers",
+      "topic": "Octal and Hexadecimal Numbers",
+      "slug": "octal-and-hexadecimal-numbers",
+      "q": "The octal number (17)₈ equals:",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": "A",
+      "explanation": "1×8 + 7×1 = 15."
+    },
+    {
+      "id": "1.4-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.4",
+      "topicTitle": "Octal and Hexadecimal Numbers",
+      "topic": "Octal and Hexadecimal Numbers",
+      "slug": "octal-and-hexadecimal-numbers",
+      "q": "A byte is represented by how many hex digits?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "One byte = 8 bits = 2 hex digits."
+    },
+    {
+      "id": "1.5-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.5",
+      "topicTitle": "Complements (1's, 2's, 9's and 10's)",
+      "topic": "Complements (1's, 2's, 9's and 10's)",
+      "slug": "complements",
+      "q": "The 2's complement of 1010 is:",
+      "options": [
+        "0101",
+        "0110",
+        "1010",
+        "1101"
+      ],
+      "answer": "B",
+      "explanation": "1's complement is 0101; adding 1 gives 0110."
+    },
+    {
+      "id": "1.5-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.5",
+      "topicTitle": "Complements (1's, 2's, 9's and 10's)",
+      "topic": "Complements (1's, 2's, 9's and 10's)",
+      "slug": "complements",
+      "q": "The 1's complement of a binary number is obtained by:",
+      "options": [
+        "Adding 1",
+        "Inverting every bit",
+        "Shifting left",
+        "Adding 2"
+      ],
+      "answer": "B",
+      "explanation": "1's complement changes each 0 to 1 and each 1 to 0."
+    },
+    {
+      "id": "1.5-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.5",
+      "topicTitle": "Complements (1's, 2's, 9's and 10's)",
+      "topic": "Complements (1's, 2's, 9's and 10's)",
+      "slug": "complements",
+      "q": "2's complement has how many representations of zero?",
+      "options": [
+        "Two",
+        "One",
+        "None",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Unlike 1's complement, 2's complement has a single zero."
+    },
+    {
+      "id": "1.6-1",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.6",
+      "topicTitle": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "topic": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "slug": "binary-codes",
+      "q": "The BCD representation of decimal 9 is:",
+      "options": [
+        "1001",
+        "1010",
+        "1100",
+        "1111"
+      ],
+      "answer": "A",
+      "explanation": "In 8421 BCD, decimal 9 is represented directly as 1001."
+    },
+    {
+      "id": "1.6-2",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.6",
+      "topicTitle": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "topic": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "slug": "binary-codes",
+      "q": "Which code changes only one bit between consecutive values?",
+      "options": [
+        "BCD",
+        "Excess-3",
+        "ASCII",
+        "Gray"
+      ],
+      "answer": "D",
+      "explanation": "Gray code is a unit-distance code, so adjacent code words differ in exactly one bit."
+    },
+    {
+      "id": "1.6-3",
+      "unit": 1,
+      "unitTitle": "Binary Systems",
+      "topicId": "1.6",
+      "topicTitle": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "topic": "Binary Codes (BCD, Excess-3, Gray, ASCII)",
+      "slug": "binary-codes",
+      "q": "Excess-3 code is:",
+      "options": [
+        "Weighted",
+        "Self-complementing",
+        "Unit-distance",
+        "Alphanumeric"
+      ],
+      "answer": "B",
+      "explanation": "Excess-3 is a self-complementing code."
+    },
+    {
+      "id": "2.1-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.1",
+      "topicTitle": "Basic Definitions",
+      "topic": "Basic Definitions",
+      "slug": "basic-definitions",
+      "q": "A literal is:",
+      "options": [
+        "A variable or its complement",
+        "Only a constant",
+        "A logic gate",
+        "A truth table row"
+      ],
+      "answer": "A",
+      "explanation": "A literal is either a variable or its complemented form."
+    },
+    {
+      "id": "2.1-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.1",
+      "topicTitle": "Basic Definitions",
+      "topic": "Basic Definitions",
+      "slug": "basic-definitions",
+      "q": "A·A′ is always:",
+      "options": [
+        "0",
+        "1",
+        "A",
+        "A′"
+      ],
+      "answer": "A",
+      "explanation": "A variable and its complement can never both be 1, so their AND is 0."
+    },
+    {
+      "id": "2.1-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.1",
+      "topicTitle": "Basic Definitions",
+      "topic": "Basic Definitions",
+      "slug": "basic-definitions",
+      "q": "A literal is:",
+      "options": [
+        "A variable only",
+        "A variable or its complement",
+        "A minterm",
+        "A maxterm"
+      ],
+      "answer": "B",
+      "explanation": "A literal is a variable in either true or complemented form."
+    },
+    {
+      "id": "2.2-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.2",
+      "topicTitle": "Axiomatic Definition of Boolean Algebra",
+      "topic": "Axiomatic Definition of Boolean Algebra",
+      "slug": "axiomatic-definition",
+      "q": "The identity element for the AND operation is:",
+      "options": [
+        "0",
+        "1",
+        "A",
+        "A′"
+      ],
+      "answer": "B",
+      "explanation": "A·1 = A, so 1 is the identity element for AND."
+    },
+    {
+      "id": "2.2-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.2",
+      "topicTitle": "Axiomatic Definition of Boolean Algebra",
+      "topic": "Axiomatic Definition of Boolean Algebra",
+      "slug": "axiomatic-definition",
+      "q": "The dual of A+0 = A is:",
+      "options": [
+        "A·1 = A",
+        "A+1 = 1",
+        "A·0 = 0",
+        "A+A′ = 1"
+      ],
+      "answer": "A",
+      "explanation": "Swap OR with AND and 0 with 1 to get A·1 = A."
+    },
+    {
+      "id": "2.2-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.2",
+      "topicTitle": "Axiomatic Definition of Boolean Algebra",
+      "topic": "Axiomatic Definition of Boolean Algebra",
+      "slug": "axiomatic-definition",
+      "q": "The complement of A is:",
+      "options": [
+        "A",
+        "A+1",
+        "A'",
+        "0"
+      ],
+      "answer": "C",
+      "explanation": "Complement of A is A' (NOT A)."
+    },
+    {
+      "id": "2.3-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.3",
+      "topicTitle": "Basic Theorems and Properties",
+      "topic": "Basic Theorems and Properties",
+      "slug": "basic-theorems-and-properties",
+      "q": "(A+B)′ is equal to:",
+      "options": [
+        "A′+B′",
+        "A′B′",
+        "AB",
+        "A+B"
+      ],
+      "answer": "B",
+      "explanation": "By De Morgan's theorem, the complement of an OR is the AND of the complements."
+    },
+    {
+      "id": "2.3-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.3",
+      "topicTitle": "Basic Theorems and Properties",
+      "topic": "Basic Theorems and Properties",
+      "slug": "basic-theorems-and-properties",
+      "q": "A + AB simplifies to:",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "A+B"
+      ],
+      "answer": "A",
+      "explanation": "Absorption law: A(1+B) = A because 1+B = 1."
+    },
+    {
+      "id": "2.3-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.3",
+      "topicTitle": "Basic Theorems and Properties",
+      "topic": "Basic Theorems and Properties",
+      "slug": "basic-theorems-and-properties",
+      "q": "De Morgan: (A+B)' equals:",
+      "options": [
+        "A'B'",
+        "A'+B'",
+        "AB",
+        "A+B"
+      ],
+      "answer": "A",
+      "explanation": "(A+B)' = A'B'."
+    },
+    {
+      "id": "2.4-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.4",
+      "topicTitle": "Boolean Functions",
+      "topic": "Boolean Functions",
+      "slug": "boolean-functions",
+      "q": "A Boolean function of four variables has how many truth-table rows?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": "C",
+      "explanation": "The number of input combinations is 2^4 = 16."
+    },
+    {
+      "id": "2.4-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.4",
+      "topicTitle": "Boolean Functions",
+      "topic": "Boolean Functions",
+      "slug": "boolean-functions",
+      "q": "The complement of A′B is:",
+      "options": [
+        "A+B′",
+        "A′+B",
+        "AB",
+        "A′B′"
+      ],
+      "answer": "A",
+      "explanation": "De Morgan gives (A′B)′ = (A′)′ + B′ = A + B′."
+    },
+    {
+      "id": "2.4-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.4",
+      "topicTitle": "Boolean Functions",
+      "topic": "Boolean Functions",
+      "slug": "boolean-functions",
+      "q": "XOR function equals:",
+      "options": [
+        "A'B' + AB",
+        "A'B + AB'",
+        "A+B",
+        "AB"
+      ],
+      "answer": "B",
+      "explanation": "XOR = A'B + AB'."
+    },
+    {
+      "id": "2.5-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.5",
+      "topicTitle": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "topic": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "slug": "canonical-and-standard-forms",
+      "q": "For two variables, the minterm m2 is:",
+      "options": [
+        "A′B′",
+        "A′B",
+        "AB′",
+        "AB"
+      ],
+      "answer": "C",
+      "explanation": "Binary index 2 is 10, so m2 = AB′."
+    },
+    {
+      "id": "2.5-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.5",
+      "topicTitle": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "topic": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "slug": "canonical-and-standard-forms",
+      "q": "Canonical POS uses maxterms for which output is:",
+      "options": [
+        "1",
+        "0",
+        "Don't care",
+        "Always high"
+      ],
+      "answer": "B",
+      "explanation": "Maxterms are selected for the 0 entries of the function."
+    },
+    {
+      "id": "2.5-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.5",
+      "topicTitle": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "topic": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "slug": "canonical-and-standard-forms",
+      "q": "Minterm contains:",
+      "options": [
+        "Sum of variables",
+        "Product of all variables",
+        "Only 1s",
+        "Only 0s"
+      ],
+      "answer": "B",
+      "explanation": "A minterm is a product (AND) of all variables in true or complemented form."
+    },
+    {
+      "id": "2.6-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.6",
+      "topicTitle": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "topic": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "slug": "other-logic-operations",
+      "q": "Which gate gives output 1 when inputs are different?",
+      "options": [
+        "AND",
+        "OR",
+        "XOR",
+        "XNOR"
+      ],
+      "answer": "C",
+      "explanation": "XOR is the exclusive-OR operation and is true for unequal inputs."
+    },
+    {
+      "id": "2.6-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.6",
+      "topicTitle": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "topic": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "slug": "other-logic-operations",
+      "q": "Which pair are universal gates?",
+      "options": [
+        "AND, OR",
+        "NAND, NOR",
+        "XOR, XNOR",
+        "Buffer, NOT"
+      ],
+      "answer": "B",
+      "explanation": "Any Boolean function can be implemented using only NAND gates or only NOR gates."
+    },
+    {
+      "id": "2.6-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.6",
+      "topicTitle": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "topic": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "slug": "other-logic-operations",
+      "q": "A universal gate is:",
+      "options": [
+        "AND",
+        "OR",
+        "NAND",
+        "XOR"
+      ],
+      "answer": "C",
+      "explanation": "NAND (and NOR) can implement any Boolean function."
+    },
+    {
+      "id": "2.7-1",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.7",
+      "topicTitle": "Digital Logic Gates",
+      "topic": "Digital Logic Gates",
+      "slug": "digital-logic-gates",
+      "q": "Which gate outputs 1 only when both inputs are 1?",
+      "options": [
+        "OR",
+        "AND",
+        "XOR",
+        "NOR"
+      ],
+      "answer": "B",
+      "explanation": "AND is logical multiplication and is 1 only for the 1,1 input combination."
+    },
+    {
+      "id": "2.7-2",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.7",
+      "topicTitle": "Digital Logic Gates",
+      "topic": "Digital Logic Gates",
+      "slug": "digital-logic-gates",
+      "q": "The bubble at the output of a NAND symbol represents:",
+      "options": [
+        "A buffer",
+        "Inversion",
+        "A clock input",
+        "Fan-out"
+      ],
+      "answer": "B",
+      "explanation": "The small circle denotes inversion, making NAND the complement of AND."
+    },
+    {
+      "id": "2.7-3",
+      "unit": 2,
+      "unitTitle": "Boolean Algebra and Logic Gates",
+      "topicId": "2.7",
+      "topicTitle": "Digital Logic Gates",
+      "topic": "Digital Logic Gates",
+      "slug": "digital-logic-gates",
+      "q": "NOT gate has how many inputs?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "B",
+      "explanation": "NOT is a single-input gate."
+    },
+    {
+      "id": "3.1-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.1",
+      "topicTitle": "Map Method (K-Map for 2 to 6 Variables)",
+      "topic": "Map Method (K-Map for 2 to 6 Variables)",
+      "slug": "map-method",
+      "q": "A K-map group of four cells eliminates how many variables?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "A group of 2^k cells removes k variables; 4 = 2^2 removes two."
+    },
+    {
+      "id": "3.1-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.1",
+      "topicTitle": "Map Method (K-Map for 2 to 6 Variables)",
+      "topic": "Map Method (K-Map for 2 to 6 Variables)",
+      "slug": "map-method",
+      "q": "K-map columns are arranged in which code order?",
+      "options": [
+        "Binary",
+        "BCD",
+        "Gray",
+        "Excess-3"
+      ],
+      "answer": "C",
+      "explanation": "Gray-code ordering ensures adjacent cells differ in only one variable."
+    },
+    {
+      "id": "3.1-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.1",
+      "topicTitle": "Map Method (K-Map for 2 to 6 Variables)",
+      "topic": "Map Method (K-Map for 2 to 6 Variables)",
+      "slug": "map-method",
+      "q": "In a 4-variable K-map, max group size is:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "D",
+      "explanation": "All 16 cells can be grouped if all are 1."
+    },
+    {
+      "id": "3.2-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.2",
+      "topicTitle": "POS and SOP Simplification",
+      "topic": "POS and SOP Simplification",
+      "slug": "pos-and-sop-simplification",
+      "q": "POS simplification groups which K-map cells?",
+      "options": [
+        "1s",
+        "0s",
+        "Don't cares only",
+        "All cells"
+      ],
+      "answer": "B",
+      "explanation": "Product-of-sums is obtained by grouping the 0-cells."
+    },
+    {
+      "id": "3.2-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.2",
+      "topicTitle": "POS and SOP Simplification",
+      "topic": "POS and SOP Simplification",
+      "slug": "pos-and-sop-simplification",
+      "q": "A variable that remains 1 throughout a POS group is written:",
+      "options": [
+        "Uncomplemented",
+        "Complemented",
+        "Omitted",
+        "As 1"
+      ],
+      "answer": "B",
+      "explanation": "In POS, a constant 1 becomes a complemented literal within the sum term."
+    },
+    {
+      "id": "3.2-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.2",
+      "topicTitle": "POS and SOP Simplification",
+      "topic": "POS and SOP Simplification",
+      "slug": "pos-and-sop-simplification",
+      "q": "POS is a product of:",
+      "options": [
+        "Minterms",
+        "Maxterms",
+        "Literals",
+        "Implicants"
+      ],
+      "answer": "B",
+      "explanation": "POS = product of maxterms (sum terms)."
+    },
+    {
+      "id": "3.3-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.3",
+      "topicTitle": "NAND and NOR Implementation",
+      "topic": "NAND and NOR Implementation",
+      "slug": "nand-and-nor-implementation",
+      "q": "A two-level NAND-NAND circuit implements which form?",
+      "options": [
+        "POS",
+        "SOP",
+        "Only XOR",
+        "Only XNOR"
+      ],
+      "answer": "B",
+      "explanation": "NAND-NAND is equivalent to AND-OR, which implements sum-of-products."
+    },
+    {
+      "id": "3.3-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.3",
+      "topicTitle": "NAND and NOR Implementation",
+      "topic": "NAND and NOR Implementation",
+      "slug": "nand-and-nor-implementation",
+      "q": "A NOR-NOR circuit is the universal-gate form of:",
+      "options": [
+        "SOP",
+        "POS",
+        "Gray code",
+        "Binary addition"
+      ],
+      "answer": "B",
+      "explanation": "NOR-NOR corresponds to OR-AND, the product-of-sums form."
+    },
+    {
+      "id": "3.3-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.3",
+      "topicTitle": "NAND and NOR Implementation",
+      "topic": "NAND and NOR Implementation",
+      "slug": "nand-and-nor-implementation",
+      "q": "Universal gate pair for SOP is:",
+      "options": [
+        "NOR-NOR",
+        "NAND-NAND",
+        "AND-OR",
+        "OR-AND"
+      ],
+      "answer": "B",
+      "explanation": "NAND-NAND implements SOP."
+    },
+    {
+      "id": "3.4-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.4",
+      "topicTitle": "Other Two-Level Implementations",
+      "topic": "Other Two-Level Implementations",
+      "slug": "other-two-level-implementations",
+      "q": "An AND-OR-INVERT gate implements:",
+      "options": [
+        "AB + CD",
+        "(AB + CD)′",
+        "(A+B)(C+D)",
+        "A⊕B"
+      ],
+      "answer": "B",
+      "explanation": "AOI stands for AND-OR-INVERT, so it complements the sum-of-products."
+    },
+    {
+      "id": "3.4-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.4",
+      "topicTitle": "Other Two-Level Implementations",
+      "topic": "Other Two-Level Implementations",
+      "slug": "other-two-level-implementations",
+      "q": "Which form directly implements POS?",
+      "options": [
+        "AND-OR",
+        "OR-AND",
+        "NAND-NAND",
+        "Buffer chain"
+      ],
+      "answer": "B",
+      "explanation": "OR-AND is the direct two-level form of product-of-sums."
+    },
+    {
+      "id": "3.4-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.4",
+      "topicTitle": "Other Two-Level Implementations",
+      "topic": "Other Two-Level Implementations",
+      "slug": "other-two-level-implementations",
+      "q": "AOI stands for:",
+      "options": [
+        "AND-OR-Invert",
+        "OR-AND-Invert",
+        "AND-OR-Implement",
+        "None"
+      ],
+      "answer": "A",
+      "explanation": "AOI = AND-OR-Invert."
+    },
+    {
+      "id": "3.5-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.5",
+      "topicTitle": "Don't-Care Conditions",
+      "topic": "Don't-Care Conditions",
+      "slug": "dont-care-conditions",
+      "q": "In a K-map, a don't-care cell is written as:",
+      "options": [
+        "0",
+        "1",
+        "X",
+        "Z"
+      ],
+      "answer": "C",
+      "explanation": "X marks an input combination whose output is not specified."
+    },
+    {
+      "id": "3.5-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.5",
+      "topicTitle": "Don't-Care Conditions",
+      "topic": "Don't-Care Conditions",
+      "slug": "dont-care-conditions",
+      "q": "A don't-care term may be used in a group:",
+      "options": [
+        "Only if it increases group size",
+        "Only if output is 0",
+        "Always",
+        "Never"
+      ],
+      "answer": "A",
+      "explanation": "Don't cares are optional and are used when they help create a larger group."
+    },
+    {
+      "id": "3.5-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.5",
+      "topicTitle": "Don't-Care Conditions",
+      "topic": "Don't-Care Conditions",
+      "slug": "dont-care-conditions",
+      "q": "A don't-care is denoted by:",
+      "options": [
+        "0",
+        "1",
+        "X",
+        "Z"
+      ],
+      "answer": "C",
+      "explanation": "Don't-care is written as X."
+    },
+    {
+      "id": "3.6-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.6",
+      "topicTitle": "Tabulation Method (Quine-McCluskey)",
+      "topic": "Tabulation Method (Quine-McCluskey)",
+      "slug": "tabulation-method",
+      "q": "Two binary terms can be combined if they differ in:",
+      "options": [
+        "All bits",
+        "Exactly one bit",
+        "Exactly two bits",
+        "No bits"
+      ],
+      "answer": "B",
+      "explanation": "The combining theorem removes the single variable that changes."
+    },
+    {
+      "id": "3.6-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.6",
+      "topicTitle": "Tabulation Method (Quine-McCluskey)",
+      "topic": "Tabulation Method (Quine-McCluskey)",
+      "slug": "tabulation-method",
+      "q": "A term that cannot be combined further is called a:",
+      "options": [
+        "Minterm",
+        "Maxterm",
+        "Prime implicant",
+        "Don't care"
+      ],
+      "answer": "C",
+      "explanation": "Prime implicants are the largest possible groups that cannot be combined further."
+    },
+    {
+      "id": "3.6-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.6",
+      "topicTitle": "Tabulation Method (Quine-McCluskey)",
+      "topic": "Tabulation Method (Quine-McCluskey)",
+      "slug": "tabulation-method",
+      "q": "Quine-McCluskey produces:",
+      "options": [
+        "Truth table",
+        "Prime implicants",
+        "K-map",
+        "Logic diagram"
+      ],
+      "answer": "B",
+      "explanation": "It yields prime implicants systematically."
+    },
+    {
+      "id": "3.7-1",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.7",
+      "topicTitle": "Prime Implicants: Determination and Selection",
+      "topic": "Prime Implicants: Determination and Selection",
+      "slug": "prime-implicants",
+      "q": "An essential prime implicant is one that:",
+      "options": [
+        "Covers no minterms",
+        "Is the only cover for at least one minterm",
+        "Has the most literals",
+        "Contains a don't care only"
+      ],
+      "answer": "B",
+      "explanation": "If a minterm is covered by only one prime implicant, that implicant is essential."
+    },
+    {
+      "id": "3.7-2",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.7",
+      "topicTitle": "Prime Implicants: Determination and Selection",
+      "topic": "Prime Implicants: Determination and Selection",
+      "slug": "prime-implicants",
+      "q": "The main goal of prime implicant selection is to:",
+      "options": [
+        "Maximise gate count",
+        "Cover all 1s at minimum cost",
+        "Delete all 0s",
+        "Avoid don't cares"
+      ],
+      "answer": "B",
+      "explanation": "A valid minimal cover includes every 1-minterm with the lowest practical number of terms and literals."
+    },
+    {
+      "id": "3.7-3",
+      "unit": 3,
+      "unitTitle": "Simplification of Boolean Functions",
+      "topicId": "3.7",
+      "topicTitle": "Prime Implicants: Determination and Selection",
+      "topic": "Prime Implicants: Determination and Selection",
+      "slug": "prime-implicants",
+      "q": "An essential prime implicant is:",
+      "options": [
+        "Covers all minterms",
+        "Covers a minterm no other PI covers",
+        "Largest group",
+        "Smallest group"
+      ],
+      "answer": "B",
+      "explanation": "Essential PI covers at least one minterm uniquely."
+    },
+    {
+      "id": "4.1-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.1",
+      "topicTitle": "Design Procedure",
+      "topic": "Design Procedure",
+      "slug": "design-procedure",
+      "q": "A combinational circuit output depends on:",
+      "options": [
+        "Past outputs only",
+        "Present inputs only",
+        "Clock only",
+        "Memory only"
+      ],
+      "answer": "B",
+      "explanation": "Combinational logic has no memory; its output is a function of the present inputs."
+    },
+    {
+      "id": "4.1-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.1",
+      "topicTitle": "Design Procedure",
+      "topic": "Design Procedure",
+      "slug": "design-procedure",
+      "q": "How many rows are needed for a four-input truth table?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": "C",
+      "explanation": "There are 2^4 = 16 possible input combinations."
+    },
+    {
+      "id": "4.1-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.1",
+      "topicTitle": "Design Procedure",
+      "topic": "Design Procedure",
+      "slug": "design-procedure",
+      "q": "First step in combinational design is:",
+      "options": [
+        "Truth table",
+        "Specification",
+        "Logic diagram",
+        "Verification"
+      ],
+      "answer": "B",
+      "explanation": "Start with specification of inputs/outputs."
+    },
+    {
+      "id": "4.2-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.2",
+      "topicTitle": "Adders (Half Adder and Full Adder)",
+      "topic": "Adders (Half Adder and Full Adder)",
+      "slug": "adders",
+      "q": "The sum output of a half adder is:",
+      "options": [
+        "AB",
+        "A+B",
+        "A⊕B",
+        "(AB)′"
+      ],
+      "answer": "C",
+      "explanation": "The half-adder sum is 1 when exactly one input is 1, which is XOR."
+    },
+    {
+      "id": "4.2-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.2",
+      "topicTitle": "Adders (Half Adder and Full Adder)",
+      "topic": "Adders (Half Adder and Full Adder)",
+      "slug": "adders",
+      "q": "A full adder has how many inputs?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "C",
+      "explanation": "A full adder takes A, B and carry-in, for a total of three inputs."
+    },
+    {
+      "id": "4.2-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.2",
+      "topicTitle": "Adders (Half Adder and Full Adder)",
+      "topic": "Adders (Half Adder and Full Adder)",
+      "slug": "adders",
+      "q": "Full adder has how many inputs?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B",
+      "explanation": "Full adder has A, B and Cin."
+    },
+    {
+      "id": "4.3-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.3",
+      "topicTitle": "Subtractors (Half Subtractor and Full Subtractor)",
+      "topic": "Subtractors (Half Subtractor and Full Subtractor)",
+      "slug": "subtractors",
+      "q": "The borrow output of a half subtractor is:",
+      "options": [
+        "AB",
+        "A′B",
+        "A+B",
+        "A⊕B"
+      ],
+      "answer": "B",
+      "explanation": "Borrow is needed only when A=0 and B=1, giving A′B."
+    },
+    {
+      "id": "4.3-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.3",
+      "topicTitle": "Subtractors (Half Subtractor and Full Subtractor)",
+      "topic": "Subtractors (Half Subtractor and Full Subtractor)",
+      "slug": "subtractors",
+      "q": "In 2's complement subtraction, the final carry is:",
+      "options": [
+        "Added again",
+        "Discarded",
+        "Stored as overflow",
+        "Inverted"
+      ],
+      "answer": "B",
+      "explanation": "For unsigned 2's complement subtraction, the carry out beyond the word length is discarded."
+    },
+    {
+      "id": "4.3-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.3",
+      "topicTitle": "Subtractors (Half Subtractor and Full Subtractor)",
+      "topic": "Subtractors (Half Subtractor and Full Subtractor)",
+      "slug": "subtractors",
+      "q": "Half subtractor difference is:",
+      "options": [
+        "A⊕B",
+        "A+B",
+        "AB",
+        "A'B'"
+      ],
+      "answer": "A",
+      "explanation": "Difference = A XOR B."
+    },
+    {
+      "id": "4.4-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.4",
+      "topicTitle": "Code Conversion",
+      "topic": "Code Conversion",
+      "slug": "code-conversion",
+      "q": "BCD 0101 converted to Excess-3 is:",
+      "options": [
+        "0101",
+        "0111",
+        "1000",
+        "1011"
+      ],
+      "answer": "C",
+      "explanation": "5 + 3 = 8, and 8 in binary is 1000."
+    },
+    {
+      "id": "4.4-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.4",
+      "topicTitle": "Code Conversion",
+      "topic": "Code Conversion",
+      "slug": "code-conversion",
+      "q": "Binary-to-Gray conversion uses which operation?",
+      "options": [
+        "AND",
+        "OR",
+        "XOR",
+        "NOT only"
+      ],
+      "answer": "C",
+      "explanation": "Each Gray bit is the XOR of adjacent binary bits."
+    },
+    {
+      "id": "4.4-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.4",
+      "topicTitle": "Code Conversion",
+      "topic": "Code Conversion",
+      "slug": "code-conversion",
+      "q": "BCD to Excess-3 conversion:",
+      "options": [
+        "Subtract 3",
+        "Add 3",
+        "Multiply by 2",
+        "Complement"
+      ],
+      "answer": "B",
+      "explanation": "Add 3 to each BCD digit."
+    },
+    {
+      "id": "4.5-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.5",
+      "topicTitle": "Analysis Procedure",
+      "topic": "Analysis Procedure",
+      "slug": "analysis-procedure",
+      "q": "Analysis of a combinational circuit begins with:",
+      "options": [
+        "A truth table",
+        "The logic diagram",
+        "A K-map",
+        "A state diagram"
+      ],
+      "answer": "B",
+      "explanation": "Combinational analysis starts from the given circuit and derives its function."
+    },
+    {
+      "id": "4.5-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.5",
+      "topicTitle": "Analysis Procedure",
+      "topic": "Analysis Procedure",
+      "slug": "analysis-procedure",
+      "q": "The result of combinational analysis is usually:",
+      "options": [
+        "A clock waveform",
+        "A Boolean expression/truth table",
+        "A state assignment",
+        "A memory map"
+      ],
+      "answer": "B",
+      "explanation": "Analysis determines the Boolean function and its truth table."
+    },
+    {
+      "id": "4.5-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.5",
+      "topicTitle": "Analysis Procedure",
+      "topic": "Analysis Procedure",
+      "slug": "analysis-procedure",
+      "q": "Analysis procedure starts with:",
+      "options": [
+        "Truth table",
+        "Circuit diagram",
+        "K-map",
+        "Verification"
+      ],
+      "answer": "B",
+      "explanation": "Begin from the circuit diagram."
+    },
+    {
+      "id": "4.6-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.6",
+      "topicTitle": "Multilevel NAND and NOR Circuits",
+      "topic": "Multilevel NAND and NOR Circuits",
+      "slug": "multilevel-nand-nor",
+      "q": "Multilevel logic is often used to reduce:",
+      "options": [
+        "Clock frequency",
+        "Fan-in requirements",
+        "Supply voltage",
+        "Memory size"
+      ],
+      "answer": "B",
+      "explanation": "Factoring allows smaller gates at the cost of additional levels."
+    },
+    {
+      "id": "4.6-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.6",
+      "topicTitle": "Multilevel NAND and NOR Circuits",
+      "topic": "Multilevel NAND and NOR Circuits",
+      "slug": "multilevel-nand-nor",
+      "q": "Bubble pushing is based on:",
+      "options": [
+        "De Morgan's laws",
+        "K-map grouping",
+        "Binary addition",
+        "State reduction"
+      ],
+      "answer": "A",
+      "explanation": "Moving inversion bubbles is justified by De Morgan's laws."
+    },
+    {
+      "id": "4.6-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.6",
+      "topicTitle": "Multilevel NAND and NOR Circuits",
+      "topic": "Multilevel NAND and NOR Circuits",
+      "slug": "multilevel-nand-nor",
+      "q": "Multilevel circuits reduce:",
+      "options": [
+        "Speed",
+        "Gate count",
+        "Power only",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "Multilevel reduces number of gates."
+    },
+    {
+      "id": "4.7-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.7",
+      "topicTitle": "XOR and Equivalence Functions",
+      "topic": "XOR and Equivalence Functions",
+      "slug": "xor-and-equivalence-functions",
+      "q": "A 4-bit word has XOR parity 0. This means it contains:",
+      "options": [
+        "An even number of 1s",
+        "An odd number of 1s",
+        "Only zeros",
+        "Only ones"
+      ],
+      "answer": "A",
+      "explanation": "XOR parity is 0 when the total number of 1 bits is even."
+    },
+    {
+      "id": "4.7-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.7",
+      "topicTitle": "XOR and Equivalence Functions",
+      "topic": "XOR and Equivalence Functions",
+      "slug": "xor-and-equivalence-functions",
+      "q": "XNOR output is 1 when:",
+      "options": [
+        "Inputs differ",
+        "Inputs are equal",
+        "Both are 0 only",
+        "Both are 1 only"
+      ],
+      "answer": "B",
+      "explanation": "Equivalence (XNOR) is true when the two inputs have the same value."
+    },
+    {
+      "id": "4.7-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.7",
+      "topicTitle": "XOR and Equivalence Functions",
+      "topic": "XOR and Equivalence Functions",
+      "slug": "xor-and-equivalence-functions",
+      "q": "A⊕A equals:",
+      "options": [
+        "1",
+        "A",
+        "0",
+        "A'"
+      ],
+      "answer": "C",
+      "explanation": "A XOR A = 0."
+    },
+    {
+      "id": "4.8-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.8",
+      "topicTitle": "Binary Parallel Adder",
+      "topic": "Binary Parallel Adder",
+      "slug": "binary-parallel-adder",
+      "q": "A 4-bit parallel adder contains how many full adders?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "One full adder is needed for each bit position."
+    },
+    {
+      "id": "4.8-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.8",
+      "topicTitle": "Binary Parallel Adder",
+      "topic": "Binary Parallel Adder",
+      "slug": "binary-parallel-adder",
+      "q": "The main speed limitation of a ripple-carry adder is:",
+      "options": [
+        "Fan-out",
+        "Carry propagation",
+        "Clock skew",
+        "Memory access"
+      ],
+      "answer": "B",
+      "explanation": "The carry must propagate through every stage before the final sum is valid."
+    },
+    {
+      "id": "4.8-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.8",
+      "topicTitle": "Binary Parallel Adder",
+      "topic": "Binary Parallel Adder",
+      "slug": "binary-parallel-adder",
+      "q": "In a ripple adder, carry ripples from:",
+      "options": [
+        "MSB to LSB",
+        "LSB to MSB",
+        "Both",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Carry ripples from LSB to MSB."
+    },
+    {
+      "id": "4.9-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.9",
+      "topicTitle": "Decimal Adder",
+      "topic": "Decimal Adder",
+      "slug": "decimal-adder",
+      "q": "What value is added to correct an invalid BCD sum?",
+      "options": [
+        "0011",
+        "0110",
+        "1001",
+        "1111"
+      ],
+      "answer": "B",
+      "explanation": "Adding 6 skips the six invalid four-bit codes between 1010 and 1111."
+    },
+    {
+      "id": "4.9-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.9",
+      "topicTitle": "Decimal Adder",
+      "topic": "Decimal Adder",
+      "slug": "decimal-adder",
+      "q": "BCD 1001 + 0001 gives binary 1010. The corrected BCD digit is:",
+      "options": [
+        "0000 with carry 1",
+        "0001 with carry 1",
+        "1010 with no carry",
+        "1001 with carry 1"
+      ],
+      "answer": "A",
+      "explanation": "9 + 1 = 10, so the result is 0000 with a decimal carry of 1."
+    },
+    {
+      "id": "4.9-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.9",
+      "topicTitle": "Decimal Adder",
+      "topic": "Decimal Adder",
+      "slug": "decimal-adder",
+      "q": "BCD correction adds:",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "Add 6 (0110) when sum exceeds 9."
+    },
+    {
+      "id": "4.10-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.10",
+      "topicTitle": "Magnitude Comparator",
+      "topic": "Magnitude Comparator",
+      "slug": "magnitude-comparator",
+      "q": "For one-bit inputs A=0, B=1, which output is true?",
+      "options": [
+        "A>B",
+        "A=B",
+        "A<B",
+        "All outputs"
+      ],
+      "answer": "C",
+      "explanation": "Since 0 is less than 1, the A<B output is 1."
+    },
+    {
+      "id": "4.10-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.10",
+      "topicTitle": "Magnitude Comparator",
+      "topic": "Magnitude Comparator",
+      "slug": "magnitude-comparator",
+      "q": "Multi-bit magnitude comparison starts with the:",
+      "options": [
+        "LSB",
+        "MSB",
+        "Middle bit",
+        "Carry input"
+      ],
+      "answer": "B",
+      "explanation": "The most significant bit has the greatest weight, so it is examined first."
+    },
+    {
+      "id": "4.10-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.10",
+      "topicTitle": "Magnitude Comparator",
+      "topic": "Magnitude Comparator",
+      "slug": "magnitude-comparator",
+      "q": "For unsigned operands, exactly how many comparator outputs are active?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "B",
+      "explanation": "Exactly one of greater/equal/less is active."
+    },
+    {
+      "id": "4.11-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.11",
+      "topicTitle": "Decoders",
+      "topic": "Decoders",
+      "slug": "decoders",
+      "q": "A 3-to-8 decoder has how many output lines?",
+      "options": [
+        "3",
+        "6",
+        "8",
+        "16"
+      ],
+      "answer": "C",
+      "explanation": "An n-to-2^n decoder with n=3 has 2^3 = 8 outputs."
+    },
+    {
+      "id": "4.11-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.11",
+      "topicTitle": "Decoders",
+      "topic": "Decoders",
+      "slug": "decoders",
+      "q": "A decoder output can directly represent a:",
+      "options": [
+        "Clock",
+        "Minterm",
+        "Maxterm only",
+        "Flip-flop state"
+      ],
+      "answer": "B",
+      "explanation": "Each decoder output is active for exactly one input combination, which is a minterm."
+    },
+    {
+      "id": "4.11-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.11",
+      "topicTitle": "Decoders",
+      "topic": "Decoders",
+      "slug": "decoders",
+      "q": "A 3-to-8 decoder has how many outputs?",
+      "options": [
+        "3",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": "B",
+      "explanation": "2^3 = 8 outputs."
+    },
+    {
+      "id": "4.12-1",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.12",
+      "topicTitle": "Multiplexers",
+      "topic": "Multiplexers",
+      "slug": "multiplexers",
+      "q": "How many select lines does an 8-to-1 multiplexer require?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": "B",
+      "explanation": "Three select lines give 2^3 = 8 possible selections."
+    },
+    {
+      "id": "4.12-2",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.12",
+      "topicTitle": "Multiplexers",
+      "topic": "Multiplexers",
+      "slug": "multiplexers",
+      "q": "A multiplexer is also known as a:",
+      "options": [
+        "Decoder",
+        "Data selector",
+        "Counter",
+        "Register"
+      ],
+      "answer": "B",
+      "explanation": "A MUX selects one data input and routes it to the output, so it acts as a data selector."
+    },
+    {
+      "id": "4.12-3",
+      "unit": 4,
+      "unitTitle": "Combinational Logic",
+      "topicId": "4.12",
+      "topicTitle": "Multiplexers",
+      "topic": "Multiplexers",
+      "slug": "multiplexers",
+      "q": "A 4-to-1 MUX has how many select lines?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "log2(4)=2 select lines."
+    },
+    {
+      "id": "5.1-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.1",
+      "topicTitle": "Flip-Flops (SR, JK, D and T)",
+      "topic": "Flip-Flops (SR, JK, D and T)",
+      "slug": "flip-flops",
+      "q": "Which flip-flop copies its input to Q on the clock edge?",
+      "options": [
+        "SR",
+        "JK",
+        "D",
+        "T"
+      ],
+      "answer": "C",
+      "explanation": "The D flip-flop is a data/delay flip-flop: Qnext = D."
+    },
+    {
+      "id": "5.1-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.1",
+      "topicTitle": "Flip-Flops (SR, JK, D and T)",
+      "topic": "Flip-Flops (SR, JK, D and T)",
+      "slug": "flip-flops",
+      "q": "A JK flip-flop with J=K=1 will:",
+      "options": [
+        "Hold",
+        "Set",
+        "Reset",
+        "Toggle"
+      ],
+      "answer": "D",
+      "explanation": "J=K=1 is the toggle condition in a JK flip-flop."
+    },
+    {
+      "id": "5.1-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.1",
+      "topicTitle": "Flip-Flops (SR, JK, D and T)",
+      "topic": "Flip-Flops (SR, JK, D and T)",
+      "slug": "flip-flops",
+      "q": "Which flip-flop toggles when T=1?",
+      "options": [
+        "SR",
+        "JK",
+        "D",
+        "T"
+      ],
+      "answer": "D",
+      "explanation": "T flip-flop toggles when T=1."
+    },
+    {
+      "id": "5.2-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.2",
+      "topicTitle": "Triggering of Flip-Flops",
+      "topic": "Triggering of Flip-Flops",
+      "slug": "triggering-of-flip-flops",
+      "q": "A negative-edge-triggered flip-flop changes state on a:",
+      "options": [
+        "Rising edge",
+        "Falling edge",
+        "High level",
+        "Low level"
+      ],
+      "answer": "B",
+      "explanation": "Negative-edge triggering responds to the 1-to-0 transition."
+    },
+    {
+      "id": "5.2-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.2",
+      "topicTitle": "Triggering of Flip-Flops",
+      "topic": "Triggering of Flip-Flops",
+      "slug": "triggering-of-flip-flops",
+      "q": "Race-around is a problem of:",
+      "options": [
+        "Edge-triggered D flip-flops",
+        "Level-triggered JK flip-flops",
+        "Static RAM",
+        "Decoders"
+      ],
+      "answer": "B",
+      "explanation": "A wide clock pulse can make a level-triggered JK flip-flop toggle repeatedly."
+    },
+    {
+      "id": "5.2-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.2",
+      "topicTitle": "Triggering of Flip-Flops",
+      "topic": "Triggering of Flip-Flops",
+      "slug": "triggering-of-flip-flops",
+      "q": "Setup time is:",
+      "options": [
+        "Time before clock edge data must be stable",
+        "Time after clock edge",
+        "Clock period",
+        "Propagation delay"
+      ],
+      "answer": "A",
+      "explanation": "Setup time requires data stable before active edge."
+    },
+    {
+      "id": "5.3-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.3",
+      "topicTitle": "Analysis of Clocked Sequential Circuits",
+      "topic": "Analysis of Clocked Sequential Circuits",
+      "slug": "analysis-of-clocked-sequential-circuits",
+      "q": "A state table lists:",
+      "options": [
+        "Only outputs",
+        "Present state, inputs and next state",
+        "Only clock edges",
+        "Only Karnaugh maps"
+      ],
+      "answer": "B",
+      "explanation": "A state table maps present state and input to next state and output."
+    },
+    {
+      "id": "5.3-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.3",
+      "topicTitle": "Analysis of Clocked Sequential Circuits",
+      "topic": "Analysis of Clocked Sequential Circuits",
+      "slug": "analysis-of-clocked-sequential-circuits",
+      "q": "For a D flip-flop, the next state is:",
+      "options": [
+        "D",
+        "Q",
+        "D′",
+        "JQ′"
+      ],
+      "answer": "A",
+      "explanation": "A D flip-flop copies D to Q on the active clock edge."
+    },
+    {
+      "id": "5.3-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.3",
+      "topicTitle": "Analysis of Clocked Sequential Circuits",
+      "topic": "Analysis of Clocked Sequential Circuits",
+      "slug": "analysis-of-clocked-sequential-circuits",
+      "q": "State table has:",
+      "options": [
+        "Present state, input, next state, output",
+        "Only inputs",
+        "Only outputs",
+        "Only states"
+      ],
+      "answer": "A",
+      "explanation": "State table lists present state, input, next state, output."
+    },
+    {
+      "id": "5.4-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.4",
+      "topicTitle": "State Reduction and Assignment",
+      "topic": "State Reduction and Assignment",
+      "slug": "state-reduction-and-assignment",
+      "q": "Equivalent states must produce:",
+      "options": [
+        "Different outputs",
+        "The same output sequence for every input",
+        "Only 1 outputs",
+        "No next state"
+      ],
+      "answer": "B",
+      "explanation": "Equivalence means indistinguishable input/output behaviour."
+    },
+    {
+      "id": "5.4-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.4",
+      "topicTitle": "State Reduction and Assignment",
+      "topic": "State Reduction and Assignment",
+      "slug": "state-reduction-and-assignment",
+      "q": "With two flip-flops, the maximum number of encoded states is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "Two flip-flops provide 2^2 = 4 distinct state codes."
+    },
+    {
+      "id": "5.4-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.4",
+      "topicTitle": "State Reduction and Assignment",
+      "topic": "State Reduction and Assignment",
+      "slug": "state-reduction-and-assignment",
+      "q": "State reduction goal is:",
+      "options": [
+        "More states",
+        " Fewer states",
+        "More outputs",
+        "Faster clock"
+      ],
+      "answer": "B",
+      "explanation": "Reduce number of states while preserving behaviour."
+    },
+    {
+      "id": "5.5-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.5",
+      "topicTitle": "Flip-Flop Excitation Tables",
+      "topic": "Flip-Flop Excitation Tables",
+      "slug": "flip-flop-excitation-tables",
+      "q": "For a D flip-flop, the excitation input equals:",
+      "options": [
+        "Q",
+        "Qnext",
+        "Q′",
+        "T"
+      ],
+      "answer": "B",
+      "explanation": "A D flip-flop copies D, so D must equal the desired next state."
+    },
+    {
+      "id": "5.5-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.5",
+      "topicTitle": "Flip-Flop Excitation Tables",
+      "topic": "Flip-Flop Excitation Tables",
+      "slug": "flip-flop-excitation-tables",
+      "q": "For a T flip-flop, T=1 causes:",
+      "options": [
+        "Hold",
+        "Set",
+        "Reset",
+        "Toggle"
+      ],
+      "answer": "D",
+      "explanation": "T=1 toggles the output; T=0 holds the state."
+    },
+    {
+      "id": "5.5-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.5",
+      "topicTitle": "Flip-Flop Excitation Tables",
+      "topic": "Flip-Flop Excitation Tables",
+      "slug": "flip-flop-excitation-tables",
+      "q": "D flip-flop excitation: next state Q+ equals:",
+      "options": [
+        "D",
+        "Q",
+        "T",
+        "J+K"
+      ],
+      "answer": "A",
+      "explanation": "For D FF, Q+ = D."
+    },
+    {
+      "id": "5.6-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.6",
+      "topicTitle": "Design Procedure for Sequential Circuits",
+      "topic": "Design Procedure for Sequential Circuits",
+      "slug": "design-procedure-sequential",
+      "q": "How many flip-flops are needed to encode 5 states?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B",
+      "explanation": "Two flip-flops give only 4 codes; three give 8, so at least 3 are needed."
+    },
+    {
+      "id": "5.6-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.6",
+      "topicTitle": "Design Procedure for Sequential Circuits",
+      "topic": "Design Procedure for Sequential Circuits",
+      "slug": "design-procedure-sequential",
+      "q": "Sequential design uses excitation tables to find:",
+      "options": [
+        "Clock frequency",
+        "Required flip-flop inputs",
+        "Output voltage",
+        "Fan-out"
+      ],
+      "answer": "B",
+      "explanation": "Excitation tables map a desired transition to the necessary input values."
+    },
+    {
+      "id": "5.6-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.6",
+      "topicTitle": "Design Procedure for Sequential Circuits",
+      "topic": "Design Procedure for Sequential Circuits",
+      "slug": "design-procedure-sequential",
+      "q": "First step in sequential design is:",
+      "options": [
+        "Excitation table",
+        "State diagram",
+        "Logic diagram",
+        "Verification"
+      ],
+      "answer": "B",
+      "explanation": "Begin with state diagram."
+    },
+    {
+      "id": "5.7-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.7",
+      "topicTitle": "Design of Counters",
+      "topic": "Design of Counters",
+      "slug": "design-of-counters",
+      "q": "How many flip-flops are needed for a mod-10 counter?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "3 flip-flops give 8 states, which is insufficient; 4 give 16, so 4 are needed."
+    },
+    {
+      "id": "5.7-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.7",
+      "topicTitle": "Design of Counters",
+      "topic": "Design of Counters",
+      "slug": "design-of-counters",
+      "q": "A mod-6 counter returns to its initial state after how many clock pulses?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "Modulo-6 means there are six distinct states before repeating."
+    },
+    {
+      "id": "5.7-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.7",
+      "topicTitle": "Design of Counters",
+      "topic": "Design of Counters",
+      "slug": "design-of-counters",
+      "q": "A mod-8 counter has how many states?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "16"
+      ],
+      "answer": "B",
+      "explanation": "Mod-8 counter cycles through 8 states."
+    },
+    {
+      "id": "5.8-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.8",
+      "topicTitle": "Design with State Equations",
+      "topic": "Design with State Equations",
+      "slug": "design-with-state-equations",
+      "q": "For a D flip-flop, the D input equals:",
+      "options": [
+        "Q",
+        "Qnext",
+        "Q′",
+        "Clock"
+      ],
+      "answer": "B",
+      "explanation": "The next state of a D flip-flop is its D input, so D = Qnext."
+    },
+    {
+      "id": "5.8-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.8",
+      "topicTitle": "Design with State Equations",
+      "topic": "Design with State Equations",
+      "slug": "design-with-state-equations",
+      "q": "Unused states in a state equation should be:",
+      "options": [
+        "Ignored forever",
+        "Assigned safe next states",
+        "Always coded as 0",
+        "Removed from the clock"
+      ],
+      "answer": "B",
+      "explanation": "A robust design must recover from unused states, usually by directing them back to a valid state."
+    },
+    {
+      "id": "5.8-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.8",
+      "topicTitle": "Design with State Equations",
+      "topic": "Design with State Equations",
+      "slug": "design-with-state-equations",
+      "q": "State equation relates:",
+      "options": [
+        "Present state to input",
+        "Next state to present state and input",
+        "Output to clock",
+        "Clock to data"
+      ],
+      "answer": "B",
+      "explanation": "Next state = f(present state, input)."
+    },
+    {
+      "id": "5.9-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.9",
+      "topicTitle": "Registers",
+      "topic": "Registers",
+      "slug": "registers",
+      "q": "An 8-bit register stores how many bits?",
+      "options": [
+        "1",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "C",
+      "explanation": "One flip-flop per bit means an 8-bit register stores 8 bits."
+    },
+    {
+      "id": "5.9-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.9",
+      "topicTitle": "Registers",
+      "topic": "Registers",
+      "slug": "registers",
+      "q": "In a parallel-load register, all bits are loaded:",
+      "options": [
+        "One at a time",
+        "On the same clock edge",
+        "Only during reset",
+        "Without a clock"
+      ],
+      "answer": "B",
+      "explanation": "Parallel loading captures all data bits simultaneously."
+    },
+    {
+      "id": "5.9-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.9",
+      "topicTitle": "Registers",
+      "topic": "Registers",
+      "slug": "registers",
+      "q": "A 4-bit register stores:",
+      "options": [
+        "1 bit",
+        "4 bits",
+        "8 bits",
+        "16 bits"
+      ],
+      "answer": "B",
+      "explanation": "4-bit register stores 4 bits."
+    },
+    {
+      "id": "5.10-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.10",
+      "topicTitle": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "topic": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "slug": "shift-registers",
+      "q": "Which shift register converts serial data to parallel data?",
+      "options": [
+        "SISO",
+        "SIPO",
+        "PISO",
+        "PIPO"
+      ],
+      "answer": "B",
+      "explanation": "Serial-in, parallel-out accepts bits one at a time and presents the word in parallel."
+    },
+    {
+      "id": "5.10-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.10",
+      "topicTitle": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "topic": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "slug": "shift-registers",
+      "q": "A right shift of an unsigned binary number is equivalent to:",
+      "options": [
+        "Multiplying by 2",
+        "Dividing by 2",
+        "Adding 1",
+        "Inverting all bits"
+      ],
+      "answer": "B",
+      "explanation": "Each right shift moves every bit to a lower weight, effectively dividing by 2."
+    },
+    {
+      "id": "5.10-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.10",
+      "topicTitle": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "topic": "Shift Registers (SISO, SIPO, PISO, PIPO)",
+      "slug": "shift-registers",
+      "q": "PIPO stands for:",
+      "options": [
+        "Parallel In Parallel Out",
+        "Serial In Serial Out",
+        "Parallel In Serial Out",
+        "Serial In Parallel Out"
+      ],
+      "answer": "A",
+      "explanation": "PIPO = Parallel In Parallel Out."
+    },
+    {
+      "id": "5.11-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.11",
+      "topicTitle": "Ripple Counters",
+      "topic": "Ripple Counters",
+      "slug": "ripple-counters",
+      "q": "A 4-bit ripple counter has modulus:",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": "C",
+      "explanation": "Four stages give 2^4 = 16 states."
+    },
+    {
+      "id": "5.11-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.11",
+      "topicTitle": "Ripple Counters",
+      "topic": "Ripple Counters",
+      "slug": "ripple-counters",
+      "q": "Ripple counters are:",
+      "options": [
+        "Synchronous",
+        "Asynchronous",
+        "Combinational",
+        "Analog"
+      ],
+      "answer": "B",
+      "explanation": "The flip-flops are clocked by each other, not by one common clock."
+    },
+    {
+      "id": "5.11-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.11",
+      "topicTitle": "Ripple Counters",
+      "topic": "Ripple Counters",
+      "slug": "ripple-counters",
+      "q": "Ripple counter is:",
+      "options": [
+        "Synchronous",
+        "Asynchronous",
+        "Combinational",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Ripple counter is asynchronous."
+    },
+    {
+      "id": "5.12-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.12",
+      "topicTitle": "Synchronous Counters",
+      "topic": "Synchronous Counters",
+      "slug": "synchronous-counters",
+      "q": "In a synchronous counter, all flip-flops are driven by:",
+      "options": [
+        "Different clocks",
+        "The same clock",
+        "The output of the previous flip-flop",
+        "No clock"
+      ],
+      "answer": "B",
+      "explanation": "Synchronous operation means a common clock reaches every flip-flop."
+    },
+    {
+      "id": "5.12-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.12",
+      "topicTitle": "Synchronous Counters",
+      "topic": "Synchronous Counters",
+      "slug": "synchronous-counters",
+      "q": "A 4-stage ring counter has how many states?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "B",
+      "explanation": "A ring counter circulates one bit through n stages, giving n states."
+    },
+    {
+      "id": "5.12-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.12",
+      "topicTitle": "Synchronous Counters",
+      "topic": "Synchronous Counters",
+      "slug": "synchronous-counters",
+      "q": "Synchronous counter advantage:",
+      "options": [
+        "Simpler",
+        "Faster, no ripple delay",
+        "Cheaper",
+        "Lower power"
+      ],
+      "answer": "B",
+      "explanation": "Synchronous counters have no ripple delay."
+    },
+    {
+      "id": "5.13-1",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.13",
+      "topicTitle": "Timing Sequences and Timing Diagrams",
+      "topic": "Timing Sequences and Timing Diagrams",
+      "slug": "timing-sequences",
+      "q": "Data must be stable for a short time before the clock edge. This is:",
+      "options": [
+        "Hold time",
+        "Setup time",
+        "Propagation delay",
+        "Clock skew"
+      ],
+      "answer": "B",
+      "explanation": "Setup time is the required stable interval before the active clock edge."
+    },
+    {
+      "id": "5.13-2",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.13",
+      "topicTitle": "Timing Sequences and Timing Diagrams",
+      "topic": "Timing Sequences and Timing Diagrams",
+      "slug": "timing-sequences",
+      "q": "Metastability can occur when:",
+      "options": [
+        "Setup or hold time is violated",
+        "The clock is stopped",
+        "The output is 0",
+        "A gate has fan-out 1"
+      ],
+      "answer": "A",
+      "explanation": "A timing violation can leave a flip-flop in an unstable intermediate state."
+    },
+    {
+      "id": "5.13-3",
+      "unit": 5,
+      "unitTitle": "Sequential Logic, Registers and Counters",
+      "topicId": "5.13",
+      "topicTitle": "Timing Sequences and Timing Diagrams",
+      "topic": "Timing Sequences and Timing Diagrams",
+      "slug": "timing-sequences",
+      "q": "Hold time is:",
+      "options": [
+        "Time data must stay stable after clock edge",
+        "Time before clock edge",
+        "Clock period",
+        "Propagation delay"
+      ],
+      "answer": "A",
+      "explanation": "Hold time requires data stable after active edge."
+    }
+  ]
+}

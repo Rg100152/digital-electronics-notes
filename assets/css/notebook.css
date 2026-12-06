@@ -1,0 +1,90 @@
+/* ============================================================
+   Notebook identity: paper, rules, spiral binding, margin
+   ============================================================ */
+
+.notebook-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--paper-line) 31px 32px),
+    var(--color-bg-paper);
+}
+
+/* Desktop spiral binding on the reading sheet */
+@media (min-width: 1024px) {
+  .topic-article::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 34px;
+    bottom: 34px;
+    width: 14px;
+    background:
+      radial-gradient(circle at 7px 8px, var(--color-bg-paper) 0 2px, var(--spiral) 2.2px 3.5px, transparent 3.7px) 0 0 / 14px 34px repeat-y;
+    opacity: .9;
+    pointer-events: none;
+  }
+}
+
+/* Page corner accent */
+.notebook-corner {
+  position: relative;
+}
+.notebook-corner::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, transparent 50%, var(--color-bg-surface) 50%);
+  border-radius: 0 0 10px 0;
+  pointer-events: none;
+}
+
+/* Red margin helper */
+.margin-note {
+  position: relative;
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid color-mix(in srgb, var(--color-margin-line) 55%, transparent);
+}
+.margin-note .hand { display: block; margin-bottom: 4px; }
+
+/* Page number indicator */
+.page-number {
+  display: block;
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .09em;
+  color: var(--color-ink-muted);
+}
+
+/* Section divider page tab */
+.unit-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: var(--space-6) 0 var(--space-4);
+  color: var(--color-ink-muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.unit-divider::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
+
+/* Decorative ruled lines for homepage cards */
+.ruled-card {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--paper-line) 27px 28px);
+}
+
+/* Print-specific page breaks */
+@media print {
+  .notebook-page { background: none; }
+  .topic-article::after, .topic-article::before, .notebook-corner::after { display: none; }
+}

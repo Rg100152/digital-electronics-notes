@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rg100152.github.io/digital-electronics-notes/sitemap.xml

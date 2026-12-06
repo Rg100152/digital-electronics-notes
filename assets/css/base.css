@@ -1,0 +1,141 @@
+/* ============================================================
+   Base: reset, document defaults, typography
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: var(--color-ink-primary);
+  background-color: var(--color-bg-paper);
+  background-image:
+    linear-gradient(to right, transparent 0, transparent calc(50% - 1px), transparent 100%),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--paper-line) 31px 32px);
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.nav-open, body.modal-open { overflow: hidden; }
+
+img, svg { max-width: 100%; display: block; }
+svg { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--color-accent-secondary); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .14em; }
+strong, b { font-weight: 600; }
+small { font-size: var(--text-sm); }
+hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-8) 0; }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-serif);
+  color: var(--color-accent-primary);
+  line-height: 1.18;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 5vw, var(--text-5xl)); font-weight: 700; }
+h2 { font-size: clamp(1.55rem, 3vw, var(--text-3xl)); font-weight: 700; }
+h3 { font-size: clamp(1.25rem, 2vw, var(--text-2xl)); font-weight: 600; }
+h4 { font-size: var(--text-xl); font-weight: 600; }
+p { max-width: 72ch; }
+ul, ol { padding-left: 1.35em; }
+li + li { margin-top: .35em; }
+li::marker { color: var(--color-accent-secondary); }
+
+::selection { background: var(--selection); color: var(--color-ink-primary); }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-secondary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--color-accent-primary);
+  color: var(--color-bg-paper);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--speed) var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+.wrap {
+  width: min(100% - 40px, var(--wrap));
+  margin-inline: auto;
+}
+.wrap--narrow { width: min(100% - 40px, 900px); }
+.wrap--reading { width: min(100% - 40px, var(--reading)); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.35em;
+  line-height: 1.1;
+  color: var(--color-accent-secondary);
+}
+
+code, pre, .mono { font-family: var(--font-mono); }
+code {
+  padding: .15em .38em;
+  border-radius: 4px;
+  background: var(--color-code-bg);
+  font-size: .9em;
+}
+pre {
+  overflow: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-border);
+  line-height: 1.55;
+}
+pre code { padding: 0; background: none; }
+
+blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-5) var(--space-6);
+  border-left: 4px solid var(--color-accent-secondary);
+  background: var(--color-bg-surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote p { max-width: none; }
+blockquote p + p { margin-top: .7em; }
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--paper-line) 31px 32px); }
+  .wrap, .wrap--narrow, .wrap--reading { width: min(100% - 32px, var(--wrap)); }
+}
+
+@media print {
+  body { background: #fff; }
+}

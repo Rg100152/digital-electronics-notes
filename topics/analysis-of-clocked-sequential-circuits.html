@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-page="topic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of Clocked Sequential Circuits — Unit 5 | VBSPU BCA Digital Electronics</title>
+<meta name="description" content="Sequential analysis derives flip-flop input equations, next-state equations, a state table and a state diagram. The state diagram then predicts behaviour for any input sequence.">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../assets/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/notebook.css">
+<link rel="stylesheet" href="../assets/css/diagrams.css">
+<link rel="stylesheet" href="../assets/css/extras.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1E1B4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBSPU BCA Digital Electronics Notes">
+<meta property="og:title" content="Analysis of Clocked Sequential Circuits — Unit 5 | VBSPU BCA Digital Electronics">
+<meta property="og:description" content="Sequential analysis derives flip-flop input equations, next-state equations, a state table and a state diagram. The state diagram then predicts behaviour for any input sequence.">
+<meta property="og:image" content="../assets/logo/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="VBSPU BCA Digital Electronics Notes home">
+      <img class="brand-full brand-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+      <img class="brand-full brand-dark" src="../assets/logo/logo-dark.svg" alt="">
+      <img class="brand-icon" src="../assets/logo/logo-icon.svg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-menu" role="menu">
+    <a href="../pages/unit-1.html">
+      <span class="num">1</span>
+      <span>Unit 1 — Binary Systems<span class="menu-desc">6 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-2.html">
+      <span class="num">2</span>
+      <span>Unit 2 — Boolean Algebra and Logic Gates<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-3.html">
+      <span class="num">3</span>
+      <span>Unit 3 — Simplification of Boolean Functions<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-4.html">
+      <span class="num">4</span>
+      <span>Unit 4 — Combinational Logic<span class="menu-desc">12 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-5.html">
+      <span class="num">5</span>
+      <span>Unit 5 — Sequential Logic, Registers and Counters<span class="menu-desc">13 topics · 8 lectures</span></span>
+    </a></div>
+      </div>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ</a>
+      <a href="../pages/quick-revision.html">Revision</a>
+      <a href="../pages/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      </button>
+      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-section">
+    <h2>Navigate</h2>
+    <div class="drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Important Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ Practice</a>
+      <a href="../pages/quick-revision.html">Quick Revision</a>
+      <a href="../pages/bookmarks.html">Saved Topics</a>
+      <a href="../pages/about.html">About</a>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h2>Units</h2>
+    <div class="drawer-links"><a href="../pages/unit-1.html"><span class="num">1</span> Unit 1 — Binary Systems</a><a href="../pages/unit-2.html"><span class="num">2</span> Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html"><span class="num">3</span> Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html"><span class="num">4</span> Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html"><span class="num">5</span> Unit 5 — Sequential Logic, Registers and Counters</a></div>
+  </div>
+</div>
+
+<div class="modal search-modal" id="search-modal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="Search units, topics, notes, formulas…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">Type to search across all content.</div>
+    </div>
+    <div class="search-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<main id="main">
+<div class="wrap--reading" style="padding-top:var(--space-6)">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden>›</span>
+      <a href="../pages/unit-5.html">Unit 5</a><span aria-hidden>›</span>
+      <span>5.3 Analysis of Clocked Sequential Circuits</span>
+    </nav>
+  </div><div class="reading-shell">
+    
+<aside class="topic-rail" aria-label="Site navigation">
+  <div class="mobile-unit-nav">
+    <details>
+      <summary>All units</summary>
+      <div class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" aria-current="true">Unit 5 — Sequential Logic, Registers and Counters</a></div>
+    </details>
+  </div>
+  <div class="rail-card">
+    <h2>Units</h2>
+    <nav class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" aria-current="true">Unit 5 — Sequential Logic, Registers and Counters</a></nav>
+  </div>
+  <div class="rail-card" data-unit-progress data-slugs="flip-flops,triggering-of-flip-flops,analysis-of-clocked-sequential-circuits,state-reduction-and-assignment,flip-flop-excitation-tables,design-procedure-sequential,design-of-counters,design-with-state-equations,registers,shift-registers,ripple-counters,synchronous-counters,timing-sequences">
+    <h2>This unit</h2>
+    <nav class="rail-links">
+      <a href="../topics/flip-flops.html" >5.1 Flip-Flops (SR, JK, D and T)</a><a href="../topics/triggering-of-flip-flops.html" >5.2 Triggering of Flip-Flops</a><a href="../topics/analysis-of-clocked-sequential-circuits.html" >5.3 Analysis of Clocked Sequential Circuits</a><a href="../topics/state-reduction-and-assignment.html" >5.4 State Reduction and Assignment</a><a href="../topics/flip-flop-excitation-tables.html" >5.5 Flip-Flop Excitation Tables</a><a href="../topics/design-procedure-sequential.html" >5.6 Design Procedure for Sequential Circuits</a><a href="../topics/design-of-counters.html" >5.7 Design of Counters</a><a href="../topics/design-with-state-equations.html" >5.8 Design with State Equations</a><a href="../topics/registers.html" >5.9 Registers</a><a href="../topics/shift-registers.html" >5.10 Shift Registers (SISO, SIPO, PISO, PIPO)</a><a href="../topics/ripple-counters.html" >5.11 Ripple Counters</a><a href="../topics/synchronous-counters.html" >5.12 Synchronous Counters</a><a href="../topics/timing-sequences.html" >5.13 Timing Sequences and Timing Diagrams</a>
+    </nav>
+    <div class="rail-progress">
+      <div class="rail-progress__label"><span>Progress</span><span data-progress-pct>0%</span></div>
+      <div class="read-progress__bar" role="progressbar" aria-label="Unit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    </div>
+  </div>
+  <div class="rail-card" data-overall-progress data-total="45">
+    <h2>Overall</h2>
+    <div class="rail-progress__label"><span>All topics</span><span data-progress-pct>0%</span></div>
+    <div class="read-progress__bar"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    <p style="margin-top:8px;font-size:.72rem;color:var(--color-ink-muted)" data-progress-label>0 of 45 complete</p>
+  </div>
+</aside>
+    <article class="topic-main topic-article notebook-page" data-article data-topic-slug="analysis-of-clocked-sequential-circuits">
+      <header class="topic-header">
+        <div class="topic-header__meta">
+          <span class="unit-tab">Unit 5</span>
+          <span class="badge">5.3</span>
+          <span class="badge badge--outline">8 lectures</span>
+        </div>
+        <h1>Analysis of Clocked Sequential Circuits</h1>
+        <p class="topic-header__lead">Derive flip-flop input and next-state equations.</p>
+        <div class="topic-actions">
+          <button class="btn btn--small btn--secondary" type="button" data-bookmark-topic="analysis-of-clocked-sequential-circuits">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-bookmark-label>Save</span>
+          </button>
+          <button class="btn btn--small btn--secondary" type="button" data-complete-topic="analysis-of-clocked-sequential-circuits">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-complete-label>Mark complete</span>
+          </button>
+          <button class="btn btn--small btn--ghost" type="button" data-print>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+        <div class="read-progress">
+          <div class="read-progress__bar"><div data-read-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+          <div class="read-progress__label"><span>Reading progress</span><span data-read-pct>0%</span></div>
+        </div>
+      </header>
+
+      <section class="topic-section" id="objectives">
+        <h2><span class="sec-num">01</span> Learning objectives</h2>
+        <div class="objectives"><ul><li>Derive flip-flop input and next-state equations.</li><li>Construct a state table and state diagram from a circuit.</li><li>Trace the output sequence for a given input sequence.</li></ul></div>
+      </section>
+
+      <section class="topic-section" id="definition">
+        <h2><span class="sec-num">02</span> Definition</h2>
+        <div class="definition-box"><strong>Definition — </strong>Analysis of a clocked sequential circuit determines its state table, state diagram and output behaviour from the logic diagram and flip-flop type.</div>
+      </section>
+
+      <section class="topic-section" id="explanation">
+        <h2><span class="sec-num">03</span> Detailed explanation</h2>
+        <ol class="explanation-list"><li>Start by writing the Boolean equations for every flip-flop input and for the circuit output. Then write the next-state equation for each flip-flop using its characteristic equation. For a D flip-flop, DA directly gives QA(next); for JK, use Qnext = JQ′ + K′Q.</li><li>List the present states and inputs in a state table. For each row, compute the next state using the next-state equations and compute the output using the output equation. The number of rows is 2^(number of flip-flops + number of inputs).</li><li>Convert the state table to a state diagram. Each state is a circle, and each transition is an arrow labelled with input/output. A complete diagram shows the behaviour for every valid input combination from every state.</li><li>To trace a sequence, start from the initial state, read the input sequence one clock at a time, and follow the arrows. A timing diagram can then show clock, inputs, states and outputs aligned to the active clock edges.</li></ol>
+      </section>
+      <section class="topic-section" id="concepts">
+        <h2><span class="sec-num">04</span> Important concepts</h2>
+        <div class="concept-chips"><span>Flip-flop input equations</span><span>Next-state equations</span><span>State table</span><span>State diagram</span><span>Input/output sequence tracing</span></div>
+      </section>
+      <section class="topic-section" id="formulas">
+        <h2><span class="sec-num">05</span> Formulas &amp; expressions</h2>
+        <dl class="formula-list">
+          <div class="formula-line">
+            <dt>D next state</dt>
+            <dd>Q<sub>next</sub> = D</dd>
+          </div>
+          <div class="formula-line">
+            <dt>JK next state</dt>
+            <dd>Q<sub>next</sub> = JQ′ + K′Q</dd>
+          </div>
+          <div class="formula-line">
+            <dt>T next state</dt>
+            <dd>Q<sub>next</sub> = T ⊕ Q</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="topic-section" id="diagram">
+        <h2><span class="sec-num">06</span> Diagram</h2>
+        <figure class="diagram-card">
+          <div class="diagram-card__header">
+            <span class="diagram-card__label">Figure</span>
+            <h4 class="diagram-card__title">State diagram and state table for a simple sequence detector</h4>
+          </div>
+          <div class="diagram-card__canvas" role="img" aria-label="A state diagram with three states and a corresponding state table">
+            <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="State diagram with three states and a state table">
+  <defs>
+    <marker id="ar35" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+  <style>
+    .d-ink{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .d-thin{fill:none;stroke:var(--diagram-muted);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .d-accent{fill:none;stroke:var(--diagram-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .d-fill{fill:var(--diagram-fill);stroke:var(--diagram-ink);stroke-width:2}
+    .d-soft{fill:var(--diagram-paper);stroke:var(--diagram-muted);stroke-width:1.5}
+    .d-warmfill{fill:var(--diagram-warm);stroke:var(--diagram-accent);stroke-width:1.5}
+    .d-text{fill:var(--diagram-ink);font-family:var(--font-mono),monospace;font-size:14px;font-weight:500}
+    .d-small{fill:var(--diagram-muted);font-family:var(--font-sans),sans-serif;font-size:12px}
+    .d-title{fill:var(--diagram-ink);font-family:var(--font-serif),serif;font-size:17px;font-weight:700}
+    .d-wire{fill:none;stroke:var(--diagram-muted);stroke-width:2;stroke-linecap:round;marker-end:url(#ar35)}
+    .d-line{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round}
+    .d-dash{fill:none;stroke:var(--diagram-muted);stroke-width:1.4;stroke-dasharray:5 5}
+  </style>
+  
+  <text x="24" y="32" class="d-title" >State diagram and state table</text>
+  <circle cx="140" cy="150" r="42" class="d-warmfill"/><text x="128" y="156" class="d-text" >S0</text>
+  <circle cx="320" cy="150" r="42" class="d-fill"/><text x="308" y="156" class="d-text" >S1</text>
+  <circle cx="500" cy="150" r="42" class="d-fill"/><text x="488" y="156" class="d-text" >S2</text>
+  <path d="M180 130 Q230 92 278 130" class="d-wire" /><text x="214" y="94" class="d-small" >1/0</text>
+  <path d="M182 170 Q230 208 278 170" class="d-wire" /><text x="214" y="228" class="d-small" >0/0</text>
+  <path d="M360 130 Q410 92 458 130" class="d-wire" /><text x="396" y="94" class="d-small" >1/1</text>
+  <path d="M362 170 Q410 208 458 170" class="d-wire" /><text x="396" y="228" class="d-small" >0/0</text>
+  <path d="M540 130 Q600 150 540 170" class="d-wire" />
+  <path d="M500 192 Q430 282 320 230" class="d-wire" />
+  <rect x="60" y="236" width="230" height="92" rx="8" class="d-soft"/><text x="78" y="262" class="d-small" >Present   Next</text><text x="78" y="286" class="d-small" >S0   →   S1</text><text x="78" y="310" class="d-small" >S1   →   S2</text>
+  <text x="370" y="286" class="d-small" >Each arrow is labelled</text><text x="370" y="308" class="d-small" >input / output.</text>
+
+</svg>
+          </div>
+          <figcaption class="diagram-card__caption"><strong>Explanation:</strong> Each state records the relevant past input. Arrows are labelled with input/output values.</figcaption>
+        </figure>
+      </section>
+      <section class="topic-section" id="truth-table">
+        <h2><span class="sec-num">07</span> Truth table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Example state table for a two-bit counter</caption>
+            <thead><tr><th>Present state Q1Q0</th><th>Next state Q1+Q0+</th></tr></thead>
+            <tbody><tr><td>00</td><td>01</td></tr><tr><td>01</td><td>10</td></tr><tr><td>10</td><td>11</td></tr><tr><td>11</td><td>00</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="topic-section" id="solved-examples">
+        <h2><span class="sec-num">08</span> Step-by-step solved examples</h2>
+        
+        <div class="example-box">
+          <div class="example-box__head">Example 1</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">Analyse a circuit with D1 = Q0 and D0 = Q1′. List the next states from 00, 01, 10 and 11.</p>
+            <ol class="example-steps"><li>From 00: D1=0, D0=1 → 01.</li><li>From 01: D1=1, D0=0 → 10.</li><li>From 10: D1=0, D0=0 → 00.</li><li>From 11: D1=1, D0=0 → 10.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> The transitions are 00→01, 01→10, 10→00 and 11→10.</div>
+          </div>
+        </div>
+      </section>
+      <section class="topic-section" id="applications">
+        <h2><span class="sec-num">09</span> Applications</h2>
+        <ul class="application-list"><li>Verifying sequential circuits</li><li>Reverse-engineering state machines</li><li>Documenting behaviour before redesign</li><li>Protocol analysis</li></ul>
+      </section>
+      <section class="topic-section" id="advantages-limitations">
+        <h2><span class="sec-num">10</span> Advantages &amp; limitations</h2>
+        <div class="pros-cons">
+          <div class="pros"><h3>Advantages</h3><ul><li>Produces a complete behavioural description</li><li>Works for any flip-flop type</li><li>State diagram is easy to communicate</li></ul></div>
+          <div class="cons"><h3>Limitations</h3><ul><li>State tables grow exponentially</li><li>Many states may be unreachable</li><li>Timing violations are not visible in the logical model</li></ul></div>
+        </div>
+      </section>
+      <section class="topic-section" id="exam-points">
+        <h2><span class="sec-num">11</span> Important examination points</h2>
+        <div class="exam-points">
+          <ul><li>Write the flip-flop input equations first.</li><li>Use the characteristic equation to get next states.</li><li>The state table must include outputs as well as next states.</li><li>Derive state table from circuit.</li><li>Use flip-flop characteristic equations.</li></ul>
+        </div>
+      </section>
+      <section class="topic-section" id="summary">
+        <h2><span class="sec-num">12</span> Short revision summary</h2>
+        <div class="revision-summary"><p>Sequential analysis derives flip-flop input equations, next-state equations, a state table and a state diagram. The state diagram then predicts behaviour for any input sequence.</p></div>
+      </section>
+      <section class="topic-section" id="practice">
+        <h2><span class="sec-num">13</span> Practice questions</h2>
+        <ol class="practice-list"><li>Analyse a D flip-flop circuit with D = A⊕Q.</li><li>Construct a state table from a given state diagram.</li><li>Trace the output for input sequence 1011.</li><li>Analyse a clocked sequential circuit.</li></ol>
+      </section>
+      <section class="topic-section" id="mcqs">
+        <h2><span class="sec-num">14</span> MCQs with explanations</h2>
+        <div class="mcq-list">
+          <div class="mcq">
+              <p class="mcq__q">1. A state table lists:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>Only outputs</span></div><div class="mcq__option"><span class="letter">B</span><span>Present state, inputs and next state</span></div><div class="mcq__option"><span class="letter">C</span><span>Only clock edges</span></div><div class="mcq__option"><span class="letter">D</span><span>Only Karnaugh maps</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — A state table maps present state and input to next state and output.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">2. For a D flip-flop, the next state is:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>D</span></div><div class="mcq__option"><span class="letter">B</span><span>Q</span></div><div class="mcq__option"><span class="letter">C</span><span>D′</span></div><div class="mcq__option"><span class="letter">D</span><span>JQ′</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: A</strong> — A D flip-flop copies D to Q on the active clock edge.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">3. State table has:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>Present state, input, next state, output</span></div><div class="mcq__option"><span class="letter">B</span><span>Only inputs</span></div><div class="mcq__option"><span class="letter">C</span><span>Only outputs</span></div><div class="mcq__option"><span class="letter">D</span><span>Only states</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: A</strong> — State table lists present state, input, next state, output.</div>
+              </details>
+            </div>
+        </div>
+      </section><nav class="topic-nav" aria-label="Topic navigation"><a href="../topics/triggering-of-flip-flops.html" rel="prev"><span>Previous</span>5.2 Triggering of Flip-Flops</a><a href="../topics/state-reduction-and-assignment.html" rel="next"><span>Next</span>5.4 State Reduction and Assignment</a></nav><span class="page-number">Unit 5 · Topic 5.3 · Analysis of Clocked Sequential Circuits</span></article>
+    
+<aside class="topic-toc" aria-label="Table of contents">
+  <div class="toc-card">
+    <h2>On this page</h2>
+    <nav class="toc-links"><a href="#objectives">Learning objectives</a><a href="#definition">Definition</a><a href="#explanation">Detailed explanation</a><a href="#concepts">Important concepts</a><a href="#formulas">Formulas</a><a href="#diagram">Diagram</a><a href="#truth-table">Truth table</a><a href="#solved-examples">Solved examples</a><a href="#applications">Applications</a><a href="#advantages-limitations">Advantages &amp; limitations</a><a href="#exam-points">Exam points</a><a href="#summary">Revision summary</a><a href="#practice">Practice questions</a><a href="#mcqs">MCQs</a></nav>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+        <img class="logo-dark" src="../assets/logo/logo-dark.svg" alt="">
+        <p>A free, student-friendly Digital Electronics notebook for VBSPU BCA second-semester students. No login, no paywall, no ads — forever.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="../index.html">Home</a>
+        <a href="../pages/all-topics.html">All Topics</a>
+        <a href="../pages/important-questions.html">Important Questions</a>
+        <a href="../pages/mcq-practice.html">MCQ Practice</a>
+        <a href="../pages/quick-revision.html">Quick Revision</a>
+        <a href="../pages/bookmarks.html">Saved Topics</a>
+      </div>
+      <div class="footer-col">
+        <h2>Units</h2>
+        <a href="../pages/unit-1.html">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html">Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html">Unit 5 — Sequential Logic, Registers and Counters</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="../pages/about.html">About &amp; Disclaimer</a>
+        <a href="https://github.com/Rg100152/digital-electronics-notes" rel="noopener">GitHub Repository</a>
+        <a href="../pages/about.html#license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Independent student-created educational resource. Not officially affiliated with or endorsed by VBSPU. Content licensed CC BY-NC-SA 4.0; code MIT.</p>
+      <p>© 2026 VBSPU BCA Digital Electronics Notes — forever free.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="toc-fab" type="button" data-toc-open aria-label="Open table of contents">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  Contents
+</button>
+<dialog class="modal" id="toc-dialog" aria-label="Table of contents">
+  <div class="search-panel">
+    <div class="search-bar"><strong>On this page</strong><button class="search-close" type="button" data-toc-close>Close</button></div>
+    <div class="search-results"><nav class="toc-links" id="toc-dialog-links"></nav></div>
+  </div>
+</dialog>
+<div id="toast-region" class="visually-hidden" aria-live="polite"></div>
+<script>window.SITE_TOPICS = [{"slug":"introduction-to-digital-computers","id":"1.1","title":"Introduction to Digital Computers and Digital Systems","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-numbers","id":"1.2","title":"Binary Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"number-base-conversion","id":"1.3","title":"Number Base Conversion","unit":1,"unitTitle":"Binary Systems"},{"slug":"octal-and-hexadecimal-numbers","id":"1.4","title":"Octal and Hexadecimal Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"complements","id":"1.5","title":"Complements (1's, 2's, 9's and 10's)","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-codes","id":"1.6","title":"Binary Codes (BCD, Excess-3, Gray, ASCII)","unit":1,"unitTitle":"Binary Systems"},{"slug":"basic-definitions","id":"2.1","title":"Basic Definitions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"axiomatic-definition","id":"2.2","title":"Axiomatic Definition of Boolean Algebra","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"basic-theorems-and-properties","id":"2.3","title":"Basic Theorems and Properties","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"boolean-functions","id":"2.4","title":"Boolean Functions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"canonical-and-standard-forms","id":"2.5","title":"Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"other-logic-operations","id":"2.6","title":"Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"digital-logic-gates","id":"2.7","title":"Digital Logic Gates","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"map-method","id":"3.1","title":"Map Method (K-Map for 2 to 6 Variables)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"pos-and-sop-simplification","id":"3.2","title":"POS and SOP Simplification","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"nand-and-nor-implementation","id":"3.3","title":"NAND and NOR Implementation","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"other-two-level-implementations","id":"3.4","title":"Other Two-Level Implementations","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"dont-care-conditions","id":"3.5","title":"Don't-Care Conditions","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"tabulation-method","id":"3.6","title":"Tabulation Method (Quine-McCluskey)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"prime-implicants","id":"3.7","title":"Prime Implicants: Determination and Selection","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"design-procedure","id":"4.1","title":"Design Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"adders","id":"4.2","title":"Adders (Half Adder and Full Adder)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"subtractors","id":"4.3","title":"Subtractors (Half Subtractor and Full Subtractor)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"code-conversion","id":"4.4","title":"Code Conversion","unit":4,"unitTitle":"Combinational Logic"},{"slug":"analysis-procedure","id":"4.5","title":"Analysis Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multilevel-nand-nor","id":"4.6","title":"Multilevel NAND and NOR Circuits","unit":4,"unitTitle":"Combinational Logic"},{"slug":"xor-and-equivalence-functions","id":"4.7","title":"XOR and Equivalence Functions","unit":4,"unitTitle":"Combinational Logic"},{"slug":"binary-parallel-adder","id":"4.8","title":"Binary Parallel Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decimal-adder","id":"4.9","title":"Decimal Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"magnitude-comparator","id":"4.10","title":"Magnitude Comparator","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decoders","id":"4.11","title":"Decoders","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multiplexers","id":"4.12","title":"Multiplexers","unit":4,"unitTitle":"Combinational Logic"},{"slug":"flip-flops","id":"5.1","title":"Flip-Flops (SR, JK, D and T)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"triggering-of-flip-flops","id":"5.2","title":"Triggering of Flip-Flops","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"analysis-of-clocked-sequential-circuits","id":"5.3","title":"Analysis of Clocked Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"state-reduction-and-assignment","id":"5.4","title":"State Reduction and Assignment","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"flip-flop-excitation-tables","id":"5.5","title":"Flip-Flop Excitation Tables","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-procedure-sequential","id":"5.6","title":"Design Procedure for Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-of-counters","id":"5.7","title":"Design of Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-with-state-equations","id":"5.8","title":"Design with State Equations","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"registers","id":"5.9","title":"Registers","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"shift-registers","id":"5.10","title":"Shift Registers (SISO, SIPO, PISO, PIPO)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"ripple-counters","id":"5.11","title":"Ripple Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"synchronous-counters","id":"5.12","title":"Synchronous Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"timing-sequences","id":"5.13","title":"Timing Sequences and Timing Diagrams","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"}];</script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/quiz.js"></script>
+
+</body>
+</html>

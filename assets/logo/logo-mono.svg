@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-label="VBSPU BCA Digital Electronics Notes">
+  <g transform="translate(4 4)">
+    <rect width="64" height="64" rx="15" fill="#111827"/>
+    <path d="M15 12h38a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#FFFFFF"/>
+    <g fill="#6B7280">
+      <circle cx="16" cy="20" r="2.2"/><circle cx="16" cy="30" r="2.2"/>
+      <circle cx="16" cy="40" r="2.2"/><circle cx="16" cy="50" r="2.2"/>
+      <rect x="24" y="3" width="3.5" height="8" rx="1"/><rect x="32" y="3" width="3.5" height="8" rx="1"/>
+      <rect x="40" y="3" width="3.5" height="8" rx="1"/><rect x="48" y="3" width="3.5" height="8" rx="1"/>
+      <rect x="24" y="53" width="3.5" height="8" rx="1"/><rect x="32" y="53" width="3.5" height="8" rx="1"/>
+      <rect x="40" y="53" width="3.5" height="8" rx="1"/><rect x="48" y="53" width="3.5" height="8" rx="1"/>
+    </g>
+    <g fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 20h8a10 10 0 0 1 0 20h-8z"/><path d="M27 27h7M27 34h7"/>
+    </g>
+    <circle cx="39" cy="30" r="2" fill="#111827"/>
+  </g>
+  <text x="84" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#111827" letter-spacing=".5">VBSPU · BCA</text>
+  <text x="84" y="53" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="600" fill="#111827">Digital Electronics Notes</text>
+</svg>

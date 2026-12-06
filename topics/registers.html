@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-page="topic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registers — Unit 5 | VBSPU BCA Digital Electronics</title>
+<meta name="description" content="Registers store multi-bit words using a common clock. Parallel-load registers capture all bits simultaneously and are fundamental storage elements in digital systems.">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../assets/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/notebook.css">
+<link rel="stylesheet" href="../assets/css/diagrams.css">
+<link rel="stylesheet" href="../assets/css/extras.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1E1B4B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBSPU BCA Digital Electronics Notes">
+<meta property="og:title" content="Registers — Unit 5 | VBSPU BCA Digital Electronics">
+<meta property="og:description" content="Registers store multi-bit words using a common clock. Parallel-load registers capture all bits simultaneously and are fundamental storage elements in digital systems.">
+<meta property="og:image" content="../assets/logo/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="VBSPU BCA Digital Electronics Notes home">
+      <img class="brand-full brand-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+      <img class="brand-full brand-dark" src="../assets/logo/logo-dark.svg" alt="">
+      <img class="brand-icon" src="../assets/logo/logo-icon.svg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-menu" role="menu">
+    <a href="../pages/unit-1.html">
+      <span class="num">1</span>
+      <span>Unit 1 — Binary Systems<span class="menu-desc">6 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-2.html">
+      <span class="num">2</span>
+      <span>Unit 2 — Boolean Algebra and Logic Gates<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-3.html">
+      <span class="num">3</span>
+      <span>Unit 3 — Simplification of Boolean Functions<span class="menu-desc">7 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-4.html">
+      <span class="num">4</span>
+      <span>Unit 4 — Combinational Logic<span class="menu-desc">12 topics · 8 lectures</span></span>
+    </a>
+    <a href="../pages/unit-5.html">
+      <span class="num">5</span>
+      <span>Unit 5 — Sequential Logic, Registers and Counters<span class="menu-desc">13 topics · 8 lectures</span></span>
+    </a></div>
+      </div>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ</a>
+      <a href="../pages/quick-revision.html">Revision</a>
+      <a href="../pages/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      </button>
+      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-section">
+    <h2>Navigate</h2>
+    <div class="drawer-links">
+      <a href="../index.html">Home</a>
+      <a href="../pages/all-topics.html">All Topics</a>
+      <a href="../pages/important-questions.html">Important Questions</a>
+      <a href="../pages/mcq-practice.html">MCQ Practice</a>
+      <a href="../pages/quick-revision.html">Quick Revision</a>
+      <a href="../pages/bookmarks.html">Saved Topics</a>
+      <a href="../pages/about.html">About</a>
+    </div>
+  </div>
+  <div class="drawer-section">
+    <h2>Units</h2>
+    <div class="drawer-links"><a href="../pages/unit-1.html"><span class="num">1</span> Unit 1 — Binary Systems</a><a href="../pages/unit-2.html"><span class="num">2</span> Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html"><span class="num">3</span> Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html"><span class="num">4</span> Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html"><span class="num">5</span> Unit 5 — Sequential Logic, Registers and Counters</a></div>
+  </div>
+</div>
+
+<div class="modal search-modal" id="search-modal" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search-input" placeholder="Search units, topics, notes, formulas…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">Type to search across all content.</div>
+    </div>
+    <div class="search-foot"><span>↑↓ navigate</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<main id="main">
+<div class="wrap--reading" style="padding-top:var(--space-6)">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden>›</span>
+      <a href="../pages/unit-5.html">Unit 5</a><span aria-hidden>›</span>
+      <span>5.9 Registers</span>
+    </nav>
+  </div><div class="reading-shell">
+    
+<aside class="topic-rail" aria-label="Site navigation">
+  <div class="mobile-unit-nav">
+    <details>
+      <summary>All units</summary>
+      <div class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" aria-current="true">Unit 5 — Sequential Logic, Registers and Counters</a></div>
+    </details>
+  </div>
+  <div class="rail-card">
+    <h2>Units</h2>
+    <nav class="rail-links"><a href="../pages/unit-1.html" >Unit 1 — Binary Systems</a><a href="../pages/unit-2.html" >Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html" >Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html" >Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html" aria-current="true">Unit 5 — Sequential Logic, Registers and Counters</a></nav>
+  </div>
+  <div class="rail-card" data-unit-progress data-slugs="flip-flops,triggering-of-flip-flops,analysis-of-clocked-sequential-circuits,state-reduction-and-assignment,flip-flop-excitation-tables,design-procedure-sequential,design-of-counters,design-with-state-equations,registers,shift-registers,ripple-counters,synchronous-counters,timing-sequences">
+    <h2>This unit</h2>
+    <nav class="rail-links">
+      <a href="../topics/flip-flops.html" >5.1 Flip-Flops (SR, JK, D and T)</a><a href="../topics/triggering-of-flip-flops.html" >5.2 Triggering of Flip-Flops</a><a href="../topics/analysis-of-clocked-sequential-circuits.html" >5.3 Analysis of Clocked Sequential Circuits</a><a href="../topics/state-reduction-and-assignment.html" >5.4 State Reduction and Assignment</a><a href="../topics/flip-flop-excitation-tables.html" >5.5 Flip-Flop Excitation Tables</a><a href="../topics/design-procedure-sequential.html" >5.6 Design Procedure for Sequential Circuits</a><a href="../topics/design-of-counters.html" >5.7 Design of Counters</a><a href="../topics/design-with-state-equations.html" >5.8 Design with State Equations</a><a href="../topics/registers.html" >5.9 Registers</a><a href="../topics/shift-registers.html" >5.10 Shift Registers (SISO, SIPO, PISO, PIPO)</a><a href="../topics/ripple-counters.html" >5.11 Ripple Counters</a><a href="../topics/synchronous-counters.html" >5.12 Synchronous Counters</a><a href="../topics/timing-sequences.html" >5.13 Timing Sequences and Timing Diagrams</a>
+    </nav>
+    <div class="rail-progress">
+      <div class="rail-progress__label"><span>Progress</span><span data-progress-pct>0%</span></div>
+      <div class="read-progress__bar" role="progressbar" aria-label="Unit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    </div>
+  </div>
+  <div class="rail-card" data-overall-progress data-total="45">
+    <h2>Overall</h2>
+    <div class="rail-progress__label"><span>All topics</span><span data-progress-pct>0%</span></div>
+    <div class="read-progress__bar"><div data-progress-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+    <p style="margin-top:8px;font-size:.72rem;color:var(--color-ink-muted)" data-progress-label>0 of 45 complete</p>
+  </div>
+</aside>
+    <article class="topic-main topic-article notebook-page" data-article data-topic-slug="registers">
+      <header class="topic-header">
+        <div class="topic-header__meta">
+          <span class="unit-tab">Unit 5</span>
+          <span class="badge">5.9</span>
+          <span class="badge badge--outline">8 lectures</span>
+        </div>
+        <h1>Registers</h1>
+        <p class="topic-header__lead">Explain the function of a register.</p>
+        <div class="topic-actions">
+          <button class="btn btn--small btn--secondary" type="button" data-bookmark-topic="registers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span data-bookmark-label>Save</span>
+          </button>
+          <button class="btn btn--small btn--secondary" type="button" data-complete-topic="registers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span data-complete-label>Mark complete</span>
+          </button>
+          <button class="btn btn--small btn--ghost" type="button" data-print>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+        <div class="read-progress">
+          <div class="read-progress__bar"><div data-read-fill style="height:100%;width:0;background:linear-gradient(90deg,var(--color-accent-secondary),var(--color-accent-primary))"></div></div>
+          <div class="read-progress__label"><span>Reading progress</span><span data-read-pct>0%</span></div>
+        </div>
+      </header>
+
+      <section class="topic-section" id="objectives">
+        <h2><span class="sec-num">01</span> Learning objectives</h2>
+        <div class="objectives"><ul><li>Explain the function of a register.</li><li>Design a parallel-load register using D flip-flops.</li><li>Distinguish parallel load from serial load.</li></ul></div>
+      </section>
+
+      <section class="topic-section" id="definition">
+        <h2><span class="sec-num">02</span> Definition</h2>
+        <div class="definition-box"><strong>Definition — </strong>A register is a group of flip-flops that stores a multi-bit binary word and can load or output the word in parallel.</div>
+      </section>
+
+      <section class="topic-section" id="explanation">
+        <h2><span class="sec-num">03</span> Detailed explanation</h2>
+        <ol class="explanation-list"><li>An n-bit register uses n flip-flops sharing a common clock. Each flip-flop stores one bit. When the load signal is active, all bits are captured simultaneously on the clock edge; otherwise the register holds its value.</li><li>A simple parallel-load register connects each data input to a D flip-flop. For controlled loading, a 2-to-1 multiplexer or an enable input selects between the old value and the new data. The 74174 and 74374 are common octal D registers.</li><li>Registers are used for temporary data storage, operand storage in a CPU, pipeline stages, and interface buffering. A register file contains several registers with address-based read and write selection.</li><li>A shift register is a special register that moves bits from one flip-flop to the next. It can convert between serial and parallel data formats, generate delays, and perform multiplication or division by powers of two.</li></ol>
+      </section>
+      <section class="topic-section" id="concepts">
+        <h2><span class="sec-num">04</span> Important concepts</h2>
+        <div class="concept-chips"><span>n-bit storage</span><span>Common clock</span><span>Parallel load</span><span>Load enable</span><span>Register file</span><span>Shift register as a special case</span></div>
+      </section>
+      <section class="topic-section" id="formulas">
+        <h2><span class="sec-num">05</span> Formulas &amp; expressions</h2>
+        <dl class="formula-list">
+          <div class="formula-line">
+            <dt>Storage capacity</dt>
+            <dd>n flip-flops store n bits</dd>
+          </div>
+          <div class="formula-line">
+            <dt>D register</dt>
+            <dd>Q<sub>i(next)</sub> = D<sub>i</sub> when load = 1</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="topic-section" id="diagram">
+        <h2><span class="sec-num">06</span> Diagram</h2>
+        <figure class="diagram-card">
+          <div class="diagram-card__header">
+            <span class="diagram-card__label">Figure</span>
+            <h4 class="diagram-card__title">Four-bit parallel-load register</h4>
+          </div>
+          <div class="diagram-card__canvas" role="img" aria-label="Four D flip-flops with a common clock and load enable">
+            <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four D flip-flops sharing a clock to form a parallel-load register">
+  <defs>
+    <marker id="ar41" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+  <style>
+    .d-ink{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .d-thin{fill:none;stroke:var(--diagram-muted);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .d-accent{fill:none;stroke:var(--diagram-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .d-fill{fill:var(--diagram-fill);stroke:var(--diagram-ink);stroke-width:2}
+    .d-soft{fill:var(--diagram-paper);stroke:var(--diagram-muted);stroke-width:1.5}
+    .d-warmfill{fill:var(--diagram-warm);stroke:var(--diagram-accent);stroke-width:1.5}
+    .d-text{fill:var(--diagram-ink);font-family:var(--font-mono),monospace;font-size:14px;font-weight:500}
+    .d-small{fill:var(--diagram-muted);font-family:var(--font-sans),sans-serif;font-size:12px}
+    .d-title{fill:var(--diagram-ink);font-family:var(--font-serif),serif;font-size:17px;font-weight:700}
+    .d-wire{fill:none;stroke:var(--diagram-muted);stroke-width:2;stroke-linecap:round;marker-end:url(#ar41)}
+    .d-line{fill:none;stroke:var(--diagram-ink);stroke-width:2;stroke-linecap:round}
+    .d-dash{fill:none;stroke:var(--diagram-muted);stroke-width:1.4;stroke-dasharray:5 5}
+  </style>
+  
+  <text x="24" y="32" class="d-title" >Four-bit parallel-load register</text>
+  <text x="84" y="92" class="d-small" >D3</text><line x1="102" y1="96" x2="102" y2="124" class="d-line" /><rect x="66" y="124" width="80" height="104" rx="8" class="d-fill"/><text x="82" y="164" class="d-small" >DFF</text><text x="82" y="190" class="d-small" >Q3</text><line x1="106" y1="228" x2="106" y2="252" class="d-line" /><text x="98" y="270" class="d-small" >Q3</text><text x="212" y="92" class="d-small" >D2</text><line x1="230" y1="96" x2="230" y2="124" class="d-line" /><rect x="194" y="124" width="80" height="104" rx="8" class="d-fill"/><text x="210" y="164" class="d-small" >DFF</text><text x="210" y="190" class="d-small" >Q2</text><line x1="234" y1="228" x2="234" y2="252" class="d-line" /><text x="226" y="270" class="d-small" >Q2</text><text x="340" y="92" class="d-small" >D1</text><line x1="358" y1="96" x2="358" y2="124" class="d-line" /><rect x="322" y="124" width="80" height="104" rx="8" class="d-fill"/><text x="338" y="164" class="d-small" >DFF</text><text x="338" y="190" class="d-small" >Q1</text><line x1="362" y1="228" x2="362" y2="252" class="d-line" /><text x="354" y="270" class="d-small" >Q1</text><text x="468" y="92" class="d-small" >D0</text><line x1="486" y1="96" x2="486" y2="124" class="d-line" /><rect x="450" y="124" width="80" height="104" rx="8" class="d-fill"/><text x="466" y="164" class="d-small" >DFF</text><text x="466" y="190" class="d-small" >Q0</text><line x1="490" y1="228" x2="490" y2="252" class="d-line" /><text x="482" y="270" class="d-small" >Q0</text>
+  <line x1="66" y1="210" x2="578" y2="210" class="d-accent" /><text x="280" y="234" class="d-small" >common CLOCK</text>
+  <rect x="190" y="286" width="260" height="30" rx="6" class="d-warmfill"/><text x="220" y="306" class="d-small" >LOAD enables all bits together</text>
+
+</svg>
+          </div>
+          <figcaption class="diagram-card__caption"><strong>Explanation:</strong> All four bits are captured together on the active clock edge when the load enable is active.</figcaption>
+        </figure>
+      </section>
+      <section class="topic-section" id="truth-table">
+        <h2><span class="sec-num">07</span> Truth table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Load-enable behaviour</caption>
+            <thead><tr><th>Load</th><th>Clock</th><th>Qnext</th></tr></thead>
+            <tbody><tr><td>0</td><td>↑</td><td>Q (hold)</td></tr><tr><td>1</td><td>↑</td><td>D</td></tr><tr><td>X</td><td>No edge</td><td>Q (hold)</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="topic-section" id="solved-examples">
+        <h2><span class="sec-num">08</span> Step-by-step solved examples</h2>
+        
+        <div class="example-box">
+          <div class="example-box__head">Example 1</div>
+          <div class="example-box__body">
+            <p class="example-box__problem">A 4-bit register currently stores 1010. Load is 1 and D=0110 at the next clock edge. What is stored?</p>
+            <ol class="example-steps"><li>Load=1 enables parallel loading.</li><li>All D inputs are captured simultaneously.</li><li>The old value 1010 is replaced by 0110.</li></ol>
+            <div class="example-answer"><strong>Answer:</strong> The register stores 0110 after the clock edge.</div>
+          </div>
+        </div>
+      </section>
+      <section class="topic-section" id="applications">
+        <h2><span class="sec-num">09</span> Applications</h2>
+        <ul class="application-list"><li>CPU registers and accumulators</li><li>Pipeline and interface buffers</li><li>Configuration storage</li><li>Data transfer between modules</li></ul>
+      </section>
+      <section class="topic-section" id="advantages-limitations">
+        <h2><span class="sec-num">10</span> Advantages &amp; limitations</h2>
+        <div class="pros-cons">
+          <div class="pros"><h3>Advantages</h3><ul><li>Stores a whole word at once</li><li>Fast parallel access</li><li>Simple D flip-flop implementation</li></ul></div>
+          <div class="cons"><h3>Limitations</h3><ul><li>Needs one flip-flop per bit</li><li>Load control adds logic</li><li>Large registers consume area and power</li></ul></div>
+        </div>
+      </section>
+      <section class="topic-section" id="exam-points">
+        <h2><span class="sec-num">11</span> Important examination points</h2>
+        <div class="exam-points">
+          <ul><li>A register is a set of flip-flops with a common clock.</li><li>Parallel load writes all bits on one clock edge.</li><li>A shift register moves bits rather than loading them independently.</li><li>Register stores multiple bits.</li><li>Parallel load and clear controls.</li></ul>
+        </div>
+      </section>
+      <section class="topic-section" id="summary">
+        <h2><span class="sec-num">12</span> Short revision summary</h2>
+        <div class="revision-summary"><p>Registers store multi-bit words using a common clock. Parallel-load registers capture all bits simultaneously and are fundamental storage elements in digital systems.</p></div>
+      </section>
+      <section class="topic-section" id="practice">
+        <h2><span class="sec-num">13</span> Practice questions</h2>
+        <ol class="practice-list"><li>Draw a 4-bit parallel-load register.</li><li>Explain the role of the load enable.</li><li>Distinguish a register from a shift register.</li><li>Explain register with parallel load.</li></ol>
+      </section>
+      <section class="topic-section" id="mcqs">
+        <h2><span class="sec-num">14</span> MCQs with explanations</h2>
+        <div class="mcq-list">
+          <div class="mcq">
+              <p class="mcq__q">1. An 8-bit register stores how many bits?</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>1</span></div><div class="mcq__option"><span class="letter">B</span><span>4</span></div><div class="mcq__option"><span class="letter">C</span><span>8</span></div><div class="mcq__option"><span class="letter">D</span><span>16</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: C</strong> — One flip-flop per bit means an 8-bit register stores 8 bits.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">2. In a parallel-load register, all bits are loaded:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>One at a time</span></div><div class="mcq__option"><span class="letter">B</span><span>On the same clock edge</span></div><div class="mcq__option"><span class="letter">C</span><span>Only during reset</span></div><div class="mcq__option"><span class="letter">D</span><span>Without a clock</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — Parallel loading captures all data bits simultaneously.</div>
+              </details>
+            </div><div class="mcq">
+              <p class="mcq__q">3. A 4-bit register stores:</p>
+              <div class="mcq__options">
+                <div class="mcq__option"><span class="letter">A</span><span>1 bit</span></div><div class="mcq__option"><span class="letter">B</span><span>4 bits</span></div><div class="mcq__option"><span class="letter">C</span><span>8 bits</span></div><div class="mcq__option"><span class="letter">D</span><span>16 bits</span></div>
+              </div>
+              <details>
+                <summary>Show answer &amp; explanation</summary>
+                <div class="mcq__answer"><strong>Answer: B</strong> — 4-bit register stores 4 bits.</div>
+              </details>
+            </div>
+        </div>
+      </section><nav class="topic-nav" aria-label="Topic navigation"><a href="../topics/design-with-state-equations.html" rel="prev"><span>Previous</span>5.8 Design with State Equations</a><a href="../topics/shift-registers.html" rel="next"><span>Next</span>5.10 Shift Registers (SISO, SIPO, PISO, PIPO)</a></nav><span class="page-number">Unit 5 · Topic 5.9 · Registers</span></article>
+    
+<aside class="topic-toc" aria-label="Table of contents">
+  <div class="toc-card">
+    <h2>On this page</h2>
+    <nav class="toc-links"><a href="#objectives">Learning objectives</a><a href="#definition">Definition</a><a href="#explanation">Detailed explanation</a><a href="#concepts">Important concepts</a><a href="#formulas">Formulas</a><a href="#diagram">Diagram</a><a href="#truth-table">Truth table</a><a href="#solved-examples">Solved examples</a><a href="#applications">Applications</a><a href="#advantages-limitations">Advantages &amp; limitations</a><a href="#exam-points">Exam points</a><a href="#summary">Revision summary</a><a href="#practice">Practice questions</a><a href="#mcqs">MCQs</a></nav>
+  </div>
+</aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo/logo-full.svg" alt="VBSPU BCA Digital Electronics Notes">
+        <img class="logo-dark" src="../assets/logo/logo-dark.svg" alt="">
+        <p>A free, student-friendly Digital Electronics notebook for VBSPU BCA second-semester students. No login, no paywall, no ads — forever.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="../index.html">Home</a>
+        <a href="../pages/all-topics.html">All Topics</a>
+        <a href="../pages/important-questions.html">Important Questions</a>
+        <a href="../pages/mcq-practice.html">MCQ Practice</a>
+        <a href="../pages/quick-revision.html">Quick Revision</a>
+        <a href="../pages/bookmarks.html">Saved Topics</a>
+      </div>
+      <div class="footer-col">
+        <h2>Units</h2>
+        <a href="../pages/unit-1.html">Unit 1 — Binary Systems</a><a href="../pages/unit-2.html">Unit 2 — Boolean Algebra and Logic Gates</a><a href="../pages/unit-3.html">Unit 3 — Simplification of Boolean Functions</a><a href="../pages/unit-4.html">Unit 4 — Combinational Logic</a><a href="../pages/unit-5.html">Unit 5 — Sequential Logic, Registers and Counters</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="../pages/about.html">About &amp; Disclaimer</a>
+        <a href="https://github.com/Rg100152/digital-electronics-notes" rel="noopener">GitHub Repository</a>
+        <a href="../pages/about.html#license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Independent student-created educational resource. Not officially affiliated with or endorsed by VBSPU. Content licensed CC BY-NC-SA 4.0; code MIT.</p>
+      <p>© 2026 VBSPU BCA Digital Electronics Notes — forever free.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="toc-fab" type="button" data-toc-open aria-label="Open table of contents">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  Contents
+</button>
+<dialog class="modal" id="toc-dialog" aria-label="Table of contents">
+  <div class="search-panel">
+    <div class="search-bar"><strong>On this page</strong><button class="search-close" type="button" data-toc-close>Close</button></div>
+    <div class="search-results"><nav class="toc-links" id="toc-dialog-links"></nav></div>
+  </div>
+</dialog>
+<div id="toast-region" class="visually-hidden" aria-live="polite"></div>
+<script>window.SITE_TOPICS = [{"slug":"introduction-to-digital-computers","id":"1.1","title":"Introduction to Digital Computers and Digital Systems","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-numbers","id":"1.2","title":"Binary Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"number-base-conversion","id":"1.3","title":"Number Base Conversion","unit":1,"unitTitle":"Binary Systems"},{"slug":"octal-and-hexadecimal-numbers","id":"1.4","title":"Octal and Hexadecimal Numbers","unit":1,"unitTitle":"Binary Systems"},{"slug":"complements","id":"1.5","title":"Complements (1's, 2's, 9's and 10's)","unit":1,"unitTitle":"Binary Systems"},{"slug":"binary-codes","id":"1.6","title":"Binary Codes (BCD, Excess-3, Gray, ASCII)","unit":1,"unitTitle":"Binary Systems"},{"slug":"basic-definitions","id":"2.1","title":"Basic Definitions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"axiomatic-definition","id":"2.2","title":"Axiomatic Definition of Boolean Algebra","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"basic-theorems-and-properties","id":"2.3","title":"Basic Theorems and Properties","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"boolean-functions","id":"2.4","title":"Boolean Functions","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"canonical-and-standard-forms","id":"2.5","title":"Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"other-logic-operations","id":"2.6","title":"Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"digital-logic-gates","id":"2.7","title":"Digital Logic Gates","unit":2,"unitTitle":"Boolean Algebra and Logic Gates"},{"slug":"map-method","id":"3.1","title":"Map Method (K-Map for 2 to 6 Variables)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"pos-and-sop-simplification","id":"3.2","title":"POS and SOP Simplification","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"nand-and-nor-implementation","id":"3.3","title":"NAND and NOR Implementation","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"other-two-level-implementations","id":"3.4","title":"Other Two-Level Implementations","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"dont-care-conditions","id":"3.5","title":"Don't-Care Conditions","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"tabulation-method","id":"3.6","title":"Tabulation Method (Quine-McCluskey)","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"prime-implicants","id":"3.7","title":"Prime Implicants: Determination and Selection","unit":3,"unitTitle":"Simplification of Boolean Functions"},{"slug":"design-procedure","id":"4.1","title":"Design Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"adders","id":"4.2","title":"Adders (Half Adder and Full Adder)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"subtractors","id":"4.3","title":"Subtractors (Half Subtractor and Full Subtractor)","unit":4,"unitTitle":"Combinational Logic"},{"slug":"code-conversion","id":"4.4","title":"Code Conversion","unit":4,"unitTitle":"Combinational Logic"},{"slug":"analysis-procedure","id":"4.5","title":"Analysis Procedure","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multilevel-nand-nor","id":"4.6","title":"Multilevel NAND and NOR Circuits","unit":4,"unitTitle":"Combinational Logic"},{"slug":"xor-and-equivalence-functions","id":"4.7","title":"XOR and Equivalence Functions","unit":4,"unitTitle":"Combinational Logic"},{"slug":"binary-parallel-adder","id":"4.8","title":"Binary Parallel Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decimal-adder","id":"4.9","title":"Decimal Adder","unit":4,"unitTitle":"Combinational Logic"},{"slug":"magnitude-comparator","id":"4.10","title":"Magnitude Comparator","unit":4,"unitTitle":"Combinational Logic"},{"slug":"decoders","id":"4.11","title":"Decoders","unit":4,"unitTitle":"Combinational Logic"},{"slug":"multiplexers","id":"4.12","title":"Multiplexers","unit":4,"unitTitle":"Combinational Logic"},{"slug":"flip-flops","id":"5.1","title":"Flip-Flops (SR, JK, D and T)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"triggering-of-flip-flops","id":"5.2","title":"Triggering of Flip-Flops","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"analysis-of-clocked-sequential-circuits","id":"5.3","title":"Analysis of Clocked Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"state-reduction-and-assignment","id":"5.4","title":"State Reduction and Assignment","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"flip-flop-excitation-tables","id":"5.5","title":"Flip-Flop Excitation Tables","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-procedure-sequential","id":"5.6","title":"Design Procedure for Sequential Circuits","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-of-counters","id":"5.7","title":"Design of Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"design-with-state-equations","id":"5.8","title":"Design with State Equations","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"registers","id":"5.9","title":"Registers","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"shift-registers","id":"5.10","title":"Shift Registers (SISO, SIPO, PISO, PIPO)","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"ripple-counters","id":"5.11","title":"Ripple Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"synchronous-counters","id":"5.12","title":"Synchronous Counters","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"},{"slug":"timing-sequences","id":"5.13","title":"Timing Sequences and Timing Diagrams","unit":5,"unitTitle":"Sequential Logic, Registers and Counters"}];</script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/quiz.js"></script>
+
+</body>
+</html>

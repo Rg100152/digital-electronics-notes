@@ -1,0 +1,52 @@
+/* ============================================================
+   Print: a clean, ink-friendly study sheet
+   ============================================================ */
+
+@media print {
+  @page { margin: 16mm 14mm; }
+
+  :root {
+    --color-bg-paper: #fff;
+    --color-bg-surface: #f5f5f5;
+    --color-bg-elevated: #fff;
+    --color-ink-primary: #111;
+    --color-ink-secondary: #333;
+    --color-ink-muted: #666;
+    --color-accent-primary: #1E1B4B;
+    --color-accent-secondary: #5B21B6;
+    --color-border: #bbb;
+    --color-rule-line: #ddd;
+    --color-margin-line: #999;
+    --color-highlight-bg: #f4f4f4;
+  }
+
+  body {
+    background: #fff !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  .site-header, .mobile-drawer, .site-footer, .topic-rail, .topic-toc,
+  .toc-fab, .search-modal, .read-progress, .topic-actions, .topic-nav,
+  .skip-link, .topic-article::after, .topic-article::before,
+  .diagram-card__canvas::after, .copy-btn, .no-print { display: none !important; }
+
+  .reading-shell { display: block; width: 100%; margin: 0; }
+  .topic-article {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: #fff;
+  }
+  .topic-header h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; break-after: avoid; }
+  h3 { font-size: 12pt; break-after: avoid; }
+  .topic-section { break-inside: auto; padding-top: 12pt; }
+  .definition-box, .sticky-note, .example-box, .mcq, .diagram-card,
+  .pros-cons > div, .revision-summary { break-inside: avoid; }
+  .topic-article a { color: #111; text-decoration: none; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 8pt; }
+  .diagram-card__canvas svg { width: 80% !important; max-width: 100% !important; }
+  .mcq details { display: none; }
+  .page-number { content: counter(page); }
+}

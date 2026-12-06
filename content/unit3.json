@@ -1,0 +1,1116 @@
+{
+  "unit": 3,
+  "title": "Simplification of Boolean Functions",
+  "slug": "simplification-of-boolean-functions",
+  "lectures": 8,
+  "description": "Reduce Boolean expressions using Karnaugh maps, tabulation, don't-care conditions and universal-gate implementations.",
+  "intro": "Simplification lowers cost and delay by reducing the number of gates and literals needed to realise a function. This unit develops both visual and tabular methods and shows how every result can be built with NAND or NOR gates.",
+  "topics": [
+    {
+      "id": "3.1",
+      "slug": "map-method",
+      "title": "Map Method (K-Map for 2 to 6 Variables)",
+      "objectives": [
+        "Construct a Karnaugh map from a truth table or minterm list.",
+        "Group adjacent 1s in sizes 1, 2, 4, 8 and larger powers of two.",
+        "Read a simplified SOP expression from a K-map."
+      ],
+      "definition": "A Karnaugh map is a rectangular arrangement of truth-table cells in Gray-code order, used to identify adjacent minterms that can be combined into simpler product terms.",
+      "explanation": [
+        "A K-map places minterms so that horizontally or vertically adjacent cells differ in exactly one variable. Grouping adjacent 1s therefore removes that changing variable. Cells on opposite edges are also adjacent, so the map behaves like a torus.",
+        "A group may contain 1, 2, 4, 8, 16 or any power of two cells. A group of two removes one variable, a group of four removes two, and a group of eight removes three. Groups may overlap, and every 1 must be covered at least once. Larger groups are preferred because they give fewer literals.",
+        "For a two-variable function, the map has 4 cells. For three variables it has 8 cells, and for four variables it has 16 cells. A five-variable map uses two 4\u00d74 maps, and a six-variable map uses four 4\u00d74 maps; corresponding cells across maps are adjacent when they differ in the extra variables.",
+        "To read the result, identify the variables that stay constant within each group. If a variable is 1 throughout the group, write it uncomplemented. If it is 0 throughout, write it complemented. If it changes, omit it. OR all group terms to obtain simplified SOP."
+      ],
+      "concepts": [
+        "Gray-code cell ordering",
+        "Wrap-around adjacency",
+        "Group sizes as powers of two",
+        "Overlapping groups",
+        "SOP from 1-cells"
+      ],
+      "formulas": [
+        {
+          "label": "Group of 2^k cells",
+          "html": "removes k variables"
+        },
+        {
+          "label": "Four-variable map",
+          "html": "16 cells arranged 4\u00d74"
+        }
+      ],
+      "diagram": {
+        "type": "kmap",
+        "title": "Three-variable K-map with a group of four",
+        "alt": "A three-variable Karnaugh map with cells 0, 1, 3 and 2 grouped to simplify the function",
+        "caption": "The four-cell group covers all cells where A is 0, so the simplified term is A\u2032."
+      },
+      "truthTable": {
+        "caption": "Minterms for F(A,B,C) = \u03a3m(0,1,2,3,5)",
+        "head": [
+          "A",
+          "B",
+          "C",
+          "Minterm",
+          "F"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "m0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "m1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "m2",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "m3",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "m4",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "m5",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "m6",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "m7",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Simplify F(A,B,C) = \u03a3m(0,1,2,3,5) using a K-map.",
+          "steps": [
+            "Place 1s in cells 0,1,2,3 and 5.",
+            "Group cells 0,1,2,3: this is the entire A=0 row, giving A\u2032.",
+            "Group cells 1 and 5 vertically: B=0 and C=1 remain, giving B\u2032C.",
+            "Cover every 1 with the two groups."
+          ],
+          "answer": "F = A\u2032 + B\u2032C."
+        }
+      ],
+      "applications": [
+        "Manual simplification of up to six-variable functions",
+        "Preparing minimal two-level circuits",
+        "Checking algebraic simplification"
+      ],
+      "advantages": [
+        "Visual grouping is quick",
+        "Good for small functions",
+        "Makes don't-care use intuitive"
+      ],
+      "limitations": [
+        "Becomes difficult above four variables",
+        "No simple guarantee of the absolute minimum cover",
+        "Human error is common with wrap-around groups"
+      ],
+      "examPoints": [
+        "Label rows and columns in Gray-code order, not binary order.",
+        "A group of four removes two variables.",
+        "Every 1 must be covered; overlap is allowed and often useful.",
+        "K-map cells follow Gray code order.",
+        "Group sizes must be powers of 2."
+      ],
+      "summary": "The K-map arranges minterms by Gray code. Grouping adjacent 1s in powers of two removes changing variables and yields a simplified SOP expression.",
+      "practiceQuestions": [
+        "Simplify \u03a3m(0,1,4,5) on a three-variable K-map.",
+        "Draw a four-variable K-map and mark the cells for m0,m1,m4,m5.",
+        "Explain why wrap-around adjacency is valid.",
+        "Simplify F = \u03a3m(0,1,2,3,4,5) using a 3-variable K-map."
+      ],
+      "mcqs": [
+        {
+          "q": "A K-map group of four cells eliminates how many variables?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "B",
+          "explanation": "A group of 2^k cells removes k variables; 4 = 2^2 removes two."
+        },
+        {
+          "q": "K-map columns are arranged in which code order?",
+          "options": [
+            "Binary",
+            "BCD",
+            "Gray",
+            "Excess-3"
+          ],
+          "answer": "C",
+          "explanation": "Gray-code ordering ensures adjacent cells differ in only one variable."
+        },
+        {
+          "q": "In a 4-variable K-map, max group size is:",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": "D",
+          "explanation": "All 16 cells can be grouped if all are 1."
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "slug": "pos-and-sop-simplification",
+      "title": "POS and SOP Simplification",
+      "objectives": [
+        "Simplify a function in sum-of-products form using the 1s of a K-map.",
+        "Simplify a function in product-of-sums form using the 0s of a K-map.",
+        "Convert between the two simplified forms when required."
+      ],
+      "definition": "SOP simplification combines 1-cells into product terms and ORs them, while POS simplification combines 0-cells into sum terms and ANDs them.",
+      "explanation": [
+        "For SOP, place 1s in the K-map, group the 1s, and read each group as a product of literals. The final function is the OR of all group terms. SOP is convenient for AND-OR and NAND-NAND implementations.",
+        "For POS, group the 0s instead. Each group yields a sum term in which a variable that is 0 throughout is written uncomplemented and a variable that is 1 throughout is written complemented. The final function is the AND of all group terms.",
+        "POS is often useful when the number of 0s is much smaller than the number of 1s, or when a NOR-NOR implementation is desired. The same function may need fewer gates in one form than the other.",
+        "You can convert a simplified SOP to POS by complementing twice and applying De Morgan, or by mapping the 0s directly. Always verify the final expression against the original truth table, especially after using don't-care terms."
+      ],
+      "concepts": [
+        "SOP from 1-cells",
+        "POS from 0-cells",
+        "Reading complemented variables correctly",
+        "Choosing the cheaper form",
+        "De Morgan conversion"
+      ],
+      "formulas": [
+        {
+          "label": "Canonical SOP",
+          "html": "F = \u03a3m(1,2,3)"
+        },
+        {
+          "label": "Canonical POS",
+          "html": "F = \u03a0M(0)"
+        },
+        {
+          "label": "De Morgan conversion",
+          "html": "F = (F\u2032)\u2032"
+        }
+      ],
+      "diagram": {
+        "type": "sop-pos",
+        "title": "SOP and POS grouping on the same K-map",
+        "alt": "A Karnaugh map showing 1-cell groups for SOP and 0-cell groups for POS",
+        "caption": "Grouping ones produces product terms joined by OR; grouping zeroes produces sum terms joined by AND."
+      },
+      "truthTable": {
+        "caption": "A function with one zero and three ones",
+        "head": [
+          "A",
+          "B",
+          "F"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Simplify F(A,B) = \u03a3m(1,2,3) in both SOP and POS.",
+          "steps": [
+            "SOP: group m1 and m3 to get B; group m2 and m3 to get A. So F = A+B.",
+            "POS: the only 0 is m0. The maxterm is A+B.",
+            "Both forms are identical here: F = A+B."
+          ],
+          "answer": "F = A+B in both SOP and POS."
+        }
+      ],
+      "applications": [
+        "Selecting NAND or NOR implementation",
+        "Reducing gate count",
+        "Matching a required circuit form"
+      ],
+      "advantages": [
+        "SOP maps naturally to AND-OR logic",
+        "POS maps naturally to OR-AND logic",
+        "Choosing the smaller grouping can reduce cost"
+      ],
+      "limitations": [
+        "POS reading is more error-prone",
+        "Both forms may require many literals",
+        "Conversion can introduce errors"
+      ],
+      "examPoints": [
+        "SOP groups 1s; POS groups 0s.",
+        "In POS, a variable that is 0 in the group is uncomplemented.",
+        "A K-map of 0s gives F directly in POS, not F\u2032.",
+        "SOP groups 1s; POS groups 0s.",
+        "Choose the form with fewer gates."
+      ],
+      "summary": "SOP groups the 1s and ORs product terms. POS groups the 0s and ANDs sum terms. Select the form that produces fewer or simpler groups.",
+      "practiceQuestions": [
+        "Convert F = \u03a3m(0,1,2) to simplified POS.",
+        "Simplify F = \u03a0M(0,3) for two variables.",
+        "Explain how to read a POS term from a group of 0s.",
+        "Convert a given SOP to POS."
+      ],
+      "mcqs": [
+        {
+          "q": "POS simplification groups which K-map cells?",
+          "options": [
+            "1s",
+            "0s",
+            "Don't cares only",
+            "All cells"
+          ],
+          "answer": "B",
+          "explanation": "Product-of-sums is obtained by grouping the 0-cells."
+        },
+        {
+          "q": "A variable that remains 1 throughout a POS group is written:",
+          "options": [
+            "Uncomplemented",
+            "Complemented",
+            "Omitted",
+            "As 1"
+          ],
+          "answer": "B",
+          "explanation": "In POS, a constant 1 becomes a complemented literal within the sum term."
+        },
+        {
+          "q": "POS is a product of:",
+          "options": [
+            "Minterms",
+            "Maxterms",
+            "Literals",
+            "Implicants"
+          ],
+          "answer": "B",
+          "explanation": "POS = product of maxterms (sum terms)."
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "slug": "nand-and-nor-implementation",
+      "title": "NAND and NOR Implementation",
+      "objectives": [
+        "Convert an SOP expression into a NAND-NAND circuit.",
+        "Convert a POS expression into a NOR-NOR circuit.",
+        "Use bubble pushing to redraw a circuit with universal gates."
+      ],
+      "definition": "NAND and NOR implementation is the realisation of a Boolean function using only NAND gates or only NOR gates, which are universal gates.",
+      "explanation": [
+        "A two-level AND-OR SOP circuit can be converted to NAND-NAND by replacing each AND and the final OR with NAND gates. The NAND-NAND structure is equivalent because the output inversion of the first-level NANDs cancels the inversion implied by the final NAND.",
+        "A two-level OR-AND POS circuit can be converted to NOR-NOR. The first level uses NOR gates to form inverted sums, and the second level NOR combines them. The double inversion produces the required POS function.",
+        "Bubble pushing is a graphical technique. An inversion bubble may be moved along a wire, and a bubbled input can be converted to an equivalent gate type by De Morgan's laws. For example, an AND gate with inverted inputs is equivalent to a NOR gate.",
+        "When only NAND gates are available, an inverter is made by tying both inputs of a NAND together. A multi-input AND can be made by NAND followed by an inverter. The designer should count gate levels and fan-in limits, because a high fan-in may require a tree of gates."
+      ],
+      "concepts": [
+        "NAND-NAND equals AND-OR",
+        "NOR-NOR equals OR-AND",
+        "Bubble pushing",
+        "De Morgan gate equivalences",
+        "Fan-in and gate-level limits"
+      ],
+      "formulas": [
+        {
+          "label": "SOP as NAND-NAND",
+          "html": "F = AB + CD = ((AB)\u2032\u00b7(CD)\u2032)\u2032"
+        },
+        {
+          "label": "POS as NOR-NOR",
+          "html": "F = (A+B)(C+D) = ((A+B)\u2032+(C+D)\u2032)\u2032"
+        }
+      ],
+      "diagram": {
+        "type": "nand-nor",
+        "title": "Two-level NAND and NOR implementations",
+        "alt": "A NAND-NAND circuit for an SOP function and a NOR-NOR circuit for a POS function",
+        "caption": "NAND-NAND is the universal-gate form of AND-OR, while NOR-NOR is the universal-gate form of OR-AND."
+      },
+      "truthTable": {
+        "caption": "Verification of NAND-NAND equivalence for F = AB + CD",
+        "head": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "AB",
+          "CD",
+          "F",
+          "NAND form"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Implement F = AB + CD using only NAND gates.",
+          "steps": [
+            "Use one NAND for AB: N1 = (AB)\u2032.",
+            "Use one NAND for CD: N2 = (CD)\u2032.",
+            "Feed N1 and N2 into a final NAND: F = (N1\u00b7N2)\u2032 = AB + CD by De Morgan."
+          ],
+          "answer": "The circuit needs three two-input NAND gates and no other gate type."
+        }
+      ],
+      "applications": [
+        "CMOS and TTL chip design",
+        "Reducing the number of IC types on a board",
+        "Implementing SOP/POS directly with universal gates"
+      ],
+      "advantages": [
+        "Only one gate type is needed",
+        "NAND/NOR are efficient in many logic families",
+        "Bubble pushing simplifies conversion"
+      ],
+      "limitations": [
+        "Inverters may be needed for single literals",
+        "Large fan-in gates must be built as trees",
+        "Multi-level forms can increase delay"
+      ],
+      "examPoints": [
+        "NAND-NAND realises SOP; NOR-NOR realises POS.",
+        "Tie NAND inputs together to invert.",
+        "Apply De Morgan carefully when pushing bubbles.",
+        "NAND-NAND realises SOP; NOR-NOR realises POS.",
+        "Push bubbles using De Morgan."
+      ],
+      "summary": "Any SOP can be built as NAND-NAND and any POS as NOR-NOR. Bubble pushing and De Morgan's laws make the conversion systematic.",
+      "practiceQuestions": [
+        "Convert F = AB + A\u2032C to NAND-NAND form.",
+        "Draw a NOR-NOR implementation of F = (A+B)(C+D).",
+        "Explain how a NAND gate can act as an inverter.",
+        "Convert an AND-OR circuit to NAND-NAND."
+      ],
+      "mcqs": [
+        {
+          "q": "A two-level NAND-NAND circuit implements which form?",
+          "options": [
+            "POS",
+            "SOP",
+            "Only XOR",
+            "Only XNOR"
+          ],
+          "answer": "B",
+          "explanation": "NAND-NAND is equivalent to AND-OR, which implements sum-of-products."
+        },
+        {
+          "q": "A NOR-NOR circuit is the universal-gate form of:",
+          "options": [
+            "SOP",
+            "POS",
+            "Gray code",
+            "Binary addition"
+          ],
+          "answer": "B",
+          "explanation": "NOR-NOR corresponds to OR-AND, the product-of-sums form."
+        },
+        {
+          "q": "Universal gate pair for SOP is:",
+          "options": [
+            "NOR-NOR",
+            "NAND-NAND",
+            "AND-OR",
+            "OR-AND"
+          ],
+          "answer": "B",
+          "explanation": "NAND-NAND implements SOP."
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "slug": "other-two-level-implementations",
+      "title": "Other Two-Level Implementations",
+      "objectives": [
+        "Identify AND-OR, OR-AND, AND-OR-INVERT and OR-AND-INVERT structures.",
+        "Relate two-level forms to SOP and POS expressions.",
+        "Choose a two-level form based on available gates and output polarity."
+      ],
+      "definition": "A two-level implementation is a logic circuit in which every path from input to output passes through at most two gate levels.",
+      "explanation": [
+        "The four common two-level forms are AND-OR, OR-AND, NAND-NAND and NOR-NOR. AND-OR realises SOP, OR-AND realises POS, NAND-NAND realises SOP with inverted gates, and NOR-NOR realises POS with inverted gates.",
+        "AND-OR-INVERT (AOI) produces the complement of an SOP expression. OR-AND-INVERT (OAI) produces the complement of a POS expression. These forms are common inside standard cells and compound gates because they can implement several literals with a single gate structure.",
+        "A two-level circuit has a short and predictable delay, which is attractive for high-speed design. However, the number of inputs per gate can become large. If the required fan-in is unavailable, the function must be factored into a multi-level circuit, trading extra delay for feasible gates.",
+        "The choice of form depends on the gates available, the required output polarity, the number of literals, and timing constraints. Two functions that are logically equivalent may have very different costs in different two-level forms."
+      ],
+      "concepts": [
+        "AND-OR and OR-AND",
+        "AOI and OAI compound gates",
+        "Output polarity",
+        "Fan-in constraints",
+        "Two-level versus multi-level delay"
+      ],
+      "formulas": [
+        {
+          "label": "AOI output",
+          "html": "Y = (AB + CD)\u2032"
+        },
+        {
+          "label": "OAI output",
+          "html": "Y = ((A+B)(C+D))\u2032"
+        },
+        {
+          "label": "AND-OR",
+          "html": "Y = AB + CD"
+        }
+      ],
+      "diagram": {
+        "type": "two-level",
+        "title": "Four standard two-level circuit forms",
+        "alt": "Block diagrams of AND-OR, OR-AND, NAND-NAND and NOR-NOR networks",
+        "caption": "The first level combines literals; the second level combines the first-level results. The gate type determines the resulting expression form."
+      },
+      "truthTable": null,
+      "solvedExamples": [
+        {
+          "problem": "Realise F = (A+B)(C+D) with a single AOI-style compound gate if possible.",
+          "steps": [
+            "The expression is a POS form.",
+            "An OR-AND-INVERT gate forms the complement of a POS.",
+            "Use an OAI gate and invert its output, or use a NOR-NOR structure."
+          ],
+          "answer": "Use an OAI gate followed by an inverter, or implement the POS directly as NOR-NOR."
+        }
+      ],
+      "applications": [
+        "Standard-cell library design",
+        "High-speed combinational paths",
+        "Complex gates in CMOS"
+      ],
+      "advantages": [
+        "Short and predictable delay",
+        "Direct mapping from SOP/POS",
+        "Compound gates reduce transistor count"
+      ],
+      "limitations": [
+        "Large fan-in may be impractical",
+        "AOI/OAI output is inverted",
+        "Multi-level factoring may be needed"
+      ],
+      "examPoints": [
+        "Know the four two-level forms and their expressions.",
+        "AOI and OAI produce inverted outputs.",
+        "A two-level form has at most two gate levels from any input to output.",
+        "AOI and OAI are inverted two-level forms.",
+        "Compare gate counts for optimal design."
+      ],
+      "summary": "Two-level forms include AND-OR, OR-AND, NAND-NAND and NOR-NOR, plus their inverted AOI/OAI variants. They are fast but may hit fan-in limits.",
+      "practiceQuestions": [
+        "List the four standard two-level forms.",
+        "What is the output of an AOI gate driven by AB and CD?",
+        "When would you prefer a multi-level circuit?",
+        "Implement F = AB + CD using AOI."
+      ],
+      "mcqs": [
+        {
+          "q": "An AND-OR-INVERT gate implements:",
+          "options": [
+            "AB + CD",
+            "(AB + CD)\u2032",
+            "(A+B)(C+D)",
+            "A\u2295B"
+          ],
+          "answer": "B",
+          "explanation": "AOI stands for AND-OR-INVERT, so it complements the sum-of-products."
+        },
+        {
+          "q": "Which form directly implements POS?",
+          "options": [
+            "AND-OR",
+            "OR-AND",
+            "NAND-NAND",
+            "Buffer chain"
+          ],
+          "answer": "B",
+          "explanation": "OR-AND is the direct two-level form of product-of-sums."
+        },
+        {
+          "q": "AOI stands for:",
+          "options": [
+            "AND-OR-Invert",
+            "OR-AND-Invert",
+            "AND-OR-Implement",
+            "None"
+          ],
+          "answer": "A",
+          "explanation": "AOI = AND-OR-Invert."
+        }
+      ]
+    },
+    {
+      "id": "3.5",
+      "slug": "dont-care-conditions",
+      "title": "Don't-Care Conditions",
+      "objectives": [
+        "Identify don't-care input combinations in a truth table.",
+        "Use X cells to form larger K-map groups.",
+        "Write a simplified expression that remains valid for all defined inputs."
+      ],
+      "definition": "A don't-care condition is an input combination for which the output is not specified, because that combination cannot occur or its output does not matter.",
+      "explanation": [
+        "Don't-care conditions are marked X in a truth table or K-map. Since the output is irrelevant for those inputs, the designer may treat each X as 0 or 1, whichever gives a simpler expression.",
+        "The key rule is that an X may be included in a group only if it helps enlarge the group. It does not have to be covered, and it must never be used to change a defined 1 or 0. After simplification, the chosen value of X is determined by the surrounding groups.",
+        "Don't-care conditions commonly arise when not all input codes are used. For example, a BCD input never takes the six codes 1010 through 1111. These six codes can be treated as don't cares in a BCD-to-seven-segment decoder.",
+        "Using don't cares can substantially reduce gate count, but it can also make a circuit less safe if an invalid input later occurs. In safety-critical systems, the designer may deliberately define the unused states to force a safe output."
+      ],
+      "concepts": [
+        "X entries in truth tables",
+        "Optional use in K-map groups",
+        "Unused input codes",
+        "Safety implications",
+        "Defined versus undefined behaviour"
+      ],
+      "formulas": [
+        {
+          "label": "Function with don't cares",
+          "html": "F(A,B,C) = \u03a3m(1,3) + d(5,7)"
+        }
+      ],
+      "diagram": {
+        "type": "dont-care",
+        "title": "Using don't-care cells to enlarge a group",
+        "alt": "A K-map where an X cell joins a group of ones to create a larger group",
+        "caption": "The X is treated as 1 only because it lets the group grow from two cells to four, reducing the literal count."
+      },
+      "truthTable": {
+        "caption": "BCD input codes with don't-care outputs",
+        "head": [
+          "Decimal",
+          "A",
+          "B",
+          "C",
+          "D",
+          "Output"
+        ],
+        "rows": [
+          [
+            "0-9",
+            "0\u20131",
+            "0\u20131",
+            "0\u20131",
+            "0\u20131",
+            "Defined"
+          ],
+          [
+            "10",
+            "1",
+            "0",
+            "1",
+            "0",
+            "X"
+          ],
+          [
+            "11",
+            "1",
+            "0",
+            "1",
+            "1",
+            "X"
+          ],
+          [
+            "12",
+            "1",
+            "1",
+            "0",
+            "0",
+            "X"
+          ],
+          [
+            "13",
+            "1",
+            "1",
+            "0",
+            "1",
+            "X"
+          ],
+          [
+            "14",
+            "1",
+            "1",
+            "1",
+            "0",
+            "X"
+          ],
+          [
+            "15",
+            "1",
+            "1",
+            "1",
+            "1",
+            "X"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Simplify F(A,B,C) = \u03a3m(1,3) + d(5,7).",
+          "steps": [
+            "Place 1s at 1 and 3, and X at 5 and 7.",
+            "Group 1,3,5,7 as the entire C=1 half of the map.",
+            "The group gives C, because A and B change."
+          ],
+          "answer": "F = C. The don't-care cells 5 and 7 were used as 1s."
+        }
+      ],
+      "applications": [
+        "BCD and seven-segment decoders",
+        "Unused state handling in state machines",
+        "Reducing logic in address decoders"
+      ],
+      "advantages": [
+        "Can greatly reduce gate count",
+        "Matches real systems where some inputs never occur",
+        "Gives the designer useful freedom"
+      ],
+      "limitations": [
+        "Invalid input may produce an unexpected output",
+        "Not safe for all fault conditions",
+        "Documentation must clearly state the assumptions"
+      ],
+      "examPoints": [
+        "X may be 0 or 1, but only to simplify groups.",
+        "An X does not have to be included in any group.",
+        "Never change a defined output to a don't care.",
+        "Don't-cares can be treated as 0 or 1 to enlarge groups.",
+        "They need not be covered."
+      ],
+      "summary": "Don't-care conditions are optional truth-table entries. Treating an X as 1 or 0 can enlarge a group and reduce the circuit, provided all defined outputs remain correct.",
+      "practiceQuestions": [
+        "Simplify \u03a3m(0,2) + d(1,3) for two variables.",
+        "Why are BCD codes 10\u201315 often don't cares?",
+        "Give one risk of using don't cares.",
+        "Simplify with don't-cares X for minterms 10-15."
+      ],
+      "mcqs": [
+        {
+          "q": "In a K-map, a don't-care cell is written as:",
+          "options": [
+            "0",
+            "1",
+            "X",
+            "Z"
+          ],
+          "answer": "C",
+          "explanation": "X marks an input combination whose output is not specified."
+        },
+        {
+          "q": "A don't-care term may be used in a group:",
+          "options": [
+            "Only if it increases group size",
+            "Only if output is 0",
+            "Always",
+            "Never"
+          ],
+          "answer": "A",
+          "explanation": "Don't cares are optional and are used when they help create a larger group."
+        },
+        {
+          "q": "A don't-care is denoted by:",
+          "options": [
+            "0",
+            "1",
+            "X",
+            "Z"
+          ],
+          "answer": "C",
+          "explanation": "Don't-care is written as X."
+        }
+      ]
+    },
+    {
+      "id": "3.6",
+      "slug": "tabulation-method",
+      "title": "Tabulation Method (Quine-McCluskey)",
+      "objectives": [
+        "Convert a minterm list into binary and group terms by the number of 1s.",
+        "Combine terms that differ in exactly one bit.",
+        "Construct a prime implicant chart and select a minimal cover."
+      ],
+      "definition": "The Quine-McCluskey tabulation method is a systematic procedure for simplifying Boolean functions by repeatedly combining terms that differ in exactly one bit.",
+      "explanation": [
+        "Write every minterm as a binary number with the same number of bits. Group the terms by the number of 1s they contain. Terms in adjacent groups can differ by only one bit, so compare every term with terms in the next group.",
+        "When two terms differ in exactly one bit, combine them and replace that bit with a dash. For example, 0101 and 0111 combine to 01\u22121. Mark both original terms as used. Repeat the process on the new combined terms until no further combinations are possible.",
+        "The terms that cannot be combined further are prime implicants. Build a chart with prime implicants as rows and original minterms as columns. A cross indicates that a prime implicant covers a minterm. Essential prime implicants cover a minterm that no other prime implicant covers.",
+        "Select all essential prime implicants first, then choose additional prime implicants to cover the remaining minterms with the fewest terms and literals. Petrick's method can be used for difficult cases. The tabulation method is more suitable for programming than a K-map, but it is longer by hand."
+      ],
+      "concepts": [
+        "Binary minterm representation",
+        "Grouping by number of 1s",
+        "Dash notation for combined bits",
+        "Prime implicants",
+        "Essential prime implicants",
+        "Prime implicant chart"
+      ],
+      "formulas": [
+        {
+          "label": "Combining rule",
+          "html": "XY + XY\u2032 = X"
+        },
+        {
+          "label": "Dash representation",
+          "html": "0101 + 0111 \u2192 01\u22121"
+        }
+      ],
+      "diagram": {
+        "type": "quine-mccluskey",
+        "title": "Quine-McCluskey tabulation and prime implicant chart",
+        "alt": "A table showing minterms combined into prime implicants and a chart covering minterms",
+        "caption": "Uncombined terms become prime implicants. The chart shows which prime implicants cover each original minterm."
+      },
+      "truthTable": {
+        "caption": "Minterm coverage example for F = \u03a3m(0,1,2,3,5)",
+        "head": [
+          "Prime implicant",
+          "0",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "rows": [
+          [
+            "A\u2032",
+            "\u2713",
+            "\u2713",
+            "\u2713",
+            "\u2713",
+            ""
+          ],
+          [
+            "B\u2032C",
+            "",
+            "\u2713",
+            "",
+            "",
+            "\u2713"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Simplify F(A,B,C) = \u03a3m(0,1,2,3,5) by tabulation.",
+          "steps": [
+            "Group: m0=000, m1=001, m2=010, m3=011, m5=101.",
+            "Combine 000+001\u219200\u2212 and 010+011\u219201\u2212; 001+011\u21920\u22121; 001+101\u2192\u221201.",
+            "Combine 00\u2212+01\u2212\u21920\u2212\u2212 (covers 0,1,2,3). No further combination with \u221201.",
+            "Prime implicants: 0\u2212\u2212 = A\u2032 and \u221201 = B\u2032C."
+          ],
+          "answer": "F = A\u2032 + B\u2032C."
+        }
+      ],
+      "applications": [
+        "Computer-aided logic minimisation",
+        "Functions with many variables",
+        "Teaching systematic prime-implicant selection"
+      ],
+      "advantages": [
+        "Systematic and programmable",
+        "Handles many variables better than K-maps",
+        "Clearly identifies all prime implicants"
+      ],
+      "limitations": [
+        "Very long by hand",
+        "The number of terms can explode",
+        "Selection can require Petrick's method"
+      ],
+      "examPoints": [
+        "Combine only terms that differ in exactly one bit.",
+        "A term that cannot combine is a prime implicant.",
+        "Select essential prime implicants before optional ones.",
+        "Quine-McCluskey is systematic for many variables.",
+        "Combine terms differing in one bit."
+      ],
+      "summary": "Quine-McCluskey repeatedly combines minterms differing in one bit. The remaining terms are prime implicants; a coverage chart selects a minimal set.",
+      "practiceQuestions": [
+        "Apply tabulation to \u03a3m(0,1,2,5,6,7).",
+        "What is a prime implicant?",
+        "Why is a prime implicant chart needed?",
+        "Apply Quine-McCluskey to 4-variable function."
+      ],
+      "mcqs": [
+        {
+          "q": "Two binary terms can be combined if they differ in:",
+          "options": [
+            "All bits",
+            "Exactly one bit",
+            "Exactly two bits",
+            "No bits"
+          ],
+          "answer": "B",
+          "explanation": "The combining theorem removes the single variable that changes."
+        },
+        {
+          "q": "A term that cannot be combined further is called a:",
+          "options": [
+            "Minterm",
+            "Maxterm",
+            "Prime implicant",
+            "Don't care"
+          ],
+          "answer": "C",
+          "explanation": "Prime implicants are the largest possible groups that cannot be combined further."
+        },
+        {
+          "q": "Quine-McCluskey produces:",
+          "options": [
+            "Truth table",
+            "Prime implicants",
+            "K-map",
+            "Logic diagram"
+          ],
+          "answer": "B",
+          "explanation": "It yields prime implicants systematically."
+        }
+      ]
+    },
+    {
+      "id": "3.7",
+      "slug": "prime-implicants",
+      "title": "Prime Implicants: Determination and Selection",
+      "objectives": [
+        "Define implicant, prime implicant and essential prime implicant.",
+        "Determine essential prime implicants from a coverage chart.",
+        "Select a minimal cover for the remaining minterms."
+      ],
+      "definition": "An implicant is a product term that implies the function; a prime implicant is an implicant that cannot be combined with another implicant to remove a literal; an essential prime implicant covers at least one minterm that no other prime implicant covers.",
+      "explanation": [
+        "An implicant covers a set of minterms for which the product term evaluates to 1. A larger implicant is always better because it contains fewer literals. A prime implicant is maximal: it cannot be enlarged without including a 0-cell.",
+        "A prime implicant chart lists all prime implicants against all minterms. A cross shows coverage. If a column has only one cross, the corresponding prime implicant is essential and must appear in every minimal solution.",
+        "After selecting essential prime implicants, remove the minterms they cover. The remaining minterms must be covered by additional prime implicants. Choose the smallest number of terms, then the smallest total number of literals. Overlap is allowed.",
+        "If a choice remains, Petrick's method forms a product of sums representing all valid covers, multiplies it out and selects the lowest-cost term. In many textbook problems, careful inspection is enough, but the systematic method guarantees that no cheaper cover is missed."
+      ],
+      "concepts": [
+        "Implicant and prime implicant",
+        "Essential prime implicant",
+        "Coverage chart",
+        "Minimal cover",
+        "Petrick's method",
+        "Literal cost"
+      ],
+      "formulas": [
+        {
+          "label": "Minimal SOP cost",
+          "html": "cost = number of terms + total literals"
+        },
+        {
+          "label": "Coverage condition",
+          "html": "Every 1-minterm must be covered by at least one selected implicant"
+        }
+      ],
+      "diagram": {
+        "type": "prime-chart",
+        "title": "Prime implicant chart with an essential implicant",
+        "alt": "A coverage chart highlighting a prime implicant that is the only cover for one minterm",
+        "caption": "The column with a single cross forces its prime implicant into every solution. Remaining choices are made by lowest cost."
+      },
+      "truthTable": {
+        "caption": "Prime implicants for F = \u03a3m(0,1,2,5,6,7)",
+        "head": [
+          "Prime implicant",
+          "Covers",
+          "Essential?"
+        ],
+        "rows": [
+          [
+            "A\u2032B\u2032",
+            "0,1",
+            "No"
+          ],
+          [
+            "A\u2032C\u2032",
+            "0,2",
+            "No"
+          ],
+          [
+            "B\u2032C",
+            "1,5",
+            "No"
+          ],
+          [
+            "BC\u2032",
+            "2,6",
+            "No"
+          ],
+          [
+            "AC",
+            "5,7",
+            "No"
+          ],
+          [
+            "AB",
+            "6,7",
+            "No"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Select a minimal cover for F = \u03a3m(0,1,2,5,6,7) from the prime-implicant table above.",
+          "steps": [
+            "No minterm is covered by only one prime implicant, so there is no essential prime implicant.",
+            "Try A\u2032B\u2032 (covers 0,1), BC\u2032 (covers 2,6) and AC (covers 5,7).",
+            "All six minterms are covered exactly once with three two-literal terms.",
+            "The alternative cover A\u2032C\u2032 + B\u2032C + AB also uses three terms."
+          ],
+          "answer": "F = A\u2032B\u2032 + BC\u2032 + AC (equivalently A\u2032C\u2032 + B\u2032C + AB). Both are minimal three-term covers."
+        }
+      ],
+      "applications": [
+        "Minimising two-level logic",
+        "Comparing K-map and tabulation results",
+        "Automatic logic synthesis"
+      ],
+      "advantages": [
+        "Guarantees all maximal groups are considered",
+        "Essential implicants simplify decisions",
+        "Works with large truth tables"
+      ],
+      "limitations": [
+        "Chart can become very large",
+        "Selecting optional implicants is NP-hard in general",
+        "Manual calculation is time-consuming"
+      ],
+      "examPoints": [
+        "Essential prime implicants must be selected.",
+        "A prime implicant may cover several minterms.",
+        "Do not stop until every 1 is covered.",
+        "Essential prime implicants cover minterms with single cross.",
+        "Petrick's method selects minimum cover."
+      ],
+      "summary": "Prime implicants are the largest product terms that cover only 1s. Essential prime implicants are forced; remaining ones are selected to cover leftover minterms at minimum cost. Some functions have no essential prime implicants at all.",
+      "practiceQuestions": [
+        "Define implicant and prime implicant.",
+        "How is an essential prime implicant identified?",
+        "Explain Petrick's method in one paragraph.",
+        "Find essential prime implicants from a chart."
+      ],
+      "mcqs": [
+        {
+          "q": "An essential prime implicant is one that:",
+          "options": [
+            "Covers no minterms",
+            "Is the only cover for at least one minterm",
+            "Has the most literals",
+            "Contains a don't care only"
+          ],
+          "answer": "B",
+          "explanation": "If a minterm is covered by only one prime implicant, that implicant is essential."
+        },
+        {
+          "q": "The main goal of prime implicant selection is to:",
+          "options": [
+            "Maximise gate count",
+            "Cover all 1s at minimum cost",
+            "Delete all 0s",
+            "Avoid don't cares"
+          ],
+          "answer": "B",
+          "explanation": "A valid minimal cover includes every 1-minterm with the lowest practical number of terms and literals."
+        },
+        {
+          "q": "An essential prime implicant is:",
+          "options": [
+            "Covers all minterms",
+            "Covers a minterm no other PI covers",
+            "Largest group",
+            "Smallest group"
+          ],
+          "answer": "B",
+          "explanation": "Essential PI covers at least one minterm uniquely."
+        }
+      ]
+    }
+  ]
+}

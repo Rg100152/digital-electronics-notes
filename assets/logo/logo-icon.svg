@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logic Chip Notebook icon">
+  <defs>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#chip)"/>
+  <path d="M15 12h38a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#FBF7F0" opacity=".97"/>
+  <g fill="#F59E0B">
+    <circle cx="16" cy="20" r="2.2"/><circle cx="16" cy="30" r="2.2"/>
+    <circle cx="16" cy="40" r="2.2"/><circle cx="16" cy="50" r="2.2"/>
+    <rect x="24" y="3" width="3.5" height="8" rx="1"/>
+    <rect x="32" y="3" width="3.5" height="8" rx="1"/>
+    <rect x="40" y="3" width="3.5" height="8" rx="1"/>
+    <rect x="48" y="3" width="3.5" height="8" rx="1"/>
+    <rect x="24" y="53" width="3.5" height="8" rx="1"/>
+    <rect x="32" y="53" width="3.5" height="8" rx="1"/>
+    <rect x="40" y="53" width="3.5" height="8" rx="1"/>
+    <rect x="48" y="53" width="3.5" height="8" rx="1"/>
+  </g>
+  <g fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 20h8a10 10 0 0 1 0 20h-8z"/>
+    <path d="M27 27h7M27 34h7"/>
+  </g>
+  <circle cx="39" cy="30" r="2" fill="#6B21A8"/>
+  <path d="M21 58h31" stroke="#6B21A8" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+</svg>

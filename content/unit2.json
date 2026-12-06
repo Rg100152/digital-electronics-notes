@@ -1,0 +1,1233 @@
+{
+  "unit": 2,
+  "title": "Boolean Algebra and Logic Gates",
+  "slug": "boolean-algebra-and-logic-gates",
+  "lectures": 8,
+  "description": "Learn the algebra of 0 and 1, prove theorems, express functions in canonical forms, and identify the seven basic logic gates.",
+  "intro": "Boolean algebra gives digital design its mathematical language. It turns verbal requirements into expressions made of variables and operators, which can then be simplified and built using logic gates.",
+  "topics": [
+    {
+      "id": "2.1",
+      "slug": "basic-definitions",
+      "title": "Basic Definitions",
+      "objectives": [
+        "Define Boolean variable, literal, complement and Boolean function.",
+        "Recognise the difference between a variable and its value.",
+        "Interpret truth tables as definitions of Boolean functions."
+      ],
+      "definition": "Boolean algebra is a mathematical system in which variables can take only two values, 0 and 1, and are combined using the operations OR, AND and NOT.",
+      "explanation": [
+        "A Boolean variable is a symbol such as A, B or X that can take only the values 0 or 1. The values may represent a switch being open or closed, a voltage being low or high, or a statement being false or true.",
+        "A literal is a variable or its complement, for example A or A\u2032. A Boolean expression is a combination of literals and operators. The complement of a variable is written A\u2032 or \u0100 and reverses its value: 0 becomes 1 and 1 becomes 0.",
+        "The three basic operations are AND (logical multiplication, written A\u00b7B), OR (logical addition, written A+B) and NOT (complement, written A\u2032). AND is 1 only when every input is 1; OR is 1 when at least one input is 1.",
+        "A Boolean function assigns a single output value to every possible combination of input values. It can be described by a truth table, an algebraic expression, a logic diagram or a standard form such as sum of minterms."
+      ],
+      "concepts": [
+        "Binary variable and constant",
+        "Literal and complement",
+        "AND, OR, NOT",
+        "Truth table as a function definition"
+      ],
+      "formulas": [
+        {
+          "label": "AND",
+          "html": "A\u00b7B = 1 only when A = 1 and B = 1"
+        },
+        {
+          "label": "OR",
+          "html": "A+B = 1 when A = 1 or B = 1 or both"
+        },
+        {
+          "label": "NOT",
+          "html": "A\u2032 = 1 when A = 0"
+        }
+      ],
+      "diagram": {
+        "type": "boolean-basics",
+        "title": "Boolean variables, literals and an example function",
+        "alt": "A diagram showing variable A feeding an inverter and an AND gate with variable B",
+        "caption": "A literal may be a variable or its complement. The circuit output is 1 only for the input combination that makes the expression true."
+      },
+      "truthTable": {
+        "caption": "Basic Boolean operations",
+        "head": [
+          "A",
+          "B",
+          "A\u00b7B",
+          "A+B",
+          "A\u2032"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Evaluate F = A\u2032B + AB\u2032 for A = 1, B = 0.",
+          "steps": [
+            "A\u2032 = 0 and B = 0, so A\u2032B = 0.",
+            "A = 1 and B\u2032 = 1, so AB\u2032 = 1.",
+            "F = 0 + 1 = 1."
+          ],
+          "answer": "F = 1 for A = 1, B = 0. This is the XOR function."
+        }
+      ],
+      "applications": [
+        "Describing digital circuits mathematically",
+        "Simplifying gate networks",
+        "Designing control and decision logic"
+      ],
+      "advantages": [
+        "Only two states are easy to represent electronically",
+        "Expressions can be manipulated algebraically",
+        "Truth tables make behaviour unambiguous"
+      ],
+      "limitations": [
+        "Boolean algebra models logic, not analog voltage behaviour",
+        "Expressions can grow very large before simplification",
+        "Timing and delay are not visible in a pure truth table"
+      ],
+      "examPoints": [
+        "Know the difference between a variable and a literal.",
+        "Be able to evaluate an expression for every input combination.",
+        "Remember that A + A\u2032 = 1 and A\u00b7A\u2032 = 0.",
+        "Define Boolean algebra and its postulates clearly.",
+        "Distinguish variables, literals and terms."
+      ],
+      "summary": "Boolean variables take values 0 or 1; literals may be complemented; AND, OR and NOT combine them. A truth table is the complete behavioural definition of a Boolean function.",
+      "practiceQuestions": [
+        "Define Boolean variable, literal and complement.",
+        "Evaluate F = AB + A\u2032C for A=0, B=1, C=1.",
+        "Construct the truth table of F = A\u2032B + AB\u2032.",
+        "List five applications of Boolean algebra in digital design."
+      ],
+      "mcqs": [
+        {
+          "q": "A literal is:",
+          "options": [
+            "A variable or its complement",
+            "Only a constant",
+            "A logic gate",
+            "A truth table row"
+          ],
+          "answer": "A",
+          "explanation": "A literal is either a variable or its complemented form."
+        },
+        {
+          "q": "A\u00b7A\u2032 is always:",
+          "options": [
+            "0",
+            "1",
+            "A",
+            "A\u2032"
+          ],
+          "answer": "A",
+          "explanation": "A variable and its complement can never both be 1, so their AND is 0."
+        },
+        {
+          "q": "A literal is:",
+          "options": [
+            "A variable only",
+            "A variable or its complement",
+            "A minterm",
+            "A maxterm"
+          ],
+          "answer": "B",
+          "explanation": "A literal is a variable in either true or complemented form."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "slug": "axiomatic-definition",
+      "title": "Axiomatic Definition of Boolean Algebra",
+      "objectives": [
+        "State the Huntington postulates of Boolean algebra.",
+        "Identify closure, identity, commutative, associative and distributive laws.",
+        "Use duality to obtain a second valid statement from a Boolean identity."
+      ],
+      "definition": "Boolean algebra is an algebraic structure defined on a set of two elements, {0,1}, with two binary operators (+, \u00b7) and one unary operator (\u2032) that satisfy a set of axioms or postulates.",
+      "explanation": [
+        "The axiomatic approach lists a small number of accepted rules from which all other theorems are derived. For the two-valued Boolean algebra, the set is B = {0,1} and the operations are OR, AND and complement.",
+        "Closure means that the result of A+B and A\u00b7B is always in B. Identity elements are 0 for OR and 1 for AND: A+0 = A and A\u00b71 = A. Commutativity gives A+B = B+A and A\u00b7B = B\u00b7A.",
+        "Associativity allows grouping to change: (A+B)+C = A+(B+C) and (A\u00b7B)\u00b7C = A\u00b7(B\u00b7C). Distributivity connects the operations: A(B+C) = AB+AC and A+BC = (A+B)(A+C). The second law is valid in Boolean algebra even though it does not hold in ordinary arithmetic.",
+        "Every element has a complement: A+A\u2032 = 1 and A\u00b7A\u2032 = 0. The two-element Boolean algebra also satisfies the absorption laws and De Morgan's laws. The principle of duality says that interchanging AND with OR and 0 with 1 in a valid identity produces another valid identity."
+      ],
+      "concepts": [
+        "Two-element set B = {0,1}",
+        "Huntington postulates",
+        "Principle of duality",
+        "Complement laws"
+      ],
+      "formulas": [
+        {
+          "label": "Identity",
+          "html": "A + 0 = A; A\u00b71 = A"
+        },
+        {
+          "label": "Complement",
+          "html": "A + A\u2032 = 1; A\u00b7A\u2032 = 0"
+        },
+        {
+          "label": "Distributive",
+          "html": "A(B+C) = AB + AC; A+BC = (A+B)(A+C)"
+        }
+      ],
+      "diagram": {
+        "type": "boolean-axioms",
+        "title": "The six groups of Boolean postulates",
+        "alt": "A diagram grouping closure, identity, commutative, associative, distributive and complement postulates",
+        "caption": "All Boolean theorems follow from these fundamental postulates. The dual of any valid statement is also valid."
+      },
+      "truthTable": {
+        "caption": "Proof of the distributive law A+BC = (A+B)(A+C)",
+        "head": [
+          "A",
+          "B",
+          "C",
+          "BC",
+          "A+BC",
+          "A+B",
+          "A+C",
+          "(A+B)(A+C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Use duality to write the dual of A + A\u2032B = A + B.",
+          "steps": [
+            "Replace OR with AND, AND with OR.",
+            "Replace 0 with 1 and 1 with 0.",
+            "The dual is A\u00b7(A\u2032 + B) = A\u00b7B."
+          ],
+          "answer": "The dual statement is A(A\u2032 + B) = AB, which is also a valid Boolean identity."
+        }
+      ],
+      "applications": [
+        "Proving Boolean identities",
+        "Simplifying expressions with confidence",
+        "Formal reasoning about digital circuits"
+      ],
+      "advantages": [
+        "Provides a rigorous foundation for simplification",
+        "Duality doubles the useful theorems",
+        "Small axiom set generates all results"
+      ],
+      "limitations": [
+        "Pure axioms do not describe timing or hazards",
+        "The two-element algebra is intentionally abstract",
+        "Some identities are easier to prove with a truth table"
+      ],
+      "examPoints": [
+        "State the Huntington postulates clearly.",
+        "Remember the distributive law A+BC = (A+B)(A+C).",
+        "Duality swaps + and \u00b7 and swaps 0 and 1, not variables.",
+        "State the Huntington postulates in order.",
+        "Explain closure, identity and complement laws."
+      ],
+      "summary": "Boolean algebra is defined by closure, identity, commutative, associative, distributive and complement postulates on {0,1}. Duality generates a second valid law from every valid law.",
+      "practiceQuestions": [
+        "List the Huntington postulates.",
+        "State the principle of duality and give one example.",
+        "Prove A+BC = (A+B)(A+C) using a truth table.",
+        "Prove the commutative law using a truth table."
+      ],
+      "mcqs": [
+        {
+          "q": "The identity element for the AND operation is:",
+          "options": [
+            "0",
+            "1",
+            "A",
+            "A\u2032"
+          ],
+          "answer": "B",
+          "explanation": "A\u00b71 = A, so 1 is the identity element for AND."
+        },
+        {
+          "q": "The dual of A+0 = A is:",
+          "options": [
+            "A\u00b71 = A",
+            "A+1 = 1",
+            "A\u00b70 = 0",
+            "A+A\u2032 = 1"
+          ],
+          "answer": "A",
+          "explanation": "Swap OR with AND and 0 with 1 to get A\u00b71 = A."
+        },
+        {
+          "q": "The complement of A is:",
+          "options": [
+            "A",
+            "A+1",
+            "A'",
+            "0"
+          ],
+          "answer": "C",
+          "explanation": "Complement of A is A' (NOT A)."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "slug": "basic-theorems-and-properties",
+      "title": "Basic Theorems and Properties",
+      "objectives": [
+        "Apply idempotent, absorption, involution and De Morgan theorems.",
+        "Simplify Boolean expressions algebraically.",
+        "Prove simple identities using algebraic manipulation."
+      ],
+      "definition": "Boolean theorems are identities derived from the postulates that allow expressions to be simplified without changing their truth value.",
+      "explanation": [
+        "Idempotent laws state that A+A = A and A\u00b7A = A. Dominance laws state that A+1 = 1 and A\u00b70 = 0. Involution says that (A\u2032)\u2032 = A. These laws remove repeated terms and constants.",
+        "Absorption laws are A+AB = A and A(A+B) = A. They work because once A is true, the extra term cannot change an OR output; once A is false, the extra term cannot change an AND output.",
+        "De Morgan's theorems are extremely important: (A+B)\u2032 = A\u2032\u00b7B\u2032 and (A\u00b7B)\u2032 = A\u2032+B\u2032. They convert a complemented OR into an AND of complements, and a complemented AND into an OR of complements. They are the basis of NAND/NOR conversion.",
+        "Consensus and redundancy theorems help remove terms that are covered by other terms. For example, AB + A\u2032C + BC = AB + A\u2032C, because the BC term is the consensus and is already covered. Simplification normally aims for fewer literals, fewer gates or lower cost."
+      ],
+      "concepts": [
+        "Idempotent and dominance laws",
+        "Absorption laws",
+        "Involution",
+        "De Morgan's theorems",
+        "Consensus theorem"
+      ],
+      "formulas": [
+        {
+          "label": "Idempotent",
+          "html": "A+A = A; A\u00b7A = A"
+        },
+        {
+          "label": "Absorption",
+          "html": "A+AB = A; A(A+B) = A"
+        },
+        {
+          "label": "De Morgan",
+          "html": "(A+B)\u2032 = A\u2032B\u2032; (AB)\u2032 = A\u2032+B\u2032"
+        },
+        {
+          "label": "Consensus",
+          "html": "AB + A\u2032C + BC = AB + A\u2032C"
+        }
+      ],
+      "diagram": {
+        "type": "boolean-laws",
+        "title": "Key Boolean laws as a study card",
+        "alt": "A compact study card listing identity, idempotent, absorption, complement and De Morgan laws",
+        "caption": "These identities are the working tools of Boolean simplification. Learn them in pairs using duality."
+      },
+      "truthTable": {
+        "caption": "Verification of De Morgan's first theorem",
+        "head": [
+          "A",
+          "B",
+          "A+B",
+          "(A+B)\u2032",
+          "A\u2032",
+          "B\u2032",
+          "A\u2032B\u2032"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Simplify F = A + A\u2032B.",
+          "steps": [
+            "Use the distributive law: A + A\u2032B = (A+A\u2032)(A+B).",
+            "A+A\u2032 = 1.",
+            "1\u00b7(A+B) = A+B."
+          ],
+          "answer": "F = A + A\u2032B simplifies to A + B."
+        },
+        {
+          "problem": "Simplify F = (A+B)(A+C).",
+          "steps": [
+            "Expand: AA + AC + BA + BC.",
+            "AA = A.",
+            "A + AC + AB + BC = A(1+C+B) + BC = A + BC."
+          ],
+          "answer": "F = A + BC."
+        }
+      ],
+      "applications": [
+        "Reducing gate count in circuits",
+        "Converting expressions to NAND/NOR form",
+        "Proving circuit equivalence"
+      ],
+      "advantages": [
+        "Can produce very compact expressions",
+        "De Morgan enables universal-gate design",
+        "Useful for manual reasoning"
+      ],
+      "limitations": [
+        "No guaranteed shortest form",
+        "Easy to make a manipulation error",
+        "Large expressions become difficult to track"
+      ],
+      "examPoints": [
+        "Learn De Morgan's laws in both directions.",
+        "Use duality to remember paired laws.",
+        "A correct simplification must have the same truth table as the original.",
+        "Memorise identity, idempotent, dominance, absorption, De Morgan.",
+        "Use duality to derive paired laws."
+      ],
+      "summary": "Boolean theorems such as idempotence, absorption and De Morgan's laws turn complicated expressions into simpler equivalent ones. Always verify the final result by truth table or substitution.",
+      "practiceQuestions": [
+        "Simplify AB + AB\u2032.",
+        "Prove (AB)\u2032 = A\u2032+B\u2032 using a truth table.",
+        "Simplify A\u2032B + AB + A\u2032B\u2032.",
+        "Simplify AB + AB' using Boolean laws."
+      ],
+      "mcqs": [
+        {
+          "q": "(A+B)\u2032 is equal to:",
+          "options": [
+            "A\u2032+B\u2032",
+            "A\u2032B\u2032",
+            "AB",
+            "A+B"
+          ],
+          "answer": "B",
+          "explanation": "By De Morgan's theorem, the complement of an OR is the AND of the complements."
+        },
+        {
+          "q": "A + AB simplifies to:",
+          "options": [
+            "A",
+            "B",
+            "AB",
+            "A+B"
+          ],
+          "answer": "A",
+          "explanation": "Absorption law: A(1+B) = A because 1+B = 1."
+        },
+        {
+          "q": "De Morgan: (A+B)' equals:",
+          "options": [
+            "A'B'",
+            "A'+B'",
+            "AB",
+            "A+B"
+          ],
+          "answer": "A",
+          "explanation": "(A+B)' = A'B'."
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "slug": "boolean-functions",
+      "title": "Boolean Functions",
+      "objectives": [
+        "Represent a Boolean function by an expression, truth table and logic diagram.",
+        "Find the complement of a Boolean function.",
+        "Evaluate the cost of a function by its literal count and gate count."
+      ],
+      "definition": "A Boolean function is a mapping from one or more Boolean variables to a single Boolean output, defined for every possible input combination.",
+      "explanation": [
+        "A function of n variables has 2^n possible input combinations. Its truth table lists every combination and the corresponding output. For two variables there are four rows; for four variables there are sixteen rows.",
+        "An algebraic expression is a compact description of the function. The same truth table can be described by many different expressions. For example, F = A+AB and F = A are different expressions for the same function.",
+        "The complement of a function F is written F\u2032. To complement an expression, apply De Morgan's laws and complement each literal. For example, (A+BC)\u2032 = A\u2032(B\u2032+C\u2032).",
+        "A function can be implemented directly as a logic diagram. The cost of an implementation is often estimated by the number of gates, the number of gate inputs and the number of literals. A good design reduces these without changing the truth table."
+      ],
+      "concepts": [
+        "Function domain and output",
+        "Truth table with 2^n rows",
+        "Equivalent expressions",
+        "Complement of a function",
+        "Literal and gate count"
+      ],
+      "formulas": [
+        {
+          "label": "Rows in a truth table",
+          "html": "rows = 2<sup>n</sup>"
+        },
+        {
+          "label": "Complement by De Morgan",
+          "html": "(A+BC)\u2032 = A\u2032\u00b7(B\u2032+C\u2032)"
+        }
+      ],
+      "diagram": {
+        "type": "boolean-function",
+        "title": "Three views of the same Boolean function",
+        "alt": "A truth table, a Boolean expression and a logic diagram for the function F equals AB plus A prime C",
+        "caption": "Truth table, expression and logic diagram are equivalent descriptions of one function."
+      },
+      "truthTable": {
+        "caption": "Truth table of F = A\u2032B + AB\u2032",
+        "head": [
+          "A",
+          "B",
+          "F"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Find the complement of F = AB\u2032 + A\u2032C.",
+          "steps": [
+            "F\u2032 = (AB\u2032 + A\u2032C)\u2032.",
+            "Use De Morgan: F\u2032 = (AB\u2032)\u2032 \u00b7 (A\u2032C)\u2032.",
+            "Complement each term: (A\u2032+B)(A+C\u2032)."
+          ],
+          "answer": "F\u2032 = (A\u2032+B)(A+C\u2032)."
+        }
+      ],
+      "applications": [
+        "Specifying digital behaviour",
+        "Comparing alternative circuits",
+        "Preparing a function for simplification"
+      ],
+      "advantages": [
+        "Truth tables are complete and unambiguous",
+        "Expressions are compact",
+        "Logic diagrams map directly to hardware"
+      ],
+      "limitations": [
+        "Truth tables grow exponentially",
+        "Many expressions can describe the same function",
+        "Gate count alone does not capture speed"
+      ],
+      "examPoints": [
+        "An n-variable truth table has 2^n rows.",
+        "Complement the whole expression, not just the last term.",
+        "Equivalent functions may have different costs.",
+        "Convert between truth table, expression and logic diagram.",
+        "Identify SOP and POS forms."
+      ],
+      "summary": "A Boolean function can be described by a truth table, expression or logic diagram. Complementing uses De Morgan's laws, and cost is usually judged by literals and gates.",
+      "practiceQuestions": [
+        "Draw the truth table of F = AB + A\u2032C.",
+        "Find the complement of F = A\u2032B + AB\u2032.",
+        "List three ways to represent a Boolean function.",
+        "Write the truth table for F = A'B + AB'."
+      ],
+      "mcqs": [
+        {
+          "q": "A Boolean function of four variables has how many truth-table rows?",
+          "options": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "answer": "C",
+          "explanation": "The number of input combinations is 2^4 = 16."
+        },
+        {
+          "q": "The complement of A\u2032B is:",
+          "options": [
+            "A+B\u2032",
+            "A\u2032+B",
+            "AB",
+            "A\u2032B\u2032"
+          ],
+          "answer": "A",
+          "explanation": "De Morgan gives (A\u2032B)\u2032 = (A\u2032)\u2032 + B\u2032 = A + B\u2032."
+        },
+        {
+          "q": "XOR function equals:",
+          "options": [
+            "A'B' + AB",
+            "A'B + AB'",
+            "A+B",
+            "AB"
+          ],
+          "answer": "B",
+          "explanation": "XOR = A'B + AB'."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "slug": "canonical-and-standard-forms",
+      "title": "Canonical and Standard Forms (SOP, POS, Minterms, Maxterms)",
+      "objectives": [
+        "Write a function as a sum of minterms or product of maxterms.",
+        "Convert between truth table, minterm list and canonical expression.",
+        "Distinguish canonical forms from standard SOP and POS forms."
+      ],
+      "definition": "Canonical forms are expressions in which every term contains every variable exactly once, either as a minterm for sum-of-products or as a maxterm for product-of-sums.",
+      "explanation": [
+        "A minterm is an AND term that is true for exactly one input combination. For two variables A,B, the minterms are m0=A\u2032B\u2032, m1=A\u2032B, m2=AB\u2032 and m3=AB. In a sum-of-products (SOP) expression, a function is the OR of the minterms for which its output is 1.",
+        "A maxterm is an OR term that is false for exactly one input combination. The maxterms are M0=A+B, M1=A+B\u2032, M2=A\u2032+B and M3=A\u2032+B\u2032. A product-of-sums (POS) expression is the AND of the maxterms for which the function is 0.",
+        "Canonical SOP is also called sum of minterms and is written F = \u03a3m(1,3,5). Canonical POS is written F = \u03a0M(0,2,4). For a given function, the minterm indices are exactly the complement of the maxterm indices over the full range.",
+        "A standard SOP form does not require every term to contain every variable. For example, A + B\u2032C is standard SOP but not canonical. Canonical forms are unique for a given truth table; standard forms are more compact and are usually what simplification produces."
+      ],
+      "concepts": [
+        "Minterm and maxterm",
+        "Canonical SOP and POS",
+        "Sigma-m and pi-M notation",
+        "Standard forms and equivalent terms",
+        "Conversion using the truth table"
+      ],
+      "formulas": [
+        {
+          "label": "Two-variable minterms",
+          "html": "m0=A\u2032B\u2032, m1=A\u2032B, m2=AB\u2032, m3=AB"
+        },
+        {
+          "label": "Canonical SOP",
+          "html": "F = \u03a3m(1,3)"
+        },
+        {
+          "label": "Canonical POS",
+          "html": "F = \u03a0M(0,2)"
+        }
+      ],
+      "diagram": {
+        "type": "canonical-forms",
+        "title": "Minterms, maxterms and the two canonical forms",
+        "alt": "A diagram showing minterm selection for ones and maxterm selection for zeroes",
+        "caption": "Canonical SOP ORs the minterms whose output is 1; canonical POS ANDs the maxterms whose output is 0."
+      },
+      "truthTable": {
+        "caption": "Minterms and maxterms for two variables",
+        "head": [
+          "A",
+          "B",
+          "Minterm",
+          "Maxterm",
+          "F = A\u2295B"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "A\u2032B\u2032 = m0",
+            "A+B = M0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "A\u2032B = m1",
+            "A+B\u2032 = M1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "AB\u2032 = m2",
+            "A\u2032+B = M2",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "AB = m3",
+            "A\u2032+B\u2032 = M3",
+            "0"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Express F(A,B,C) = \u03a3m(1,4,5,6) in canonical POS form.",
+          "steps": [
+            "There are 8 minterms for three variables, indices 0\u20137.",
+            "The missing minterms are 0,2,3,7.",
+            "These become maxterms M0,M2,M3,M7."
+          ],
+          "answer": "F = \u03a0M(0,2,3,7)."
+        },
+        {
+          "problem": "Write canonical SOP for F = A\u2032B + AB\u2032.",
+          "steps": [
+            "A\u2032B is missing C, so expand: A\u2032B(C+C\u2032) = A\u2032BC + A\u2032BC\u2032.",
+            "AB\u2032 is missing C, so expand: AB\u2032C + AB\u2032C\u2032.",
+            "The minterms are m2,m3,m4,m5 depending on variable order A,B,C."
+          ],
+          "answer": "F = \u03a3m(2,3,4,5)."
+        }
+      ],
+      "applications": [
+        "Entering functions into K-map or tabulation methods",
+        "Comparing functions exactly",
+        "Programming PLAs and ROMs"
+      ],
+      "advantages": [
+        "Canonical forms are unique",
+        "Directly derived from a truth table",
+        "Easy conversion to mux/decoder implementations"
+      ],
+      "limitations": [
+        "Can be much larger than necessary",
+        "Every literal appears in every term",
+        "Notation depends on variable ordering"
+      ],
+      "examPoints": [
+        "Canonical SOP uses minterms where F=1; canonical POS uses maxterms where F=0.",
+        "Keep the variable order fixed when numbering terms.",
+        "A standard SOP is not necessarily canonical.",
+        "Distinguish canonical (full) from standard (simplified) forms.",
+        "Minterms from 1s, maxterms from 0s."
+      ],
+      "summary": "Canonical SOP is a sum of minterms for the 1-outputs; canonical POS is a product of maxterms for the 0-outputs. Standard forms are compact equivalents used after simplification.",
+      "practiceQuestions": [
+        "Write canonical SOP for F = \u03a3m(0,2,6).",
+        "Convert F = \u03a0M(1,3,5) to canonical SOP.",
+        "Explain the difference between a minterm and a maxterm.",
+        "Express F(A,B)=A+B in canonical SOP."
+      ],
+      "mcqs": [
+        {
+          "q": "For two variables, the minterm m2 is:",
+          "options": [
+            "A\u2032B\u2032",
+            "A\u2032B",
+            "AB\u2032",
+            "AB"
+          ],
+          "answer": "C",
+          "explanation": "Binary index 2 is 10, so m2 = AB\u2032."
+        },
+        {
+          "q": "Canonical POS uses maxterms for which output is:",
+          "options": [
+            "1",
+            "0",
+            "Don't care",
+            "Always high"
+          ],
+          "answer": "B",
+          "explanation": "Maxterms are selected for the 0 entries of the function."
+        },
+        {
+          "q": "Minterm contains:",
+          "options": [
+            "Sum of variables",
+            "Product of all variables",
+            "Only 1s",
+            "Only 0s"
+          ],
+          "answer": "B",
+          "explanation": "A minterm is a product (AND) of all variables in true or complemented form."
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "slug": "other-logic-operations",
+      "title": "Other Logic Operations (NAND, NOR, XOR, XNOR, Buffer)",
+      "objectives": [
+        "Describe the behaviour of NAND, NOR, XOR, XNOR and buffer operations.",
+        "Explain why NAND and NOR are called universal gates.",
+        "Apply XOR and XNOR to parity and comparison problems."
+      ],
+      "definition": "NAND, NOR, XOR, XNOR and buffer are logic operations derived from or related to the three basic operations AND, OR and NOT.",
+      "explanation": [
+        "NAND is the complement of AND, so its output is 0 only when all inputs are 1. NOR is the complement of OR, so its output is 1 only when all inputs are 0. Both are easy to fabricate in CMOS and are called universal gates because any Boolean function can be built using only NAND gates or only NOR gates.",
+        "XOR (exclusive-OR) is 1 when the inputs are different. XNOR (exclusive-NOR or equivalence) is 1 when the inputs are the same. For two inputs, XOR = A\u2032B + AB\u2032 and XNOR = AB + A\u2032B\u2032.",
+        "A buffer does not change the logic value. It is used to increase drive strength, isolate stages, or introduce a controlled delay. It is sometimes drawn as two inverters in series.",
+        "XOR is the basis of binary addition and parity generation. XNOR is used in equality comparators and parity checking. NAND and NOR are preferred in chip design because they can be manufactured with fewer transistor types than AND/OR circuits."
+      ],
+      "concepts": [
+        "NAND as inverted AND",
+        "NOR as inverted OR",
+        "Universal gates",
+        "XOR as inequality detector",
+        "XNOR as equality detector",
+        "Buffer for fan-out and delay"
+      ],
+      "formulas": [
+        {
+          "label": "Two-input NAND",
+          "html": "Y = (AB)\u2032"
+        },
+        {
+          "label": "Two-input NOR",
+          "html": "Y = (A+B)\u2032"
+        },
+        {
+          "label": "XOR",
+          "html": "Y = A \u2295 B = A\u2032B + AB\u2032"
+        },
+        {
+          "label": "XNOR",
+          "html": "Y = A \u2299 B = AB + A\u2032B\u2032"
+        }
+      ],
+      "diagram": {
+        "type": "other-gates",
+        "title": "NAND, NOR, XOR, XNOR and buffer symbols",
+        "alt": "Logic symbols for NAND, NOR, XOR, XNOR and buffer gates",
+        "caption": "The small circle at an output indicates inversion. XOR and XNOR are marked by the curved input line."
+      },
+      "truthTable": {
+        "caption": "Truth table for NAND, NOR, XOR and XNOR",
+        "head": [
+          "A",
+          "B",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Implement NOT using a two-input NAND gate.",
+          "steps": [
+            "Connect both inputs of the NAND gate to A.",
+            "Y = (A\u00b7A)\u2032.",
+            "A\u00b7A = A, so Y = A\u2032."
+          ],
+          "answer": "A two-input NAND with both inputs tied to A behaves as an inverter."
+        },
+        {
+          "problem": "Use XOR gates to find the parity of 1011.",
+          "steps": [
+            "XOR the first two bits: 1 \u2295 0 = 1.",
+            "XOR with the third bit: 1 \u2295 1 = 0.",
+            "XOR with the fourth bit: 0 \u2295 1 = 1."
+          ],
+          "answer": "The XOR parity is 1, so 1011 has an odd number of ones."
+        }
+      ],
+      "applications": [
+        "Universal-gate circuit design",
+        "Parity generation and checking",
+        "Equality comparison",
+        "Signal buffering and fan-out"
+      ],
+      "advantages": [
+        "NAND/NOR reduce the required gate types",
+        "XOR detects differences cheaply",
+        "XNOR gives a direct equality signal"
+      ],
+      "limitations": [
+        "NAND/NOR expressions can look less intuitive",
+        "XOR chains can increase delay",
+        "Buffer adds delay and power"
+      ],
+      "examPoints": [
+        "NAND and NOR are universal; AND and OR alone are not.",
+        "XOR = 1 for different inputs, XNOR = 1 for equal inputs.",
+        "Tie both NAND inputs together to make an inverter.",
+        "NAND and NOR are universal gates.",
+        "XOR detects inequality; XNOR equality."
+      ],
+      "summary": "NAND and NOR are universal inverting gates. XOR detects inequality and is central to adders and parity; XNOR detects equality; a buffer restores or strengthens a signal.",
+      "practiceQuestions": [
+        "Show how a NAND gate can act as an inverter.",
+        "Write the XOR expression and its truth table.",
+        "Why are NAND and NOR called universal gates?",
+        "Implement AND using only NAND gates."
+      ],
+      "mcqs": [
+        {
+          "q": "Which gate gives output 1 when inputs are different?",
+          "options": [
+            "AND",
+            "OR",
+            "XOR",
+            "XNOR"
+          ],
+          "answer": "C",
+          "explanation": "XOR is the exclusive-OR operation and is true for unequal inputs."
+        },
+        {
+          "q": "Which pair are universal gates?",
+          "options": [
+            "AND, OR",
+            "NAND, NOR",
+            "XOR, XNOR",
+            "Buffer, NOT"
+          ],
+          "answer": "B",
+          "explanation": "Any Boolean function can be implemented using only NAND gates or only NOR gates."
+        },
+        {
+          "q": "A universal gate is:",
+          "options": [
+            "AND",
+            "OR",
+            "NAND",
+            "XOR"
+          ],
+          "answer": "C",
+          "explanation": "NAND (and NOR) can implement any Boolean function."
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "slug": "digital-logic-gates",
+      "title": "Digital Logic Gates",
+      "objectives": [
+        "Recognise the symbols and truth tables of the seven basic gates.",
+        "Distinguish basic gates from universal and exclusive gates.",
+        "Select suitable gates for a simple logic requirement."
+      ],
+      "definition": "A digital logic gate is an electronic circuit that performs a Boolean operation on one or more binary inputs and produces a single binary output.",
+      "explanation": [
+        "The three basic gates are AND, OR and NOT. AND outputs 1 only if every input is 1. OR outputs 1 if at least one input is 1. NOT has one input and outputs its complement. These gates define the fundamental operations of Boolean algebra.",
+        "The universal gates NAND and NOR are inverted versions of AND and OR. The exclusive gates XOR and XNOR detect inequality and equality respectively. Together, these seven functions cover the standard gate set used in introductory digital electronics.",
+        "A gate is specified by its symbol, truth table, Boolean expression and electrical characteristics. Important electrical parameters include propagation delay, fan-out, power dissipation and noise margin. These parameters determine how fast and how reliably a circuit can operate.",
+        "Real gates have finite delay. A change at an input takes time to appear at the output. Multiple paths with different delays can produce a temporary wrong output called a hazard. Careful design, synchronous clocking and hazard-covering terms reduce these problems."
+      ],
+      "concepts": [
+        "Seven basic gate functions",
+        "Gate symbols and inversion bubbles",
+        "Propagation delay and fan-out",
+        "Logic families and voltage levels",
+        "Gate-level hazards"
+      ],
+      "formulas": [
+        {
+          "label": "AND",
+          "html": "Y = AB"
+        },
+        {
+          "label": "OR",
+          "html": "Y = A+B"
+        },
+        {
+          "label": "NOT",
+          "html": "Y = A\u2032"
+        },
+        {
+          "label": "NAND / NOR",
+          "html": "Y = (AB)\u2032; Y = (A+B)\u2032"
+        }
+      ],
+      "diagram": {
+        "type": "logic-gates",
+        "title": "The seven standard logic gates",
+        "alt": "Symbols for AND, OR, NOT, NAND, NOR, XOR and XNOR gates",
+        "caption": "Symbols are standardised by shape, with a bubble indicating inversion and a curved input indicating exclusive behaviour."
+      },
+      "truthTable": {
+        "caption": "Two-input truth table for the seven gates",
+        "head": [
+          "A",
+          "B",
+          "AND",
+          "OR",
+          "NAND",
+          "NOR",
+          "XOR",
+          "XNOR"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "solvedExamples": [
+        {
+          "problem": "Which gate should be used to sound an alarm when either of two sensors is active?",
+          "steps": [
+            "The alarm must activate when sensor A is active OR sensor B is active.",
+            "The OR operation gives 1 when at least one input is 1.",
+            "Use an OR gate."
+          ],
+          "answer": "An OR gate (or a NOR gate followed by an inverter) implements the required behaviour."
+        }
+      ],
+      "applications": [
+        "Combinational and sequential circuit building blocks",
+        "Digital control panels",
+        "Processor arithmetic and decision logic"
+      ],
+      "advantages": [
+        "Standard symbols make circuits readable",
+        "Simple gates compose into complex systems",
+        "Different logic families trade speed, power and cost"
+      ],
+      "limitations": [
+        "Gate delay limits operating speed",
+        "Fan-out is finite",
+        "Unused inputs must be tied to valid logic levels"
+      ],
+      "examPoints": [
+        "Draw the standard symbol for each gate.",
+        "Remember the output bubbles on NAND and NOR.",
+        "Do not leave CMOS inputs floating.",
+        "Draw symbols for all seven standard gates.",
+        "State truth tables for each gate."
+      ],
+      "summary": "Digital logic gates are the physical realisation of Boolean operations. The seven standard gates are AND, OR, NOT, NAND, NOR, XOR and XNOR, each with a unique symbol and truth table.",
+      "practiceQuestions": [
+        "Draw all seven gate symbols and write their expressions.",
+        "State two differences between OR and XOR.",
+        "Explain propagation delay and fan-out.",
+        "Compare NAND and NOR as universal gates."
+      ],
+      "mcqs": [
+        {
+          "q": "Which gate outputs 1 only when both inputs are 1?",
+          "options": [
+            "OR",
+            "AND",
+            "XOR",
+            "NOR"
+          ],
+          "answer": "B",
+          "explanation": "AND is logical multiplication and is 1 only for the 1,1 input combination."
+        },
+        {
+          "q": "The bubble at the output of a NAND symbol represents:",
+          "options": [
+            "A buffer",
+            "Inversion",
+            "A clock input",
+            "Fan-out"
+          ],
+          "answer": "B",
+          "explanation": "The small circle denotes inversion, making NAND the complement of AND."
+        },
+        {
+          "q": "NOT gate has how many inputs?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": "B",
+          "explanation": "NOT is a single-input gate."
+        }
+      ]
+    }
+  ]
+}
