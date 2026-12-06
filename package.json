@@ -1,0 +1,21 @@
+{
+  "name": "digital-electronics-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, offline-capable VBSPU BCA Semester II Digital Electronics (NBC 201) study notes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rg100152/digital-electronics-notes.git"
+  }
+}

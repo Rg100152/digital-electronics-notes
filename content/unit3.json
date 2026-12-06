@@ -797,15 +797,15 @@
           "explanation": "Don't cares are optional and are used when they help create a larger group."
         },
         {
-          "q": "A don't-care is denoted by:",
+          "q": "Grouping don't-care cells with 1s helps to:",
           "options": [
-            "0",
-            "1",
-            "X",
-            "Z"
+            "Enlarge groups and reduce literals",
+            "Increase the number of gates",
+            "Force the output to 0",
+            "Remove the clock"
           ],
-          "answer": "C",
-          "explanation": "Don't-care is written as X."
+          "answer": "A",
+          "explanation": "A don't-care may be treated as 1 when it lets a group become larger, giving a simpler expression."
         }
       ]
     },
@@ -1100,15 +1100,15 @@
           "explanation": "A valid minimal cover includes every 1-minterm with the lowest practical number of terms and literals."
         },
         {
-          "q": "An essential prime implicant is:",
+          "q": "The Quine-McCluskey method selects prime implicants with a:",
           "options": [
-            "Covers all minterms",
-            "Covers a minterm no other PI covers",
-            "Largest group",
-            "Smallest group"
+            "Prime implicant chart",
+            "State diagram",
+            "Timing diagram",
+            "Block diagram"
           ],
-          "answer": "B",
-          "explanation": "Essential PI covers at least one minterm uniquely."
+          "answer": "A",
+          "explanation": "A prime implicant chart shows which minterms each prime implicant covers, helping identify essential ones."
         }
       ]
     }

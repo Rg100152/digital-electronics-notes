@@ -360,15 +360,15 @@
           "explanation": "A full adder takes A, B and carry-in, for a total of three inputs."
         },
         {
-          "q": "Full adder has how many inputs?",
+          "q": "The carry output of a full adder is 1 when:",
           "options": [
-            "2",
-            "3",
-            "4",
-            "5"
+            "At least two inputs are 1",
+            "All inputs are 0",
+            "Exactly one input is 1",
+            "The inputs are equal"
           ],
-          "answer": "B",
-          "explanation": "Full adder has A, B and Cin."
+          "answer": "A",
+          "explanation": "Carry-out is the majority function AB + BCin + ACin, so it is 1 when two or three inputs are 1."
         }
       ]
     },
@@ -735,15 +735,15 @@
           "explanation": "Each Gray bit is the XOR of adjacent binary bits."
         },
         {
-          "q": "BCD to Excess-3 conversion:",
+          "q": "Gray code is used to avoid:",
           "options": [
-            "Subtract 3",
-            "Add 3",
-            "Multiply by 2",
-            "Complement"
+            "False outputs during multi-bit transitions",
+            "Carry propagation in adders",
+            "Memory refresh",
+            "Voltage regulation"
           ],
-          "answer": "B",
-          "explanation": "Add 3 to each BCD digit."
+          "answer": "A",
+          "explanation": "Only one bit changes between adjacent Gray codes, so no intermediate false code appears during a transition."
         }
       ]
     },
@@ -935,15 +935,15 @@
           "explanation": "Analysis determines the Boolean function and its truth table."
         },
         {
-          "q": "Analysis procedure starts with:",
+          "q": "When analysing a circuit, intermediate gate outputs are:",
           "options": [
-            "Truth table",
-            "Circuit diagram",
-            "K-map",
-            "Verification"
+            "Labelled with Boolean expressions",
+            "Ignored completely",
+            "Replaced by clocks",
+            "Converted to states"
           ],
-          "answer": "B",
-          "explanation": "Begin from the circuit diagram."
+          "answer": "A",
+          "explanation": "Labelling each intermediate node makes it easier to substitute expressions and obtain the final output function."
         }
       ]
     },
@@ -1052,15 +1052,15 @@
           "explanation": "Moving inversion bubbles is justified by De Morgan's laws."
         },
         {
-          "q": "Multilevel circuits reduce:",
+          "q": "Adding more levels to a logic circuit generally increases:",
           "options": [
-            "Speed",
-            "Gate count",
-            "Power only",
-            "Nothing"
+            "Propagation delay",
+            "Clock frequency",
+            "Supply voltage",
+            "Memory size"
           ],
-          "answer": "B",
-          "explanation": "Multilevel reduces number of gates."
+          "answer": "A",
+          "explanation": "Each additional gate level adds its own delay, so deeper multilevel circuits are usually slower."
         }
       ]
     },
@@ -1491,15 +1491,15 @@
           "explanation": "9 + 1 = 10, so the result is 0000 with a decimal carry of 1."
         },
         {
-          "q": "BCD correction adds:",
+          "q": "A BCD adder must generate a carry-out when the binary sum is:",
           "options": [
-            "3",
-            "6",
-            "9",
-            "10"
+            "Greater than 9 or a carry occurs",
+            "Exactly 9",
+            "Less than 9",
+            "Always even"
           ],
-          "answer": "B",
-          "explanation": "Add 6 (0110) when sum exceeds 9."
+          "answer": "A",
+          "explanation": "The correction and carry are needed when the binary sum is 10 to 18, that is, above 9 or already carrying out."
         }
       ]
     },
@@ -1809,15 +1809,15 @@
           "explanation": "Each decoder output is active for exactly one input combination, which is a minterm."
         },
         {
-          "q": "A 3-to-8 decoder has how many outputs?",
+          "q": "A decoder with active-low outputs has:",
           "options": [
-            "3",
-            "8",
-            "5",
-            "6"
+            "One output LOW for the selected code",
+            "All outputs LOW all the time",
+            "Outputs driven by the clock",
+            "No enable input"
           ],
-          "answer": "B",
-          "explanation": "2^3 = 8 outputs."
+          "answer": "A",
+          "explanation": "In an active-low decoder the selected output goes LOW while all unselected outputs remain HIGH."
         }
       ]
     },

@@ -7,7 +7,7 @@
 .logo-dark { display: none; }
 [data-theme='dark'] .logo-light { display: none; }
 [data-theme='dark'] .logo-dark { display: block; }
-.icon-count[hidden] { display: none; }
+.icon-count[hidden] { display: none !important; }
 
 /* Shared keyboard hint */
 kbd {

@@ -487,15 +487,15 @@
           "explanation": "A D flip-flop copies D to Q on the active clock edge."
         },
         {
-          "q": "State table has:",
+          "q": "In a state diagram, each state is drawn as a:",
           "options": [
-            "Present state, input, next state, output",
-            "Only inputs",
-            "Only outputs",
-            "Only states"
+            "Circle with labelled transitions",
+            "Truth-table row",
+            "K-map cell",
+            "Clock pulse"
           ],
           "answer": "A",
-          "explanation": "State table lists present state, input, next state, output."
+          "explanation": "States are circles, and arrows labelled with input/output values show the transitions between them."
         }
       ]
     },
@@ -788,15 +788,15 @@
           "explanation": "T=1 toggles the output; T=0 holds the state."
         },
         {
-          "q": "D flip-flop excitation: next state Q+ equals:",
+          "q": "For a JK flip-flop, the transition 0 to 1 requires:",
           "options": [
-            "D",
-            "Q",
-            "T",
-            "J+K"
+            "J = 0, K = 0",
+            "J = 1, K = X",
+            "J = X, K = 1",
+            "J = 1, K = 1"
           ],
-          "answer": "A",
-          "explanation": "For D FF, Q+ = D."
+          "answer": "B",
+          "explanation": "J = 1 sets the flip-flop, and K is a don't care because the next state is already 1."
         }
       ]
     },
@@ -1358,15 +1358,15 @@
           "explanation": "Parallel loading captures all data bits simultaneously."
         },
         {
-          "q": "A 4-bit register stores:",
+          "q": "A shift register differs from a simple register because it can:",
           "options": [
-            "1 bit",
-            "4 bits",
-            "8 bits",
-            "16 bits"
+            "Move data one bit position per clock",
+            "Only store constants",
+            "Add binary numbers",
+            "Decode addresses"
           ],
-          "answer": "B",
-          "explanation": "4-bit register stores 4 bits."
+          "answer": "A",
+          "explanation": "A shift register can shift its stored bits left or right on each clock pulse."
         }
       ]
     },
@@ -1681,15 +1681,15 @@
           "explanation": "The flip-flops are clocked by each other, not by one common clock."
         },
         {
-          "q": "Ripple counter is:",
+          "q": "The modulus of a counter is the:",
           "options": [
-            "Synchronous",
-            "Asynchronous",
-            "Combinational",
-            "None"
+            "Number of distinct states in its sequence",
+            "Number of flip-flops only",
+            "Clock frequency",
+            "Number of input switches"
           ],
-          "answer": "B",
-          "explanation": "Ripple counter is asynchronous."
+          "answer": "A",
+          "explanation": "Modulus (or modulo) is the number of states the counter passes through before repeating."
         }
       ]
     },
@@ -1857,15 +1857,15 @@
           "explanation": "A ring counter circulates one bit through n stages, giving n states."
         },
         {
-          "q": "Synchronous counter advantage:",
+          "q": "A synchronous counter needs combinational logic to:",
           "options": [
-            "Simpler",
-            "Faster, no ripple delay",
-            "Cheaper",
-            "Lower power"
+            "Generate the flip-flop inputs",
+            "Generate the clock",
+            "Store the output word",
+            "Convert binary to Gray code"
           ],
-          "answer": "B",
-          "explanation": "Synchronous counters have no ripple delay."
+          "answer": "A",
+          "explanation": "Next-state logic decodes the present state and produces the J, K, D or T inputs for each flip-flop."
         }
       ]
     },

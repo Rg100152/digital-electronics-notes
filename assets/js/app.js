@@ -221,6 +221,8 @@
     document.querySelectorAll('[data-bookmark-count]').forEach(function (el) {
       el.textContent = String(count);
       el.hidden = count === 0;
+      var link = el.closest('[data-bookmark-link]') || el.parentElement;
+      if (link) link.setAttribute('aria-label', 'Saved topics (' + count + ')');
     });
 
     document.querySelectorAll('[data-bookmark-topic]').forEach(function (button) {

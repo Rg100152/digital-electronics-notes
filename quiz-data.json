@@ -637,15 +637,15 @@
       "topicTitle": "Basic Definitions",
       "topic": "Basic Definitions",
       "slug": "basic-definitions",
-      "q": "A literal is:",
+      "q": "In Boolean algebra, a variable can take:",
       "options": [
-        "A variable only",
-        "A variable or its complement",
-        "A minterm",
-        "A maxterm"
+        "Any real value",
+        "Only the values 0 and 1",
+        "Only positive integers",
+        "Any integer from 0 to 9"
       ],
       "answer": "B",
-      "explanation": "A literal is a variable in either true or complemented form."
+      "explanation": "Boolean variables are two-valued: each variable is either 0 or 1."
     },
     {
       "id": "2.2-1",
@@ -745,15 +745,15 @@
       "topicTitle": "Basic Theorems and Properties",
       "topic": "Basic Theorems and Properties",
       "slug": "basic-theorems-and-properties",
-      "q": "De Morgan: (A+B)' equals:",
+      "q": "The theorem A + A'B simplifies to:",
       "options": [
-        "A'B'",
-        "A'+B'",
-        "AB",
-        "A+B"
+        "A",
+        "B",
+        "A + B",
+        "AB"
       ],
-      "answer": "A",
-      "explanation": "(A+B)' = A'B'."
+      "answer": "C",
+      "explanation": "A + A'B = (A + A')(A + B) = A + B by the distributive and complement laws."
     },
     {
       "id": "2.4-1",
@@ -1231,15 +1231,15 @@
       "topicTitle": "Don't-Care Conditions",
       "topic": "Don't-Care Conditions",
       "slug": "dont-care-conditions",
-      "q": "A don't-care is denoted by:",
+      "q": "Grouping don't-care cells with 1s helps to:",
       "options": [
-        "0",
-        "1",
-        "X",
-        "Z"
+        "Enlarge groups and reduce literals",
+        "Increase the number of gates",
+        "Force the output to 0",
+        "Remove the clock"
       ],
-      "answer": "C",
-      "explanation": "Don't-care is written as X."
+      "answer": "A",
+      "explanation": "A don't-care may be treated as 1 when it lets a group become larger, giving a simpler expression."
     },
     {
       "id": "3.6-1",
@@ -1339,15 +1339,15 @@
       "topicTitle": "Prime Implicants: Determination and Selection",
       "topic": "Prime Implicants: Determination and Selection",
       "slug": "prime-implicants",
-      "q": "An essential prime implicant is:",
+      "q": "The Quine-McCluskey method selects prime implicants with a:",
       "options": [
-        "Covers all minterms",
-        "Covers a minterm no other PI covers",
-        "Largest group",
-        "Smallest group"
+        "Prime implicant chart",
+        "State diagram",
+        "Timing diagram",
+        "Block diagram"
       ],
-      "answer": "B",
-      "explanation": "Essential PI covers at least one minterm uniquely."
+      "answer": "A",
+      "explanation": "A prime implicant chart shows which minterms each prime implicant covers, helping identify essential ones."
     },
     {
       "id": "4.1-1",
@@ -1447,15 +1447,15 @@
       "topicTitle": "Adders (Half Adder and Full Adder)",
       "topic": "Adders (Half Adder and Full Adder)",
       "slug": "adders",
-      "q": "Full adder has how many inputs?",
+      "q": "The carry output of a full adder is 1 when:",
       "options": [
-        "2",
-        "3",
-        "4",
-        "5"
+        "At least two inputs are 1",
+        "All inputs are 0",
+        "Exactly one input is 1",
+        "The inputs are equal"
       ],
-      "answer": "B",
-      "explanation": "Full adder has A, B and Cin."
+      "answer": "A",
+      "explanation": "Carry-out is the majority function AB + BCin + ACin, so it is 1 when two or three inputs are 1."
     },
     {
       "id": "4.3-1",
@@ -1555,15 +1555,15 @@
       "topicTitle": "Code Conversion",
       "topic": "Code Conversion",
       "slug": "code-conversion",
-      "q": "BCD to Excess-3 conversion:",
+      "q": "Gray code is used to avoid:",
       "options": [
-        "Subtract 3",
-        "Add 3",
-        "Multiply by 2",
-        "Complement"
+        "False outputs during multi-bit transitions",
+        "Carry propagation in adders",
+        "Memory refresh",
+        "Voltage regulation"
       ],
-      "answer": "B",
-      "explanation": "Add 3 to each BCD digit."
+      "answer": "A",
+      "explanation": "Only one bit changes between adjacent Gray codes, so no intermediate false code appears during a transition."
     },
     {
       "id": "4.5-1",
@@ -1609,15 +1609,15 @@
       "topicTitle": "Analysis Procedure",
       "topic": "Analysis Procedure",
       "slug": "analysis-procedure",
-      "q": "Analysis procedure starts with:",
+      "q": "When analysing a circuit, intermediate gate outputs are:",
       "options": [
-        "Truth table",
-        "Circuit diagram",
-        "K-map",
-        "Verification"
+        "Labelled with Boolean expressions",
+        "Ignored completely",
+        "Replaced by clocks",
+        "Converted to states"
       ],
-      "answer": "B",
-      "explanation": "Begin from the circuit diagram."
+      "answer": "A",
+      "explanation": "Labelling each intermediate node makes it easier to substitute expressions and obtain the final output function."
     },
     {
       "id": "4.6-1",
@@ -1663,15 +1663,15 @@
       "topicTitle": "Multilevel NAND and NOR Circuits",
       "topic": "Multilevel NAND and NOR Circuits",
       "slug": "multilevel-nand-nor",
-      "q": "Multilevel circuits reduce:",
+      "q": "Adding more levels to a logic circuit generally increases:",
       "options": [
-        "Speed",
-        "Gate count",
-        "Power only",
-        "Nothing"
+        "Propagation delay",
+        "Clock frequency",
+        "Supply voltage",
+        "Memory size"
       ],
-      "answer": "B",
-      "explanation": "Multilevel reduces number of gates."
+      "answer": "A",
+      "explanation": "Each additional gate level adds its own delay, so deeper multilevel circuits are usually slower."
     },
     {
       "id": "4.7-1",
@@ -1825,15 +1825,15 @@
       "topicTitle": "Decimal Adder",
       "topic": "Decimal Adder",
       "slug": "decimal-adder",
-      "q": "BCD correction adds:",
+      "q": "A BCD adder must generate a carry-out when the binary sum is:",
       "options": [
-        "3",
-        "6",
-        "9",
-        "10"
+        "Greater than 9 or a carry occurs",
+        "Exactly 9",
+        "Less than 9",
+        "Always even"
       ],
-      "answer": "B",
-      "explanation": "Add 6 (0110) when sum exceeds 9."
+      "answer": "A",
+      "explanation": "The correction and carry are needed when the binary sum is 10 to 18, that is, above 9 or already carrying out."
     },
     {
       "id": "4.10-1",
@@ -1933,15 +1933,15 @@
       "topicTitle": "Decoders",
       "topic": "Decoders",
       "slug": "decoders",
-      "q": "A 3-to-8 decoder has how many outputs?",
+      "q": "A decoder with active-low outputs has:",
       "options": [
-        "3",
-        "8",
-        "5",
-        "6"
+        "One output LOW for the selected code",
+        "All outputs LOW all the time",
+        "Outputs driven by the clock",
+        "No enable input"
       ],
-      "answer": "B",
-      "explanation": "2^3 = 8 outputs."
+      "answer": "A",
+      "explanation": "In an active-low decoder the selected output goes LOW while all unselected outputs remain HIGH."
     },
     {
       "id": "4.12-1",
@@ -2149,15 +2149,15 @@
       "topicTitle": "Analysis of Clocked Sequential Circuits",
       "topic": "Analysis of Clocked Sequential Circuits",
       "slug": "analysis-of-clocked-sequential-circuits",
-      "q": "State table has:",
+      "q": "In a state diagram, each state is drawn as a:",
       "options": [
-        "Present state, input, next state, output",
-        "Only inputs",
-        "Only outputs",
-        "Only states"
+        "Circle with labelled transitions",
+        "Truth-table row",
+        "K-map cell",
+        "Clock pulse"
       ],
       "answer": "A",
-      "explanation": "State table lists present state, input, next state, output."
+      "explanation": "States are circles, and arrows labelled with input/output values show the transitions between them."
     },
     {
       "id": "5.4-1",
@@ -2257,15 +2257,15 @@
       "topicTitle": "Flip-Flop Excitation Tables",
       "topic": "Flip-Flop Excitation Tables",
       "slug": "flip-flop-excitation-tables",
-      "q": "D flip-flop excitation: next state Q+ equals:",
+      "q": "For a JK flip-flop, the transition 0 to 1 requires:",
       "options": [
-        "D",
-        "Q",
-        "T",
-        "J+K"
+        "J = 0, K = 0",
+        "J = 1, K = X",
+        "J = X, K = 1",
+        "J = 1, K = 1"
       ],
-      "answer": "A",
-      "explanation": "For D FF, Q+ = D."
+      "answer": "B",
+      "explanation": "J = 1 sets the flip-flop, and K is a don't care because the next state is already 1."
     },
     {
       "id": "5.6-1",
@@ -2473,15 +2473,15 @@
       "topicTitle": "Registers",
       "topic": "Registers",
       "slug": "registers",
-      "q": "A 4-bit register stores:",
+      "q": "A shift register differs from a simple register because it can:",
       "options": [
-        "1 bit",
-        "4 bits",
-        "8 bits",
-        "16 bits"
+        "Move data one bit position per clock",
+        "Only store constants",
+        "Add binary numbers",
+        "Decode addresses"
       ],
-      "answer": "B",
-      "explanation": "4-bit register stores 4 bits."
+      "answer": "A",
+      "explanation": "A shift register can shift its stored bits left or right on each clock pulse."
     },
     {
       "id": "5.10-1",
@@ -2581,15 +2581,15 @@
       "topicTitle": "Ripple Counters",
       "topic": "Ripple Counters",
       "slug": "ripple-counters",
-      "q": "Ripple counter is:",
+      "q": "The modulus of a counter is the:",
       "options": [
-        "Synchronous",
-        "Asynchronous",
-        "Combinational",
-        "None"
+        "Number of distinct states in its sequence",
+        "Number of flip-flops only",
+        "Clock frequency",
+        "Number of input switches"
       ],
-      "answer": "B",
-      "explanation": "Ripple counter is asynchronous."
+      "answer": "A",
+      "explanation": "Modulus (or modulo) is the number of states the counter passes through before repeating."
     },
     {
       "id": "5.12-1",
@@ -2635,15 +2635,15 @@
       "topicTitle": "Synchronous Counters",
       "topic": "Synchronous Counters",
       "slug": "synchronous-counters",
-      "q": "Synchronous counter advantage:",
+      "q": "A synchronous counter needs combinational logic to:",
       "options": [
-        "Simpler",
-        "Faster, no ripple delay",
-        "Cheaper",
-        "Lower power"
+        "Generate the flip-flop inputs",
+        "Generate the clock",
+        "Store the output word",
+        "Convert binary to Gray code"
       ],
-      "answer": "B",
-      "explanation": "Synchronous counters have no ripple delay."
+      "answer": "A",
+      "explanation": "Next-state logic decodes the present state and produces the J, K, D or T inputs for each flip-flop."
     },
     {
       "id": "5.13-1",

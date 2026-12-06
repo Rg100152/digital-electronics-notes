@@ -71,13 +71,14 @@
       <a href="../pages/about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      <button class="icon-btn" type="button" data-search-open>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="visually-hidden">Search</span>
+        <span class="kbd-hint">Ctrl K</span>
       </button>
-      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+      <a class="icon-btn" data-bookmark-link href="../pages/bookmarks.html" aria-label="Saved topics (0)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+        <span class="icon-count" data-bookmark-count hidden>0</span>
       </a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
         <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -331,13 +332,13 @@
                 <div class="mcq__answer"><strong>Answer: B</strong> — Each decoder output is active for exactly one input combination, which is a minterm.</div>
               </details>
             </div><div class="mcq">
-              <p class="mcq__q">3. A 3-to-8 decoder has how many outputs?</p>
+              <p class="mcq__q">3. A decoder with active-low outputs has:</p>
               <div class="mcq__options">
-                <div class="mcq__option"><span class="letter">A</span><span>3</span></div><div class="mcq__option"><span class="letter">B</span><span>8</span></div><div class="mcq__option"><span class="letter">C</span><span>5</span></div><div class="mcq__option"><span class="letter">D</span><span>6</span></div>
+                <div class="mcq__option"><span class="letter">A</span><span>One output LOW for the selected code</span></div><div class="mcq__option"><span class="letter">B</span><span>All outputs LOW all the time</span></div><div class="mcq__option"><span class="letter">C</span><span>Outputs driven by the clock</span></div><div class="mcq__option"><span class="letter">D</span><span>No enable input</span></div>
               </div>
               <details>
                 <summary>Show answer &amp; explanation</summary>
-                <div class="mcq__answer"><strong>Answer: B</strong> — 2^3 = 8 outputs.</div>
+                <div class="mcq__answer"><strong>Answer: A</strong> — In an active-low decoder the selected output goes LOW while all unselected outputs remain HIGH.</div>
               </details>
             </div>
         </div>

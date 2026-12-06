@@ -71,13 +71,14 @@
       <a href="../pages/about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-search-open aria-label="Search (Ctrl+K)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+      <button class="icon-btn" type="button" data-search-open>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="visually-hidden">Search</span>
+        <span class="kbd-hint">Ctrl K</span>
       </button>
-      <a class="icon-btn" href="../pages/bookmarks.html" aria-label="Saved topics">
+      <a class="icon-btn" data-bookmark-link href="../pages/bookmarks.html" aria-label="Saved topics (0)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        <span class="icon-count" data-bookmark-count aria-hidden="true" hidden>0</span>
+        <span class="icon-count" data-bookmark-count hidden>0</span>
       </a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
         <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -329,13 +330,13 @@
                 <div class="mcq__answer"><strong>Answer: B</strong> — Analysis determines the Boolean function and its truth table.</div>
               </details>
             </div><div class="mcq">
-              <p class="mcq__q">3. Analysis procedure starts with:</p>
+              <p class="mcq__q">3. When analysing a circuit, intermediate gate outputs are:</p>
               <div class="mcq__options">
-                <div class="mcq__option"><span class="letter">A</span><span>Truth table</span></div><div class="mcq__option"><span class="letter">B</span><span>Circuit diagram</span></div><div class="mcq__option"><span class="letter">C</span><span>K-map</span></div><div class="mcq__option"><span class="letter">D</span><span>Verification</span></div>
+                <div class="mcq__option"><span class="letter">A</span><span>Labelled with Boolean expressions</span></div><div class="mcq__option"><span class="letter">B</span><span>Ignored completely</span></div><div class="mcq__option"><span class="letter">C</span><span>Replaced by clocks</span></div><div class="mcq__option"><span class="letter">D</span><span>Converted to states</span></div>
               </div>
               <details>
                 <summary>Show answer &amp; explanation</summary>
-                <div class="mcq__answer"><strong>Answer: B</strong> — Begin from the circuit diagram.</div>
+                <div class="mcq__answer"><strong>Answer: A</strong> — Labelling each intermediate node makes it easier to substitute expressions and obtain the final output function.</div>
               </details>
             </div>
         </div>

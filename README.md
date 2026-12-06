@@ -19,24 +19,52 @@ No paywall, no login, no ads, no tracking, no API keys. 100% static — runs on 
 
 ## Tech
 
-Plain HTML/CSS/JS. No frameworks, no build step required to view (a Node build script regenerates pages from `content/*.json`).
+Plain HTML, CSS and JavaScript. No frameworks, no runtime dependencies and no external APIs. A Node build script regenerates every page from the five JSON content files; the generated HTML is committed, so the site can be viewed without running anything.
 
 ## Run locally
+
+Requires Node.js 18 or newer for the bundled preview server (or use any static file server).
+
+```bash
+npm run serve            # http://127.0.0.1:4173
+PORT=8080 npm run serve  # choose another port
+```
+
+Without Node:
 
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Regenerate pages
+## Build and validate
 
 ```bash
-node scripts/build.mjs
+npm run build            # regenerate pages, search index, quiz data, sitemap, service worker
+npm run check:links      # verify every internal link and asset reference
 ```
+
+## Project structure
+
+```
+content/          syllabus content, one JSON file per unit
+scripts/          build.mjs, diagrams.mjs, check-links.mjs, serve.mjs
+assets/           CSS, JS, fonts and logo variants
+topics/           generated topic pages (one per syllabus topic)
+pages/            generated index, unit and tool pages
+```
+
+## Deployment
+
+GitHub Pages serves the `main` branch root directly, so every push to `main` publishes automatically at:
+
+**https://rg100152.github.io/digital-electronics-notes/**
+
+All asset and page links are relative, so the site also works from any subdirectory or static host.
 
 ## License
 
-- Code: MIT
-- Content (notes, diagrams, questions): CC BY-NC-SA 4.0
+- Code: [MIT](LICENSE)
+- Content (notes, diagrams, questions): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
 
 Independent student-created resource. Not officially affiliated with or endorsed by VBSPU.
